@@ -30,3 +30,27 @@ export const labMeta = {
   rag: ['Backend · Pencarian Semantik', 'Backend · Semantic Search'],
   promptgate: ['Keamanan & Keandalan AI · Middleware', 'AI Security & Reliability · Middleware'],
 }
+
+export const heroHeadline = [
+  [['Membangun sistem AI'], ['yang ', { accent: 'terverifikasi' }, ' dan'], ['teknologi yang'], [{ accent: 'membumi' }, ' bagi manusia.']],
+  [['Building ', { accent: 'verified' }, ' AI'], ['systems and ', { accent: 'grounded' }], ['technology for people.']],
+]
+
+export const heroSummary = [
+  'Saya merancang AI dengan jawaban yang bisa diperiksa dan produk web yang bisa dikelola komunitas sendiri.',
+  'I build AI with verifiable answers and web products that communities can run themselves.',
+]
+
+export const chapterTitles = {
+  experience: ['Kepemimpinan & Pengalaman', 'Leadership & Experience'],
+  lab: ['Laboratorium & Eksplorasi', 'Lab & explorations'],
+  contact: ['Mari bangun sesuatu yang berguna.', 'Let’s build something useful.'],
+}
+
+export const resumeLabel = ['Lihat / Unduh CV (PDF)', 'View / Download CV (PDF)']
+export const BATAM_UPGRADE = 'https://github.com/FahmiRfld-Tech/wisatabatam/commit/8d00c80ad07fab9232111d12e1b9a0651e41bb87'
+export const batamEvidence = {
+  href: 'https://github.com/FahmiRfld-Tech/wisatabatam/commit/02d2abb2cd4d4e766349f45b124d8cda0ff09ac5',
+  label: ['Lihat commit', 'View commit'],
+}
+export const loadingLabel = ['Memuat…', 'Loading…']

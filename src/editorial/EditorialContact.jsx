@@ -1,9 +1,8 @@
 import { useState } from 'react'
 import { ArrowUpRight, Check, Copy, FileText } from 'lucide-react'
 import content from '../content.json'
-import { EMAIL, GITHUB, LINKEDIN } from './content'
+import { EMAIL, GITHUB, LINKEDIN, chapterTitles, resumeLabel } from './content'
 import SegmentTabs from './SegmentTabs'
-import { resumeLabel } from './Resume'
 import { External } from './Shared'
 
 const briefs = [
@@ -62,7 +61,7 @@ export default function EditorialContact({ lang, copied, copyText, openResume })
     <section id="contact" tabIndex="-1" className="chapter epilog alabaster glass" aria-labelledby="contact-title">
       <div className="epilog-pitch">
         <p className="eyebrow chapter-label">06 / {lang ? 'Epilogue' : 'Epilog'}</p>
-        <h2 id="contact-title">{lang ? 'Let’s build something useful.' : 'Mari bangun sesuatu yang berguna.'}</h2>
+        <h2 id="contact-title">{chapterTitles.contact[lang]}</h2>
         <p className="eyebrow contact-status"><i className="live-dot" aria-hidden="true" /> {content.copy.availability[lang]}</p>
         <div className="actions contact-actions">
           <button className="key primary" data-magnetic="" type="button" onClick={() => copyText(EMAIL, 'email')}>

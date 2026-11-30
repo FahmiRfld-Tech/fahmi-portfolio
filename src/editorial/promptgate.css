@@ -13,7 +13,7 @@
   padding-inline: 5px;
   white-space: normal;
   line-height: 1.3;
-  font-size: .72rem;
+  font-size: .75rem;
 }
 .promptgate-example { display: grid; gap: 7px; padding-top: 11px; }
 .promptgate-example pre {

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { useReducedMotion } from 'framer-motion'
+import { useReducedMotionPreference } from './editorial/motion'
 import { ArrowUpRight, CalendarDays, Send, Sparkles, Square, Utensils, Waves } from 'lucide-react'
 import { fallback, matchScenario, scenarios } from './playground-scenarios.js'
 
@@ -7,7 +7,7 @@ const icons = { food: Utensils, day: CalendarDays, coast: Waves }
 const displayOrder = [scenarios[0], scenarios[2], scenarios[1]]
 
 export default function Playground({ lang, liveUrl }) {
-  const reduce = useReducedMotion()
+  const reduce = useReducedMotionPreference()
   const [input, setInput] = useState('')
   const [run, setRun] = useState(null)
   const [cursor, setCursor] = useState(0)
@@ -64,14 +64,14 @@ export default function Playground({ lang, liveUrl }) {
   return (
     <section id="playground" tabIndex="-1" className="playground-section" aria-labelledby="play-title">
       <div className="play-intro">
-        <p className="eyebrow"><Sparkles size={16} /> Playground</p>
+        <p className="eyebrow"><Sparkles aria-hidden="true" size={16} /> Playground</p>
         <h2 id="play-title">{lang ? 'Try the Batam travel assistant' : 'Coba asisten wisata Batam'}</h2>
         <p>{lang ? 'Try three sample travel topics in this local simulation. The live app answers from its travel sources.' : 'Coba tiga topik perjalanan di simulasi lokal ini. Aplikasi asli menjawab dari sumber wisata yang dirujuk.'}</p>
-        <a className="text-link" href={liveUrl} target="_blank" rel="noreferrer">{lang ? 'Open the live app' : 'Buka aplikasi asli'} <ArrowUpRight size={17} /></a>
+        <a className="text-link" href={liveUrl} target="_blank" rel="noreferrer">{lang ? 'Open the live app' : 'Buka aplikasi asli'} <ArrowUpRight aria-hidden="true" size={17} /></a>
       </div>
       <div className="chat-shell">
         <div className="chat-header">
-          <div className="chat-icon"><Sparkles size={19} /></div>
+          <div className="chat-icon"><Sparkles aria-hidden="true" size={19} /></div>
           <div><strong>Hallo Batam AI</strong><p>{lang ? 'Local simulation' : 'Simulasi lokal'}</p></div>
         </div>
         <div className="scenario-list" role="group" aria-label={lang ? 'Sample topics' : 'Contoh topik'}>
@@ -79,7 +79,7 @@ export default function Playground({ lang, liveUrl }) {
             const Icon = icons[item.id]
             return <button className="key scenario" type="button" aria-disabled={busy}
               key={item.id} onClick={() => ask(item.prompt[lang], item)}>
-              <Icon size={16} /> {item.label[lang]}
+              <Icon aria-hidden="true" size={16} /> {item.label[lang]}
             </button>
           })}
         </div>
@@ -94,8 +94,8 @@ export default function Playground({ lang, liveUrl }) {
           {busy ? <button type="button" className="key icon-key" onClick={() => {
             setPhase('stopped')
             inputRef.current.focus({ preventScroll: true })
-          }} aria-label={lang ? 'Stop reply' : 'Hentikan respons'}><Square size={16} /></button>
-            : <button type="submit" className="key primary icon-key" disabled={!input.trim()} aria-label={lang ? 'Send question' : 'Kirim pertanyaan'}><Send size={17} /></button>}
+          }} aria-label={lang ? 'Stop reply' : 'Hentikan respons'}><Square aria-hidden="true" size={16} /></button>
+            : <button type="submit" className="key primary icon-key" disabled={!input.trim()} aria-label={lang ? 'Send question' : 'Kirim pertanyaan'}><Send aria-hidden="true" size={17} /></button>}
         </form>
         <div className="transcript" ref={result} aria-label={lang ? 'Conversation' : 'Percakapan'}>
           {run ? (

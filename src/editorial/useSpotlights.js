@@ -1,11 +1,12 @@
 import { useEffect } from 'react'
+import { enhancedMotionMedia } from './motion'
 
 const tiltLimit = 3.5
 
 export default function useSpotlights(root) {
   useEffect(() => {
     const area = root.current
-    const motion = matchMedia('(prefers-reduced-motion: reduce)')
+    const motion = enhancedMotionMedia()
     let frame
     let card
     let untransformed
@@ -29,7 +30,7 @@ export default function useSpotlights(root) {
     }
 
     function track(event) {
-      if (event.pointerType !== 'mouse' || motion.matches) return
+      if (event.pointerType !== 'mouse' || !motion.matches) return
       const target = event.target.closest('[data-spotlight], [data-magnetic]')
       if (target !== card) {
         clear()

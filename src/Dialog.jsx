@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef } from 'react'
 import { X } from 'lucide-react'
 
 export default function Dialog({ title, closeLabel, close, children, className = '', eyebrow, footer, headDetails, contentKey, onKeyDown }) {
@@ -8,11 +8,12 @@ export default function Dialog({ title, closeLabel, close, children, className =
   const scroll = useRef(null)
   const titleId = useId()
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const dialog = ref.current
     const trigger = document.activeElement
     dialog.showModal()
-    dialog.querySelector('[data-initial-focus]')?.focus()
+    const initial = dialog.querySelector('[data-initial-focus]') ?? dialog.querySelector('.dialog-top button')
+    initial?.focus({ preventScroll: true })
     return () => {
       dialog.close()
       if (trigger instanceof HTMLElement && trigger.isConnected) trigger.focus({ preventScroll: true })
@@ -22,6 +23,23 @@ export default function Dialog({ title, closeLabel, close, children, className =
   useEffect(() => {
     scroll.current.scrollTop = 0
   }, [contentKey])
+
+  function handleKey(event) {
+    if (event.key === 'Tab') {
+      const focusable = [...ref.current.querySelectorAll('a[href], button, input, select, textarea, summary, [tabindex]')]
+        .filter(element => !element.matches(':disabled') && element.tabIndex >= 0 && !element.closest('[inert], [hidden]') && element.getClientRects().length)
+      const first = focusable[0]
+      const last = focusable.at(-1)
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault()
+        last?.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first?.focus()
+      }
+    }
+    if (!event.defaultPrevented) onKeyDown?.(event)
+  }
 
   function startDrag(event) {
     if (event.button !== 0) return
@@ -45,7 +63,7 @@ export default function Dialog({ title, closeLabel, close, children, className =
   }
 
   return (
-    <dialog ref={ref} className={'dialog tactile-dialog ' + className} aria-labelledby={titleId} onKeyDown={onKeyDown}
+    <dialog ref={ref} className={'dialog tactile-dialog ' + className} role="dialog" aria-modal="true" aria-labelledby={titleId} onKeyDown={handleKey}
       onCancel={event => { event.preventDefault(); close() }}
       onClick={event => { if (event.target === event.currentTarget) close() }}>
       <div className="dialog-panel" ref={sheet}>

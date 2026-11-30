@@ -1,71 +1,61 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { ArrowRight, ArrowUpRight, Command, Copy, FileText, GitCommitHorizontal, Images, MapPin, Monitor, ZoomIn, Zap } from 'lucide-react'
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { ArrowRight, ArrowUpRight, Command, Copy, FileText, GitCommitHorizontal, Images, MapPin, Zap } from 'lucide-react'
 import content from './content.json'
-import { caseStudies } from './cases'
+import { site } from './config/site'
 import Dialog from './Dialog'
-import CommandPalette from './editorial/CommandPalette'
+import DeferredChapter from './editorial/DeferredChapter'
 import CommandTrigger from './editorial/CommandTrigger'
-import IdentityPass, { IdentityTrigger } from './editorial/IdentityPass'
-import { ProjectDossier, ProjectDossierActions, StackDossier } from './editorial/Dossiers'
-import { CireundeuShowcase, EditorialProlog, FloatingChapterDock, HalloBatamStage, LeadershipTimeline } from './editorial/Chapters'
-import { chapters, chapterNumber, EMAIL, GITHUB, LINKEDIN, projectActions } from './editorial/content'
-import { ProjectLink, projectUrl } from './editorial/Shared'
+import { IdentityTrigger } from './editorial/IdentityTrigger'
+import { EditorialProlog, FloatingChapterDock } from './editorial/Chapters'
+import { BATAM_UPGRADE, batamEvidence, chapters, chapterNumber, EMAIL, GITHUB, LINKEDIN, loadingLabel, projectActions, resumeLabel } from './editorial/content'
+import { projectUrl } from './editorial/Shared'
 import useSpotlights from './editorial/useSpotlights'
+import { enhancedMotionMedia } from './editorial/motion'
 import { EditorialTicker } from './editorial/HeroMotion'
-import EditorialContact from './editorial/EditorialContact'
-import LabIndexTable from './editorial/LabIndexTable'
-import StudioDeck from './editorial/StudioDeck'
 import CopyToast from './editorial/CopyToast'
-import Resume, { PrintResume, resumeLabel } from './editorial/Resume'
-import { BATAM_UPGRADE } from './editorial/EngineeringNotes'
 import './editorial/recruiter.css'
 
 const [flagship] = content.projects
 const community = content.projects.find(project => project.id === 'cireundeu')
 const lab = content.projects.filter(project => project !== flagship && project !== community)
-const batamEvidence = caseStudies.batam.find(item => item.evidence).evidence
 const commitLink = BATAM_UPGRADE
 
-function ProjectPreview({ project, lang }) {
-  const [fullSize, setFullSize] = useState(false)
-  const title = lang ? 'Screenshot display' : 'Tampilan tangkapan layar'
-  return (
-    <>
-      <div className="preview-controls">
-        <div className="actions" role="group" aria-label={title}>
-          <button className="key" type="button" aria-pressed={!fullSize} onClick={() => setFullSize(false)}>
-            <Monitor size={17} aria-hidden="true" /> {lang ? 'Fit to screen' : 'Pas layar'}
-          </button>
-          <button className="key" type="button" aria-pressed={fullSize} onClick={() => setFullSize(true)}>
-            <ZoomIn size={17} aria-hidden="true" /> {lang ? 'Original size' : 'Ukuran asli'}
-          </button>
-        </div>
-        <ProjectLink {...{ project, lang }} />
-      </div>
-      <div className={'zoom-image' + (fullSize ? ' original' : '')} tabIndex={fullSize ? 0 : undefined}
-        role={fullSize ? 'region' : undefined} aria-label={fullSize ? title : undefined}>
-        <img src={project.image} alt={project.alt[lang]} width={project.width} height={project.height} />
-      </div>
-      <p className="preview-caption">{lang ? 'Screenshot from the public project.' : 'Tangkapan layar proyek publik.'}
-        {fullSize && (lang ? ' Scroll sideways if needed.' : ' Geser ke samping bila perlu.')}</p>
-    </>
-  )
+const chapterStages = () => import('./editorial/ChapterStages')
+const dossierModule = () => import('./editorial/Dossiers')
+const resumeModule = () => import('./editorial/Resume')
+const HalloBatamStage = lazy(() => chapterStages().then(module => ({ default: module.HalloBatamStage })))
+const CireundeuShowcase = lazy(() => chapterStages().then(module => ({ default: module.CireundeuShowcase })))
+const LeadershipTimeline = lazy(() => chapterStages().then(module => ({ default: module.LeadershipTimeline })))
+const ProjectDossier = lazy(() => dossierModule().then(module => ({ default: module.ProjectDossier })))
+const ProjectDossierActions = lazy(() => dossierModule().then(module => ({ default: module.ProjectDossierActions })))
+const StackDossier = lazy(() => dossierModule().then(module => ({ default: module.StackDossier })))
+const PrintResume = lazy(() => resumeModule().then(module => ({ default: module.PrintResume })))
+const Resume = lazy(resumeModule)
+const CommandPalette = lazy(() => import('./editorial/CommandPalette'))
+const IdentityPass = lazy(() => import('./editorial/IdentityPass'))
+const ProjectPreview = lazy(() => import('./editorial/ProjectPreview'))
+const StudioDeck = lazy(() => import('./editorial/StudioDeck'))
+const LabIndexTable = lazy(() => import('./editorial/LabIndexTable'))
+const EditorialContact = lazy(() => import('./editorial/EditorialContact'))
+
+function DeferredPanel({ lang, children, compact = false }) {
+  return <Suspense fallback={<p className={compact ? 'deferred-action' : 'deferred-panel'} role="status">{loadingLabel[lang]}</p>}>{children}</Suspense>
 }
 
 function TopBar({ lang, setLang, openCommand, openIdentity }) {
   return (
     <header className="top-bar">
       <div className="wrap top-content">
-        <a className="brand" href="#prolog" aria-label="M. Fahmi Rifaldi">
+        <a className="brand" href="#prolog" aria-label={'MF. ' + site.name + ' — Bandung, ID'}>
           <span className="monogram" aria-hidden="true">MF<span>.</span></span>
           <span className="brand-detail"><i className="live-dot" aria-hidden="true" /> M. Fahmi Rifaldi <span className="brand-location">— Bandung, ID</span></span>
         </a>
         <div className="nav-tools">
           <IdentityTrigger className="nav-identity" lang={lang} onClick={openIdentity} />
           <div className="language-switch" role="group" aria-label={lang ? 'Language' : 'Bahasa'}>
-            <button type="button" aria-pressed={!lang} aria-label="Bahasa Indonesia" onClick={() => setLang(0)}>ID</button>
+            <button type="button" aria-pressed={!lang} aria-label={lang ? 'ID — Indonesian' : 'ID — Bahasa Indonesia'} onClick={() => setLang(0)}>ID</button>
             <span aria-hidden="true">|</span>
-            <button type="button" aria-pressed={!!lang} aria-label="English" onClick={() => setLang(1)}>EN</button>
+            <button type="button" aria-pressed={!!lang} aria-label={lang ? 'EN — English' : 'EN — Bahasa Inggris'} onClick={() => setLang(1)}>EN</button>
           </div>
           <CommandTrigger className="command-key" lang={lang} onClick={openCommand} />
         </div>
@@ -131,8 +121,9 @@ export default function App() {
       window.dispatchEvent(new HashChangeEvent('hashchange'))
       // Let the target view activate before reading its layout.
       requestAnimationFrame(() => {
-        target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
-        target.focus({ preventScroll: true })
+        const currentTarget = document.getElementById(id) ?? target
+        currentTarget.scrollIntoView({ behavior: enhancedMotionMedia().matches ? 'smooth' : 'instant' })
+        currentTarget.focus({ preventScroll: true })
       })
     })
   }
@@ -257,7 +248,7 @@ export default function App() {
 
   return (
     <>
-      <a className="skip key" href="#main">{lang ? 'Skip to content' : 'Langsung ke konten'}</a>
+      <a className="skip key" href="#main">{lang ? 'Skip to content' : 'Lewati ke konten'}</a>
       <div className="portfolio-shell">
         <div className="top-scroll-progress" aria-hidden="true" />
         <div className="portfolio-scroll" ref={scrollRoot}>
@@ -265,11 +256,17 @@ export default function App() {
           <main className="wrap" id="main" tabIndex="-1">
             <EditorialProlog {...{ lang, openResume }} project={flagship} evidence={batamEvidence} />
             <EditorialTicker lang={lang} />
-            <HalloBatamStage project={flagship} {...{ lang, open }} />
-            <CireundeuShowcase project={community} {...{ lang, open }} />
-            <LeadershipTimeline {...{ lang, open }} />
-            <LabIndexTable projects={lab} {...{ lang, open }} />
-            <EditorialContact {...{ lang, copyText, openResume }} copied={toast?.success ? toast : null} />
+            <DeferredChapter id="hallo-batam" aliases={['projects', 'playground', 'batam-xray']}>
+              <HalloBatamStage project={flagship} {...{ lang, open }} />
+            </DeferredChapter>
+            <DeferredChapter id="cireundeu"><CireundeuShowcase project={community} {...{ lang, open }} /></DeferredChapter>
+            <DeferredChapter id="experience" aliases={['stack']}><LeadershipTimeline {...{ lang, open }} /></DeferredChapter>
+            <DeferredChapter id="lab" aliases={lab.map(project => 'lab-' + project.id)}>
+              <LabIndexTable projects={lab} {...{ lang, open }} />
+            </DeferredChapter>
+            <DeferredChapter id="contact">
+              <EditorialContact {...{ lang, copyText, openResume }} copied={toast?.success ? toast : null} />
+            </DeferredChapter>
           </main>
           <footer className="wrap site-footer"><span>M. Fahmi Rifaldi</span><span><MapPin size={15} aria-hidden="true" /> Bandung, Indonesia</span></footer>
         </div>
@@ -277,30 +274,32 @@ export default function App() {
       </div>
 
       {overlay?.type === 'command' && <Dialog key="command" className="command-dialog" title={lang ? 'Spotlight' : 'Menu Cepat'} {...{ closeLabel, close }}>
-        <CommandPalette {...{ lang, groups, close }} />
+        <DeferredPanel lang={lang}><CommandPalette {...{ lang, groups, close }} /></DeferredPanel>
       </Dialog>}
       {overlay?.type === 'resume' && <Dialog key="resume" className="resume-dialog paper-dialog" title={lang ? 'Executive resume' : 'CV eksekutif'}
-        eyebrow="M. FAHMI RIFALDI" footer={<PrintResume lang={lang} />} {...{ closeLabel, close }}>
-        <Resume lang={lang} />
+        eyebrow="M. FAHMI RIFALDI" footer={<DeferredPanel lang={lang} compact><PrintResume lang={lang} /></DeferredPanel>} {...{ closeLabel, close }}>
+        <DeferredPanel lang={lang}><Resume lang={lang} /></DeferredPanel>
       </Dialog>}
       {overlay?.type === 'preview' && <Dialog key="preview" className="preview-dialog" title={overlay.project.name[lang]} {...{ closeLabel, close }}>
-        <ProjectPreview project={overlay.project} lang={lang} />
+        <DeferredPanel lang={lang}><ProjectPreview project={overlay.project} lang={lang} /></DeferredPanel>
       </Dialog>}
       {overlay?.type === 'identity' && <Dialog key="identity" className="identity-dialog paper-dialog"
         title={lang ? '15s Vibe Pass' : 'Kenalan 15 Detik'} eyebrow="DIGITAL ID" {...{ closeLabel, close }}>
-        <IdentityPass lang={lang} copyEmail={() => copyText(EMAIL, 'identity')} />
+        <DeferredPanel lang={lang}><IdentityPass lang={lang} copyEmail={() => copyText(EMAIL, 'identity')} /></DeferredPanel>
       </Dialog>}
-      {(overlay?.type === 'leadership' || overlay?.type === 'lab') && <StudioDeck key={overlay.type}
+      {(overlay?.type === 'leadership' || overlay?.type === 'lab') && <Suspense fallback={<Dialog title={loadingLabel[lang]} {...{ closeLabel, close }}><div className="deferred-panel" /></Dialog>}>
+        <StudioDeck key={overlay.type}
         type={overlay.type} index={overlay.project} entries={overlay.type === 'lab' ? lab : content.roles}
         {...{ lang, closeLabel, close }} openPreview={openLabPreview}
-        onChange={index => open(overlay.type, index)} />}
+        onChange={index => open(overlay.type, index)} />
+      </Suspense>}
       {overlay?.type === 'stack' && <Dialog key="stack" className="case-dialog paper-dialog"
         title={lang ? 'Tools & education' : 'Teknologi & pendidikan'} {...{ closeLabel, close }}>
-        <StackDossier lang={lang} navigate={id => { close(); go(id) }} />
+        <DeferredPanel lang={lang}><StackDossier lang={lang} navigate={id => { close(); go(id) }} /></DeferredPanel>
       </Dialog>}
       {overlay?.type === 'case' && <Dialog key={'case-' + overlay.project.id} className="case-dialog paper-dialog" title={overlay.project.name[lang]}
-        eyebrow={lang ? 'CASE STUDY' : 'STUDI KASUS'} footer={<ProjectDossierActions project={overlay.project} lang={lang} />} {...{ closeLabel, close }}>
-        <ProjectDossier project={overlay.project} lang={lang} initialTab={overlay.initialTab} />
+        eyebrow={lang ? 'CASE STUDY' : 'STUDI KASUS'} footer={<DeferredPanel lang={lang} compact><ProjectDossierActions project={overlay.project} lang={lang} /></DeferredPanel>} {...{ closeLabel, close }}>
+        <DeferredPanel lang={lang}><ProjectDossier project={overlay.project} lang={lang} initialTab={overlay.initialTab} /></DeferredPanel>
       </Dialog>}
       <CopyToast {...{ lang, toast }} />
     </>

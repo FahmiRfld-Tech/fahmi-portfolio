@@ -1,5 +1,6 @@
+import { site } from '../config/site'
 import { useState } from 'react'
-import { ArrowUpRight, Check, Code2, Copy, Database, Film, HeartHandshake, ShieldCheck, Zap } from 'lucide-react'
+import { ArrowUpRight, Check, Code2, Copy, Database, Film, HeartHandshake, ShieldCheck } from 'lucide-react'
 import { EMAIL, GITHUB, LINKEDIN } from './content'
 import SegmentTabs from './SegmentTabs'
 import { External } from './Shared'
@@ -15,11 +16,7 @@ const stack = [
   [Film, 'Unity · C#', 'Multimedia interaktif dan prototipe 3D.', 'Interactive multimedia and 3D prototypes.'],
 ]
 
-export function IdentityTrigger({ lang, onClick, className = '' }) {
-  return <button type="button" className={'key identity-trigger ' + className} aria-haspopup="dialog" onClick={onClick}>
-    <Zap size={15} aria-hidden="true" />{lang ? '15s Vibe Pass' : 'Kenalan 15 Detik'}
-  </button>
-}
+export { IdentityTrigger } from './IdentityTrigger'
 
 function StackChips({ lang }) {
   const [selected, select] = useState(0)
@@ -37,7 +34,7 @@ function Ping({ lang, copyEmail }) {
   const [result, setResult] = useState(null)
   return <div className="identity-ping">
     <button className="key primary" type="button" onClick={async () => setResult(await copyEmail())}>
-      {result ? <Check size={17} /> : <Copy size={17} />} {lang ? 'Copy email' : 'Salin email'}
+      {result ? <Check aria-hidden="true" size={17} /> : <Copy aria-hidden="true" size={17} />} {lang ? 'Copy email' : 'Salin email'}
     </button>
     <External href={GITHUB} className="key">GitHub <ArrowUpRight size={15} aria-hidden="true" /></External>
     <External href={LINKEDIN} className="key">LinkedIn <ArrowUpRight size={15} aria-hidden="true" /></External>
@@ -49,7 +46,7 @@ export default function IdentityPass({ lang, copyEmail }) {
   return <>
     <div className="identity-header">
       <span className="identity-monogram" aria-hidden="true">MF.</span>
-      <div><h3>M. Fahmi Rifaldi</h3><p>Applied AI &amp; Full-Stack Engineer · Bandung</p></div>
+      <div><h3>{site.name}</h3><p>{site.role} · Bandung</p></div>
       <span className="identity-status"><i className="live-dot" aria-hidden="true" />OPEN TO WORK</span>
     </div>
     <SegmentTabs label={lang ? 'About Fahmi' : 'Tentang Fahmi'} items={['TL;DR', 'Stack', 'Ping Me']}>

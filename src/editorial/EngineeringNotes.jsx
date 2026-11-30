@@ -1,7 +1,8 @@
 import { ArrowUpRight, Database, Filter, GitBranch, Image, ScanSearch, ShieldCheck } from 'lucide-react'
 import { External } from './Shared'
 
-export const BATAM_UPGRADE = 'https://github.com/FahmiRfld-Tech/wisatabatam/commit/8d00c80ad07fab9232111d12e1b9a0651e41bb87'
+import { BATAM_UPGRADE } from './content'
+export { BATAM_UPGRADE } from './content'
 export const BATAM_RAG_NOTES = 'https://github.com/FahmiRfld-Tech/wisatabatam/blob/main/docs/RAG_V2.md'
 
 const fieldDecisions = [
