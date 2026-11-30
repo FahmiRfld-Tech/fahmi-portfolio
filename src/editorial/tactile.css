@@ -16,6 +16,7 @@
 .project-signals li span { color: var(--color-narrative); font-size: .75rem; }
 .technical-trigger.key { border-radius: 999px; }
 .technical-trigger svg { color: var(--color-brand); }
+.technical-count { min-width: 20px; padding: 2px 4px; border: 1px solid var(--color-control-border); border-radius: 5px; color: var(--color-muted-text); font: 600 var(--type-label)/1.1 var(--font-mono); }
 .tactile-dialog[open] {
   --sheet-max: calc(100dvh - 36px);
   --sheet-spring: cubic-bezier(0.34, 1.56, 0.64, 1);

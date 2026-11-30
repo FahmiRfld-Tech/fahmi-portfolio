@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { ArrowUpRight } from 'lucide-react'
+import { Plus } from 'lucide-react'
 
 export default function RowDeckIndex({ rows, className, rowClassName, onOpen }) {
   const list = useRef(null)
@@ -33,7 +33,7 @@ export default function RowDeckIndex({ rows, className, rowClassName, onOpen }) 
           <span className="row-number">{String(index + 1).padStart(2, '0')}</span>
           <span className="studio-row-copy"><strong>{title}</strong><span className="studio-row-subtitle">{subtitle}</span></span>
           <span className="date">{date}</span>
-          <ArrowUpRight className="row-icon" size={17} aria-hidden="true" />
+          <Plus className="row-icon" size={17} aria-hidden="true" />
         </button>
       </li>
     )}

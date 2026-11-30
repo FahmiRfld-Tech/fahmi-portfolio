@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowDown, ArrowUpRight, FileText } from 'lucide-react'
+import { ArrowDown, FileText } from 'lucide-react'
 import { HeroHeadline, HeroMetrics } from './HeroMotion'
 import content from '../content.json'
 import { identity } from '../config/site'
@@ -71,7 +71,7 @@ export function FloatingChapterDock({ lang, scrollRoot }) {
       <span className="dock-progress" aria-hidden="true" />
       {chapters.map(({ id, label }) => (
         <a key={id} href={'#' + id} aria-current={id === active ? 'location' : undefined}>
-          {id === 'contact' ? <ArrowUpRight size={13} aria-hidden="true" /> : <span className="dock-index">{chapterNumber(id)}</span>}
+          {id === 'contact' ? <ArrowDown size={13} aria-hidden="true" /> : <span className="dock-index">{chapterNumber(id)}</span>}
           <span>{label[lang]}</span>
         </a>
       ))}

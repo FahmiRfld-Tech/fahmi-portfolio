@@ -211,7 +211,7 @@ export default function App() {
   ]
   const demos = [
     ...content.projects.map(project => ({
-      id: 'live-' + project.id, name: projectActions[project.id][lang] + ' · ' + project.name[lang], keywords: 'live demo aplikasi code kode portal', Icon: ArrowUpRight,
+      id: 'live-' + project.id, name: projectActions[project.id][lang] + ' · ' + project.name[lang], keywords: 'live demo aplikasi code kode portal', Icon: project.preview.startsWith('/') ? ArrowRight : ArrowUpRight,
       stat: project.stack[0], summary: project.summary[lang],
       run: () => {
         const href = projectUrl(project, lang)

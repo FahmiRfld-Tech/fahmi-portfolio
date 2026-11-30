@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowUpRight, Layers3 } from 'lucide-react'
+import { Plus, Layers3 } from 'lucide-react'
 import Playground from '../Playground'
 import content from '../content.json'
 import RowDeckIndex from './RowDeckIndex'
@@ -25,7 +25,7 @@ function ProjectSignals({ project, lang, open }) {
       {projectSignals[project.id].map(([signal, id, en]) => <li key={signal}><strong>{signal}</strong><span>{lang ? en : id}</span></li>)}
     </ul>
     <button className="key technical-trigger" type="button" aria-haspopup="dialog" onClick={() => open('case', project)}>
-      {lang ? 'Technical breakdown (3)' : 'Bedah Teknis (3)'} <ArrowUpRight size={16} aria-hidden="true" />
+      {lang ? 'Technical breakdown' : 'Bedah Teknis'} <span className="technical-count">3</span> <Plus size={16} aria-hidden="true" />
     </button>
   </div>
 }
