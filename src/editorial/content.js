@@ -27,8 +27,15 @@ export const projectActions = {
 export const labMeta = {
   clipper: ['AI Terapan · Multimedia', 'Applied AI · Multimedia'],
   quran: ['EdTech · Prototipe Web 3D', 'EdTech · 3D Web Prototype'],
-  rag: ['Backend · Pencarian Semantik', 'Backend · Semantic Search'],
+  rag: ['Studi arsitektur · Django REST vs pgvector', 'Architecture study · Django REST vs pgvector'],
   promptgate: ['Keamanan & Keandalan AI · Middleware', 'AI Security & Reliability · Middleware'],
+}
+
+export const labProof = {
+  clipper: ['2 jam → 4 menit', '2 hours → 4 min'],
+  promptgate: ['<2 ms', '<2 ms'],
+  rag: ['Studi R&D', 'R&D study'],
+  quran: ['Prototipe', 'Prototype'],
 }
 
 export const heroHeadline = [
@@ -55,6 +62,7 @@ export function formatDateRange(period, compact = false) {
 export const chapterEyebrows = {
   cireundeu: ['Komunitas & Sistem Full-Stack', 'Community & Full-Stack Systems'],
   batam: ['AI Terapan & Arsitektur RAG', 'Applied AI & RAG Architecture'],
+  lab: ['Laboratorium & Eksplorasi', 'Laboratory & Explorations'],
 }
 
 export const chapterTitles = {
