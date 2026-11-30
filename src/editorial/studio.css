@@ -89,7 +89,7 @@
   border-radius: 12px;
   background: #f7f5f00a;
   opacity: 0;
-  transition: opacity .22s ease-out, transform .3s var(--ease), height .3s var(--ease);
+  transition: opacity .22s ease-out, transform var(--duration-normal) var(--ease), height var(--duration-normal) var(--ease);
 }
 .studio-index[data-highlighted]::before { opacity: 1; }
 .studio-index > li.glass, .studio-index > li.glass:hover { margin: 0; transform: none; }
@@ -162,7 +162,7 @@
 .studio-stat dt { color: #52504c; font-size: .75rem; line-height: 1.28; }
 .studio-stat dd { min-inline-size: 6ch; margin: 0; font-variant-numeric: tabular-nums; font: 700 clamp(.95rem, 2.8vw, 1.35rem)/1.15 var(--font-mono); letter-spacing: -.065em; }
 .studio-dossier .dialog-scroll { padding-top: 14px; scrollbar-width: thin; }
-.studio-dossier-body { animation: dossier-page .35s var(--sheet-spring) both; }
+.studio-dossier-body { animation: dossier-page var(--duration-stage) var(--sheet-spring) both; }
 @keyframes dossier-page { from { opacity: 0; transform: translateY(6px); } }
 .studio-impact {
   display: grid;
