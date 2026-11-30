@@ -65,7 +65,7 @@ export default function Playground({ lang, liveUrl }) {
     <section id="playground" tabIndex="-1" className="playground-section" aria-labelledby="play-title">
       <div className="play-intro">
         <p className="eyebrow"><Sparkles aria-hidden="true" size={16} /> Playground</p>
-        <h2 id="play-title">{lang ? 'Try the Batam travel assistant' : 'Coba asisten wisata Batam'}</h2>
+        <h3 id="play-title">{lang ? 'Try the Batam travel assistant' : 'Coba asisten wisata Batam'}</h3>
         <p>{lang ? 'Try three sample travel topics in this local simulation. The live app answers from its travel sources.' : 'Coba tiga topik perjalanan di simulasi lokal ini. Aplikasi asli menjawab dari sumber wisata yang dirujuk.'}</p>
         <a className="text-link" href={liveUrl} target="_blank" rel="noreferrer">{lang ? 'Open the live app' : 'Buka aplikasi asli'} <ArrowUpRight aria-hidden="true" size={17} /></a>
       </div>
