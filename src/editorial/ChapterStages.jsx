@@ -10,25 +10,20 @@ import { experienceFilters, experienceOrder, orderExperience } from './experienc
 import { useReducedMotionPreference } from './motion'
 import { BrowserFrame, ChapterHeader, ProjectLink, Screenshot } from './Shared'
 
-const cireundeuPeriod = content.roles.find(entry => entry.role === 'Project Manager & Full-Stack Lead').date
-
-const projectSignals = {
-  batam: [
+function ProjectSignals({ project, lang, open }) {
+  const isBatam = project.id === 'batam'
+  const signals = isBatam ? [
     [null, 'Teks & suara', 'Text & voice'],
     ['ID / EN', 'Bahasa', 'Languages'],
     ['X-Ray', 'Sumber', 'Sources'],
-  ],
-  cireundeu: [
+  ] : [
     ['13', 'Anggota tim', 'Team members'],
-    [cireundeuPeriod.map(period => formatDateRange(period, true)), 'Periode proyek', 'Delivery window'],
+    [formatDateRange(content.roles.find(entry => entry.role === 'Project Manager & Full-Stack Lead').date[lang], true), 'Periode proyek', 'Delivery window'],
     ['CMS', 'Mandiri untuk UMKM', 'Self-service for businesses'],
-  ],
-}
-
-function ProjectSignals({ project, lang, open }) {
+  ]
   return <div className="project-signals">
     <ul aria-label={lang ? 'Project at a glance' : 'Proyek sekilas'}>
-      {projectSignals[project.id].map(([signal, id, en]) => <li key={id}>{signal && <strong>{Array.isArray(signal) ? signal[lang] : signal}</strong>}<span>{lang ? en : id}</span></li>)}
+      {signals.map(([signal, id, en]) => <li key={id}>{signal && <strong>{signal}</strong>}<span>{lang ? en : id}</span></li>)}
     </ul>
     <button className="key technical-trigger" type="button" aria-haspopup="dialog" onClick={() => open('case', project)}>
       {lang ? 'Technical breakdown' : 'Bedah Teknis'} <span className="technical-count">3</span> <Plus size={16} aria-hidden="true" />
@@ -36,9 +31,8 @@ function ProjectSignals({ project, lang, open }) {
   </div>
 }
 
-const ferryExample = batamExamples.find(example => example.icon === 'ferry')
-
 export function HalloBatamStage({ project, lang, open }) {
+  const ferryExample = batamExamples.find(example => example.icon === 'ferry')
   const [demo, setDemo] = useState(() => location.hash === '#playground')
   useEffect(() => {
     function sync() {
@@ -91,9 +85,8 @@ export function CireundeuShowcase({ project, lang, open }) {
   )
 }
 
-const orderedRoles = orderExperience(content.roles)
-
 export function LeadershipTimeline({ lang, open }) {
+  const orderedRoles = orderExperience(content.roles)
   const [filter, setFilter] = useState('all')
   const list = useRef(null)
   const positions = useRef(null)
