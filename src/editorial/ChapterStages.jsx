@@ -3,10 +3,12 @@ import { Layers3, Maximize2, Plus } from 'lucide-react'
 import Playground from '../Playground'
 import content from '../content.json'
 import RowDeckIndex from './RowDeckIndex'
-import { chapterEyebrows, chapterTitles } from './content'
+import { chapterEyebrows, chapterTitles, formatDateRange } from './content'
 import BatamConversation from './BatamConversation'
 import { batamExamples } from './batam-examples'
 import { BrowserFrame, ChapterHeader, ProjectLink, Screenshot } from './Shared'
+
+const cireundeuPeriod = content.roles.find(entry => entry.role === 'Project Manager & Full-Stack Lead').date
 
 const projectSignals = {
   batam: [
@@ -16,7 +18,7 @@ const projectSignals = {
   ],
   cireundeu: [
     ['13', 'Anggota tim', 'Team members'],
-    ['Feb–Jul ’26', 'Periode proyek', 'Delivery window'],
+    [cireundeuPeriod.map(period => formatDateRange(period, true)), 'Periode proyek', 'Delivery window'],
     ['CMS', 'Mandiri untuk UMKM', 'Self-service for businesses'],
   ],
 }
@@ -24,7 +26,7 @@ const projectSignals = {
 function ProjectSignals({ project, lang, open }) {
   return <div className="project-signals">
     <ul aria-label={lang ? 'Project at a glance' : 'Proyek sekilas'}>
-      {projectSignals[project.id].map(([signal, id, en]) => <li key={id}>{signal && <strong>{signal}</strong>}<span>{lang ? en : id}</span></li>)}
+      {projectSignals[project.id].map(([signal, id, en]) => <li key={id}>{signal && <strong>{Array.isArray(signal) ? signal[lang] : signal}</strong>}<span>{lang ? en : id}</span></li>)}
     </ul>
     <button className="key technical-trigger" type="button" aria-haspopup="dialog" onClick={() => open('case', project)}>
       {lang ? 'Technical breakdown' : 'Bedah Teknis'} <span className="technical-count">3</span> <Plus size={16} aria-hidden="true" />
@@ -76,7 +78,7 @@ export function HalloBatamStage({ project, lang, open }) {
 export function CireundeuShowcase({ project, lang, open }) {
   return (
     <section id="cireundeu" tabIndex="-1" className="chapter" aria-labelledby="cireundeu-title">
-      <ChapterHeader chapter="cireundeu" category="Community & Full-Stack Systems" title={project.name[lang]} headingId="cireundeu-title">
+      <ChapterHeader chapter="cireundeu" category={chapterEyebrows.cireundeu[lang]} title={project.name[lang]} headingId="cireundeu-title">
         <p className="narrative">{lang ? 'A visitor portal local businesses can update themselves.' : 'Portal wisata yang bisa dikelola sendiri oleh UMKM setempat.'}</p>
       </ChapterHeader>
       <ProjectSignals {...{ project, lang, open }} />

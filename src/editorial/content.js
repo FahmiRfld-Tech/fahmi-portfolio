@@ -48,7 +48,12 @@ export const heroSummary = [
   'I build AI with verifiable answers and web products that communities can run themselves.',
 ]
 
+export function formatDateRange(period, compact = false) {
+  return period.replace(/\s*–\s*/g, compact ? '–' : ' – ')
+}
+
 export const chapterEyebrows = {
+  cireundeu: ['Komunitas & Sistem Full-Stack', 'Community & Full-Stack Systems'],
   batam: ['AI Terapan & Arsitektur RAG', 'Applied AI & RAG Architecture'],
 }
 
