@@ -43,6 +43,16 @@ export const heroHeadline = [
   [['Building ', { accent: 'verified' }, ' AI'], ['systems and ', { accent: 'grounded' }], ['technology for people.']],
 ]
 
+export const heroStageLabels = [
+  ['Simulasi lokal', 'Local simulation'],
+  ['Arsitektur & pengukuran', 'Architecture & measurements'],
+]
+
+export const heroStageNotes = [
+  ['Contoh jawaban menautkan sumber resmi. RAG Trace memuat pengukuran produksi.', 'Example answers cite official sources. RAG Trace shows production measurements.'],
+  ['Trace produksi dan desain SQL memiliki label bukti tersendiri.', 'The production trace and SQL design have separate evidence labels.'],
+]
+
 export const heroMetrics = [
   { number: ['<100 ms', '<100 ms'], label: ['Respons cache semantik', 'Semantic cache response'] },
   { number: ['2 jam → 4 menit', '2 hours → 4 min'], label: ['Waktu edit klip video', 'Video clip editing time'] },

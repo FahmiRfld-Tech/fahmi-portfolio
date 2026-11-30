@@ -4,7 +4,7 @@ import { ArrowUpRight, AudioLines, Pause, Play, Ship, Sparkles, Umbrella, Utensi
 import { batamExamples } from './batam-examples'
 import { External } from './Shared'
 import SegmentTabs from './SegmentTabs'
-import { loadingLabel } from './content'
+import { heroStageLabels, heroStageNotes, loadingLabel } from './content'
 import BatamConversation from './BatamConversation'
 
 const TracePreview = lazy(() => import('./TracePreview'))
@@ -111,7 +111,12 @@ export default function Workbench({ lang, project, evidence }) {
           <p className="workbench-label"><i className="live-dot" aria-hidden="true" /> Bandung, ID <span aria-hidden="true">·</span> <BandungTime /></p>
           <External href={project.preview} className="workbench-domain">batamtes.vercel.app <ArrowUpRight size={13} aria-hidden="true" /></External>
         </div>
-        <span className="workbench-demo" data-mode={mode}><AudioLines size={14} aria-hidden="true" /> {mode ? (lang ? 'Architecture & measurements' : 'Arsitektur & pengukuran') : (lang ? 'Local simulation' : 'Simulasi lokal')}</span>
+        <div className="workbench-badges">
+          {heroStageLabels.map((label, index) => <span className="workbench-demo" data-mode={index}
+            key={label[0]} aria-hidden={index !== mode}>
+            <AudioLines size={14} aria-hidden="true" /> {label[lang]}
+          </span>)}
+        </div>
       </div>
       <SegmentTabs activeIndex={mode} onSelect={index => { stop(); setMode(index) }} label={lang ? 'Demo mode' : 'Mode demo'}
         items={[<><Sparkles size={15} aria-hidden="true" /> Live Chat</>, <><Workflow size={15} aria-hidden="true" /> RAG Trace</>]}>
@@ -145,9 +150,9 @@ export default function Workbench({ lang, project, evidence }) {
           </button>
         })}
       </div>
-      <p className="workbench-note">{mode === 0
-        ? (lang ? 'Example answers cite official sources. RAG Trace shows production measurements.' : 'Contoh jawaban menautkan sumber resmi. RAG Trace memuat pengukuran produksi.')
-        : (lang ? 'The production trace and SQL design have separate evidence labels.' : 'Trace produksi dan desain SQL memiliki label bukti tersendiri.')}</p>
+      <p className="workbench-note">
+        {heroStageNotes.map((note, index) => <span key={note[0]} aria-hidden={index !== mode}>{note[lang]}</span>)}
+      </p>
       <p className="sr-only" aria-live={playing ? 'off' : 'polite'}>{done ? answer + ' ' + example.limit[lang] : (lang ? 'Writing a reply…' : 'Sedang menulis jawaban…')}</p>
     </aside>
   )
