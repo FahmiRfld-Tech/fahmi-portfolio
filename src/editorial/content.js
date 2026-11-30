@@ -48,6 +48,10 @@ export const heroSummary = [
   'I build AI with verifiable answers and web products that communities can run themselves.',
 ]
 
+export const chapterEyebrows = {
+  batam: ['AI Terapan & Arsitektur RAG', 'Applied AI & RAG Architecture'],
+}
+
 export const chapterTitles = {
   experience: ['Kepemimpinan & Pengalaman', 'Leadership & Experience'],
   lab: ['Laboratorium & Eksplorasi', 'Lab & explorations'],

@@ -1,14 +1,16 @@
 import { useEffect, useState } from 'react'
-import { Plus, Layers3 } from 'lucide-react'
+import { Layers3, Maximize2, Plus } from 'lucide-react'
 import Playground from '../Playground'
 import content from '../content.json'
 import RowDeckIndex from './RowDeckIndex'
-import { chapterTitles } from './content'
+import { chapterEyebrows, chapterTitles } from './content'
+import BatamConversation from './BatamConversation'
+import { batamExamples } from './batam-examples'
 import { BrowserFrame, ChapterHeader, ProjectLink, Screenshot } from './Shared'
 
 const projectSignals = {
   batam: [
-    ['2', 'Teks & suara', 'Text & voice'],
+    [null, 'Teks & suara', 'Text & voice'],
     ['ID / EN', 'Bahasa', 'Languages'],
     ['X-Ray', 'Sumber', 'Sources'],
   ],
@@ -22,13 +24,15 @@ const projectSignals = {
 function ProjectSignals({ project, lang, open }) {
   return <div className="project-signals">
     <ul aria-label={lang ? 'Project at a glance' : 'Proyek sekilas'}>
-      {projectSignals[project.id].map(([signal, id, en]) => <li key={signal}><strong>{signal}</strong><span>{lang ? en : id}</span></li>)}
+      {projectSignals[project.id].map(([signal, id, en]) => <li key={id}>{signal && <strong>{signal}</strong>}<span>{lang ? en : id}</span></li>)}
     </ul>
     <button className="key technical-trigger" type="button" aria-haspopup="dialog" onClick={() => open('case', project)}>
       {lang ? 'Technical breakdown' : 'Bedah Teknis'} <span className="technical-count">3</span> <Plus size={16} aria-hidden="true" />
     </button>
   </div>
 }
+
+const ferryExample = batamExamples.find(example => example.icon === 'ferry')
 
 export function HalloBatamStage({ project, lang, open }) {
   const [demo, setDemo] = useState(() => location.hash === '#playground')
@@ -44,20 +48,25 @@ export function HalloBatamStage({ project, lang, open }) {
   return (
     <section id="hallo-batam" className="chapter" aria-labelledby="batam-title" tabIndex="-1">
       <span className="anchor-alias" id="projects" tabIndex="-1" />
-      <ChapterHeader chapter="hallo-batam" category="Applied AI & RAG Architecture" title={project.name[lang]} headingId="batam-title">
+      <ChapterHeader chapter="hallo-batam" category={chapterEyebrows.batam[lang]} title={project.name[lang]} headingId="batam-title">
         <p className="narrative">{lang ? 'Explore Batam with an AI guide that shows its sources.' : 'Jelajahi Batam dengan pemandu AI yang menyertakan sumber.'}</p>
       </ChapterHeader>
       <ProjectSignals {...{ project, lang, open }} />
       <BrowserFrame project={project} actions={<ProjectLink project={project} lang={lang} />}>
         <div className="stage-choices" role="group" aria-label={lang ? 'Stage view' : 'Tampilan panggung'}>
-          <button type="button" aria-pressed={!demo} onClick={() => setDemo(false)}>{lang ? 'Nongsa conversation' : 'Percakapan Nongsa'}</button>
+          <button type="button" aria-pressed={!demo} onClick={() => setDemo(false)}>{ferryExample.short[lang]}</button>
           <button type="button" aria-pressed={demo} onClick={() => setDemo(true)}>{lang ? 'Interactive demo' : 'Demo interaktif'}</button>
+          <button className="stage-enlarge" type="button" aria-haspopup="dialog"
+            aria-label={lang ? 'Enlarge the app screenshot' : 'Perbesar tangkapan layar aplikasi'}
+            onClick={() => open('preview', project)}><Maximize2 size={17} aria-hidden="true" /></button>
         </div>
-        <div className="batam-capture" hidden={demo}>
-          <Screenshot project={project} lang={lang} open={open} />
-        </div>
-        <div hidden={!demo}>
-          <Playground lang={lang} liveUrl={project.preview} />
+        <div className="batam-stage-scroll">
+          <div className="batam-capture" hidden={demo}>
+            <BatamConversation example={ferryExample} text={ferryExample.answer[lang]} lang={lang} done />
+          </div>
+          <div hidden={!demo}>
+            <Playground lang={lang} liveUrl={project.preview} />
+          </div>
         </div>
       </BrowserFrame>
     </section>
