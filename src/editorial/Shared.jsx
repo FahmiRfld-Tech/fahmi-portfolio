@@ -1,4 +1,4 @@
-import { ArrowUpRight, Maximize2 } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Maximize2 } from 'lucide-react'
 import { caseStudies } from '../cases'
 import { chapterNumber, projectActions } from './content'
 
@@ -12,7 +12,8 @@ export function projectUrl(project, lang) {
 
 export function ProjectLink({ project, lang, className = 'text-link', children }) {
   const href = projectUrl(project, lang)
-  const label = children ?? <>{projectActions[project.id][lang]} <ArrowUpRight size={16} aria-hidden="true" /></>
+  const Icon = href.startsWith('/') ? ArrowRight : ArrowUpRight
+  const label = children ?? <>{projectActions[project.id][lang]} <Icon size={16} aria-hidden="true" /></>
   if (href.startsWith('/')) return <a className={className} href={href}>{label}</a>
   return <External href={href} className={className}>{label}</External>
 }

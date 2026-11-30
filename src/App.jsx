@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { ArrowRight, ArrowUpRight, Command, Copy, FileText, GitCommitHorizontal, Images, MapPin, Zap } from 'lucide-react'
+import { ArrowRight, ArrowUp, ArrowUpRight, Command, Copy, FileText, GitCommitHorizontal, Github, Images, MapPin, Zap } from 'lucide-react'
 import content from './content.json'
 import { site } from './config/site'
 import Dialog from './Dialog'
@@ -13,12 +13,14 @@ import useSpotlights from './editorial/useSpotlights'
 import { enhancedMotionMedia } from './editorial/motion'
 import { EditorialTicker } from './editorial/HeroMotion'
 import CopyToast from './editorial/CopyToast'
+import { orderExperience } from './editorial/experience'
 import './editorial/recruiter.css'
 
 const [flagship] = content.projects
 const community = content.projects.find(project => project.id === 'cireundeu')
 const lab = content.projects.filter(project => project !== flagship && project !== community)
 const commitLink = BATAM_UPGRADE
+const experience = orderExperience(content.roles)
 
 const chapterStages = () => import('./editorial/ChapterStages')
 const dossierModule = () => import('./editorial/Dossiers')
@@ -51,6 +53,8 @@ function TopBar({ lang, setLang, openCommand, openIdentity }) {
           <span className="brand-detail"><i className="live-dot" aria-hidden="true" /> M. Fahmi Rifaldi <span className="brand-location">— Bandung, ID</span></span>
         </a>
         <div className="nav-tools">
+          <a className="key icon-key nav-github" href={GITHUB} target="_blank" rel="noopener noreferrer"
+            aria-label={lang ? 'View GitHub profile' : 'Lihat profil GitHub'}><Github size={19} aria-hidden="true" /></a>
           <IdentityTrigger className="nav-identity" lang={lang} onClick={openIdentity} />
           <div className="language-switch" role="group" aria-label={lang ? 'Language' : 'Bahasa'}>
             <button type="button" aria-pressed={!lang} aria-label={lang ? 'ID — Indonesian' : 'ID — Bahasa Indonesia'} onClick={() => setLang(0)}>ID</button>
@@ -79,6 +83,7 @@ export default function App() {
       const id = location.hash.slice(1)
       const labIndex = lab.findIndex(project => id === 'lab-' + project.id)
       if (labIndex !== -1) setOverlay({ type: 'lab', project: labIndex })
+      if (id === 'stack') setOverlay({ type: 'stack' })
       if (id === 'batam-xray') {
         document.getElementById('hallo-batam')?.scrollIntoView({ behavior: 'instant' })
         setOverlay({ type: 'case', project: flagship, initialTab: 2 })
@@ -168,7 +173,7 @@ export default function App() {
     ['3.000+', 'Skala komunitas asrama yang dipimpin.', 'Residents in the community Fahmi helped lead.'],
     ['X-Ray', 'Pemandu wisata AI dengan kutipan sumber.', 'An AI travel guide with inspectable citations.'],
     ['13', 'Anggota tim di balik portal dan CMS UMKM.', 'Team members behind the portal and local-business CMS.'],
-    ['6', 'Peran dari praktikum hingga organisasi mahasiswa.', 'Roles across teaching and student organizations.'],
+    [String(experience.length), 'Peran dari praktikum hingga organisasi mahasiswa.', 'Roles across teaching and student organizations.'],
     ['4', 'Demo video, hafalan, retrieval, dan keamanan AI.', 'Demos spanning video, memorization, retrieval, and AI security.'],
     ['ID / EN', 'Kontak langsung dan CV siap cetak.', 'Direct contact and a print-ready CV.'],
   ]
@@ -211,7 +216,7 @@ export default function App() {
   ]
   const demos = [
     ...content.projects.map(project => ({
-      id: 'live-' + project.id, name: projectActions[project.id][lang] + ' · ' + project.name[lang], keywords: 'live demo aplikasi code kode portal', Icon: ArrowUpRight,
+      id: 'live-' + project.id, name: projectActions[project.id][lang] + ' · ' + project.name[lang], keywords: 'live demo aplikasi code kode portal', Icon: project.preview.startsWith('/') ? ArrowRight : ArrowUpRight,
       stat: project.stack[0], summary: project.summary[lang],
       run: () => {
         const href = projectUrl(project, lang)
@@ -268,7 +273,9 @@ export default function App() {
               <EditorialContact {...{ lang, copyText, openResume }} copied={toast?.success ? toast : null} />
             </DeferredChapter>
           </main>
-          <footer className="wrap site-footer"><span>M. Fahmi Rifaldi</span><span><MapPin size={15} aria-hidden="true" /> Bandung, Indonesia</span></footer>
+          <footer className="wrap site-footer"><span>M. Fahmi Rifaldi</span><span><MapPin size={15} aria-hidden="true" /> Bandung, Indonesia</span>
+            <a className="key back-to-top" href="#prolog"><ArrowUp size={16} aria-hidden="true" /> {lang ? 'Back to top' : 'Kembali ke atas'}</a>
+          </footer>
         </div>
         <div className="dock-lane"><FloatingChapterDock {...{ lang, scrollRoot }} /></div>
       </div>
@@ -289,7 +296,7 @@ export default function App() {
       </Dialog>}
       {(overlay?.type === 'leadership' || overlay?.type === 'lab') && <Suspense fallback={<Dialog title={loadingLabel[lang]} {...{ closeLabel, close }}><div className="deferred-panel" /></Dialog>}>
         <StudioDeck key={overlay.type}
-        type={overlay.type} index={overlay.project} entries={overlay.type === 'lab' ? lab : content.roles}
+        type={overlay.type} index={overlay.project} entries={overlay.type === 'lab' ? lab : experience}
         {...{ lang, closeLabel, close }} openPreview={openLabPreview}
         onChange={index => open(overlay.type, index)} />
       </Suspense>}

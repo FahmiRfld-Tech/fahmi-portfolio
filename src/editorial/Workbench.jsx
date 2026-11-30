@@ -1,10 +1,11 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { useReducedMotionPreference } from './motion'
-import { ArrowUpRight, AudioLines, Pause, Play, Search, ShieldCheck, Ship, Sparkles, Umbrella, Utensils, Workflow } from 'lucide-react'
+import { ArrowUpRight, AudioLines, Pause, Play, Ship, Sparkles, Umbrella, Utensils, Workflow } from 'lucide-react'
 import { batamExamples } from './batam-examples'
 import { External } from './Shared'
 import SegmentTabs from './SegmentTabs'
-import { loadingLabel } from './content'
+import { heroStageLabels, heroStageNotes, loadingLabel } from './content'
+import BatamConversation from './BatamConversation'
 
 const TracePreview = lazy(() => import('./TracePreview'))
 
@@ -27,38 +28,6 @@ function BandungTime() {
     return () => window.clearTimeout(timer)
   }, [])
   return <time dateTime={now.toISOString()}>{bandungClock.format(now)} WIB</time>
-}
-
-function SourceLinks({ example, lang }) {
-  return (
-    <div className="hero-sources" role="group" aria-label={lang ? 'Official references' : 'Rujukan resmi'}>
-      {example.sources.map(([name, href]) => <External key={href} href={href} className="source-chip">
-        <ShieldCheck size={14} aria-hidden="true" /> {name} <ArrowUpRight size={12} aria-hidden="true" />
-      </External>)}
-    </div>
-  )
-}
-
-function ChatPreview({ example, text, done, lang }) {
-  return (
-    <div className="hero-conversation">
-      <p className="hero-question"><Search size={14} aria-hidden="true" /> {example.prompt[lang]}</p>
-      <div className="hero-answer">
-        <span className="answer-icon"><Sparkles size={15} aria-hidden="true" /></span>
-        <div>
-          <strong>Hallo Batam AI</strong>
-          <p className="hero-answer-text" aria-hidden={!done}>
-            <span className="reply-measure" aria-hidden="true">{example.answer[lang]}</span>
-            <span>{text}{!done && <span className="stream-caret" aria-hidden="true" />}</span>
-          </p>
-          <div className="reply-sources" data-ready={done} inert={!done}>
-            <p className="answer-note"><ShieldCheck size={15} aria-hidden="true" /> {example.limit[lang]}</p>
-            <SourceLinks {...{ example, lang }} />
-          </div>
-        </div>
-      </div>
-    </div>
-  )
 }
 
 export default function Workbench({ lang, project, evidence }) {
@@ -142,15 +111,20 @@ export default function Workbench({ lang, project, evidence }) {
           <p className="workbench-label"><i className="live-dot" aria-hidden="true" /> Bandung, ID <span aria-hidden="true">·</span> <BandungTime /></p>
           <External href={project.preview} className="workbench-domain">batamtes.vercel.app <ArrowUpRight size={13} aria-hidden="true" /></External>
         </div>
-        <span className="workbench-demo"><AudioLines size={14} aria-hidden="true" /> {mode ? (lang ? 'Architecture & measurements' : 'Arsitektur & pengukuran') : (lang ? 'Local simulation' : 'Simulasi lokal')}</span>
+        <div className="workbench-badges">
+          {heroStageLabels.map((label, index) => <span className="workbench-demo" data-mode={index}
+            key={label[0]} aria-hidden={index !== mode}>
+            <AudioLines size={14} aria-hidden="true" /> {label[lang]}
+          </span>)}
+        </div>
       </div>
       <SegmentTabs activeIndex={mode} onSelect={index => { stop(); setMode(index) }} label={lang ? 'Demo mode' : 'Mode demo'}
         items={[<><Sparkles size={15} aria-hidden="true" /> Live Chat</>, <><Workflow size={15} aria-hidden="true" /> RAG Trace</>]}>
         {mode => mode === 0 ? <div className="conversation-sizing">
-            <ChatPreview {...{ example, lang, done }} text={done ? answer : answer.slice(0, position)} />
+            <BatamConversation {...{ example, lang, done }} text={done ? answer : answer.slice(0, position)} />
             {batamExamples.filter(item => item !== example).map(item => (
               <div className="conversation-measure" key={item.icon} aria-hidden="true" inert>
-                <ChatPreview example={item} lang={lang} done text={item.answer[lang]} />
+                <BatamConversation example={item} lang={lang} done text={item.answer[lang]} />
               </div>
             ))}
           </div> : <Suspense fallback={<div className="deferred-trace" role="status" aria-label={loadingLabel[lang]} />}>
@@ -176,9 +150,9 @@ export default function Workbench({ lang, project, evidence }) {
           </button>
         })}
       </div>
-      <p className="workbench-note">{mode === 0
-        ? (lang ? 'Example answers cite official sources. RAG Trace shows production measurements.' : 'Contoh jawaban menautkan sumber resmi. RAG Trace memuat pengukuran produksi.')
-        : (lang ? 'The production trace and SQL design have separate evidence labels.' : 'Trace produksi dan desain SQL memiliki label bukti tersendiri.')}</p>
+      <p className="workbench-note">
+        {heroStageNotes.map((note, index) => <span key={note[0]} aria-hidden={index !== mode}>{note[lang]}</span>)}
+      </p>
       <p className="sr-only" aria-live={playing ? 'off' : 'polite'}>{done ? answer + ' ' + example.limit[lang] : (lang ? 'Writing a reply…' : 'Sedang menulis jawaban…')}</p>
     </aside>
   )

@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowDown, ArrowUpRight, FileText } from 'lucide-react'
+import { ArrowDown, FileText } from 'lucide-react'
 import { HeroHeadline, HeroMetrics } from './HeroMotion'
-import content from '../content.json'
 import { identity } from '../config/site'
 import Workbench from './Workbench'
-import { chapterNumber, chapters, heroSummary } from './content'
+import { chapterNumber, chapters, heroMetrics, heroSummary } from './content'
 
 export function FloatingChapterDock({ lang, scrollRoot }) {
   const [active, setActive] = useState('prolog')
@@ -52,9 +51,15 @@ export function FloatingChapterDock({ lang, scrollRoot }) {
       }
       setRetired(visibleEndSections.size > 0)
     }, { root })
-    const resize = new ResizeObserver(submit)
+    const resize = new ResizeObserver(entries => {
+      if (entries.some(entry => entry.target === nav)) {
+        root.parentElement.style.setProperty('--dock-height', nav.offsetHeight + 'px')
+      }
+      submit()
+    })
     endObserver.observe(footer)
     resize.observe(root)
+    resize.observe(nav)
     resize.observe(root.querySelector('main'))
     root.addEventListener('scroll', submit, { passive: true })
     sync()
@@ -71,7 +76,7 @@ export function FloatingChapterDock({ lang, scrollRoot }) {
       <span className="dock-progress" aria-hidden="true" />
       {chapters.map(({ id, label }) => (
         <a key={id} href={'#' + id} aria-current={id === active ? 'location' : undefined}>
-          {id === 'contact' ? <ArrowUpRight size={13} aria-hidden="true" /> : <span className="dock-index">{chapterNumber(id)}</span>}
+          {id === 'contact' ? <ArrowDown size={13} aria-hidden="true" /> : <span className="dock-index">{chapterNumber(id)}</span>}
           <span>{label[lang]}</span>
         </a>
       ))}
@@ -80,12 +85,6 @@ export function FloatingChapterDock({ lang, scrollRoot }) {
 }
 
 export function EditorialProlog({ lang, openResume, project, evidence }) {
-  const metrics = [
-    { number: content.metrics[2].number, label: ['Penghuni Asrama Dipimpin', 'Dormitory Residents Led'] },
-    { number: content.metrics[1].number, label: ['Mahasiswa & Praktikan Dibimbing', 'Students Mentored'] },
-    { number: content.metrics[0].number, label: ['Anggota Tim Lintas Disiplin', 'Cross-Functional Team Members'] },
-    { number: ['4+', '4+'], label: ['Sistem Produksi & Riset AI', 'Production & AI Research Systems'] },
-  ]
   return (
     <section id="prolog" className="prolog" aria-labelledby="thesis" tabIndex="-1">
       <div className="prolog-heading">
@@ -102,7 +101,7 @@ export function EditorialProlog({ lang, openResume, project, evidence }) {
         </div>
       </div>
       <Workbench {...{ lang, project, evidence }} />
-      <HeroMetrics {...{ metrics, lang }} />
+      <HeroMetrics metrics={heroMetrics} lang={lang} />
     </section>
   )
 }
