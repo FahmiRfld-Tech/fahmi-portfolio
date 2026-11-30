@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { ArrowRight, ArrowUpRight, Command, Copy, FileText, GitCommitHorizontal, Images, MapPin, Zap } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Command, Copy, FileText, GitCommitHorizontal, Github, Images, MapPin, Zap } from 'lucide-react'
 import content from './content.json'
 import { site } from './config/site'
 import Dialog from './Dialog'
@@ -51,6 +51,8 @@ function TopBar({ lang, setLang, openCommand, openIdentity }) {
           <span className="brand-detail"><i className="live-dot" aria-hidden="true" /> M. Fahmi Rifaldi <span className="brand-location">— Bandung, ID</span></span>
         </a>
         <div className="nav-tools">
+          <a className="key icon-key nav-github" href={GITHUB} target="_blank" rel="noopener noreferrer"
+            aria-label={lang ? 'View GitHub profile' : 'Lihat profil GitHub'}><Github size={19} aria-hidden="true" /></a>
           <IdentityTrigger className="nav-identity" lang={lang} onClick={openIdentity} />
           <div className="language-switch" role="group" aria-label={lang ? 'Language' : 'Bahasa'}>
             <button type="button" aria-pressed={!lang} aria-label={lang ? 'ID — Indonesian' : 'ID — Bahasa Indonesia'} onClick={() => setLang(0)}>ID</button>

@@ -6,7 +6,7 @@ export const chapters = [
   { id: 'prolog', label: ['Prolog', 'Prologue'] },
   { id: 'hallo-batam', label: ['AI', 'AI'] },
   { id: 'cireundeu', label: ['Komunitas', 'Community'] },
-  { id: 'experience', label: ['Perjalanan', 'Journey'] },
+  { id: 'experience', label: ['Pengalaman', 'Experience'] },
   { id: 'lab', label: ['Lab', 'Lab'] },
   { id: 'contact', label: ['Kontak', 'Contact'] },
 ]

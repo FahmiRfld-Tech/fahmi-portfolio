@@ -107,7 +107,8 @@
   --type-small: .8125rem;
   --type-label: .75rem;
   --chapter-space: clamp(9rem, 12vw, 12.5rem);
-  --dock-clearance: 112px;
+  --dock-height: 64px;
+  --chapter-anchor-offset: 72px;
   font-family: var(--font-sans);
   font-synthesis: none;
   color-scheme: dark;
@@ -126,7 +127,7 @@ button:disabled, button[aria-disabled="true"] { opacity: .57; cursor: default; }
 button, a, input { -webkit-tap-highlight-color: transparent; }
 svg { flex: none; }
 :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 4px; }
-[id][tabindex="-1"] { scroll-margin-top: 30px; }
+[id][tabindex="-1"] { scroll-margin-top: var(--chapter-anchor-offset); }
 [hidden] { display: none !important; }
 ::selection { color: var(--color-canvas); background: var(--color-brand); }
 .wrap { width: min(var(--content-width), 100% - 2 * var(--gutter)); margin-inline: auto; }
@@ -435,7 +436,6 @@ body:has(dialog[open]), body:has(dialog[open]) .portfolio-scroll { overflow: hid
   .timeline-insight { margin-left: 55px; }
 }
 @media (max-width: 575px) {
-  :root { --dock-clearance: 95px; }
   :root { --gutter: var(--space-4); }
   .top-content { min-height: 60px; gap: 8px; }
   .brand { gap: 10px; }
@@ -499,7 +499,12 @@ body:has(dialog[open]), body:has(dialog[open]) .portfolio-scroll { overflow: hid
 }
 .portfolio-scroll { overflow-y: auto; overflow-x: clip; min-width: 0; scroll-padding-bottom: 12px; }
 .dock-lane { display: grid; place-items: center; padding: 8px 0 max(13px, env(safe-area-inset-bottom)); }
-.chapter-dock[data-retired="true"] { opacity: 0; transform: translateY(24px); pointer-events: none; }
+.chapter-dock[data-retired="true"], body:has(dialog[open]) .chapter-dock {
+  opacity: 0; transform: translateY(24px); pointer-events: none;
+}
+.portfolio-scroll > main { padding-bottom: calc(var(--dock-height) + env(safe-area-inset-bottom)); }
+.nav-github.key { display: none; }
+@media (min-width: 1024px) { .nav-github.key { display: inline-flex; } }
 
 .stack-legend, .stack-options { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0; }
 .stack-legend { margin-bottom: 9px; color: var(--color-muted-text); list-style: none; }

@@ -51,9 +51,15 @@ export function FloatingChapterDock({ lang, scrollRoot }) {
       }
       setRetired(visibleEndSections.size > 0)
     }, { root })
-    const resize = new ResizeObserver(submit)
+    const resize = new ResizeObserver(entries => {
+      if (entries.some(entry => entry.target === nav)) {
+        root.parentElement.style.setProperty('--dock-height', nav.offsetHeight + 'px')
+      }
+      submit()
+    })
     endObserver.observe(footer)
     resize.observe(root)
+    resize.observe(nav)
     resize.observe(root.querySelector('main'))
     root.addEventListener('scroll', submit, { passive: true })
     sync()
