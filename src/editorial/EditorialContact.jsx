@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowUpRight, Check, Copy, FileText } from 'lucide-react'
+import { ArrowUpRight, Check, Copy, FileText, Mail } from 'lucide-react'
 import content from '../content.json'
 import { EMAIL, GITHUB, LINKEDIN, chapterTitles, resumeLabel } from './content'
 import SegmentTabs from './SegmentTabs'
@@ -32,29 +32,34 @@ const briefs = [
   },
 ]
 
-function QuickBrief({ lang, copied, copyText }) {
-  const [selection, setSelection] = useState(0)
-  const { draft, subject } = briefs[selection]
-  const draftCopied = copied?.kind === 'draft' && copied.value === draft[lang]
+const signOff = ['— [Nama], [Perusahaan]', '— [Name], [Company]']
+const draftFor = (index, lang) => briefs[index].draft[lang] + '\n\n' + signOff[lang]
+const showLinkedIn = LINKEDIN.startsWith('https://www.linkedin.com/in/') && LINKEDIN.length > 'https://www.linkedin.com/in/'.length
+
+function QuickBrief({ lang, copied, copyText, selection, setSelection }) {
+  const draft = draftFor(selection, lang)
+  const draftCopied = copied?.kind === 'draft' && copied.value === draft
   const DraftIcon = draftCopied ? Check : Copy
-  const mail = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject[lang]) + '&body=' + encodeURIComponent(draft[lang])
   return (
     <section className="quick-brief" aria-labelledby="brief-heading">
       <h3 id="brief-heading" className="eyebrow">{lang ? 'Quick Conversation Starter' : 'Mulai Percakapan Cepat'}</h3>
-      <SegmentTabs label={lang ? 'Conversation topic' : 'Topik percakapan'} onSelect={setSelection} items={briefs.map(brief => brief.label[lang])}>
-        {index => <p className="brief-draft">{briefs[index].draft[lang]}</p>}
+      <SegmentTabs label={lang ? 'Conversation topic' : 'Topik percakapan'} activeIndex={selection} onSelect={setSelection} items={briefs.map(brief => brief.label[lang])}>
+        {index => <p className="brief-draft">{draftFor(index, lang)}</p>}
       </SegmentTabs>
       <div className="actions brief-actions">
-        <button className="key brief-copy" type="button" onClick={() => copyText(draft[lang], 'draft')}>
+        <button className="key brief-copy" type="button" onClick={() => copyText(draft, 'draft')}>
           <DraftIcon size={15} aria-hidden="true" /> {draftCopied ? (lang ? 'Draft copied' : 'Draf disalin') : (lang ? 'Copy message draft' : 'Salin draf pesan')}
         </button>
-        <a className="text-link" href={mail}>{lang ? 'Send via email' : 'Kirim via Email'} <ArrowUpRight size={15} aria-hidden="true" /></a>
       </div>
     </section>
   )
 }
 
 export default function EditorialContact({ lang, copied, copyText, openResume }) {
+  const [selection, setSelection] = useState(0)
+  const subject = encodeURIComponent(briefs[selection].subject[lang])
+  const body = encodeURIComponent(draftFor(selection, lang))
+  const mail = 'mailto:' + EMAIL + '?subject=' + subject + '&body=' + body
   const emailCopied = copied?.kind === 'email'
   const EmailIcon = emailCopied ? Check : Copy
   return (
@@ -64,18 +69,21 @@ export default function EditorialContact({ lang, copied, copyText, openResume })
         <h2 id="contact-title">{chapterTitles.contact[lang]}</h2>
         <p className="eyebrow contact-status"><i className="live-dot" aria-hidden="true" /> {content.copy.availability[lang]}</p>
         <div className="actions contact-actions">
-          <button className="key primary" data-magnetic="" type="button" onClick={() => copyText(EMAIL, 'email')}>
-            <EmailIcon size={17} aria-hidden="true" /> {emailCopied ? (lang ? 'Email copied' : 'Email disalin') : (lang ? 'Copy email' : 'Salin email')}
+          <a className="key primary" data-magnetic="" href={mail}>
+            <Mail size={17} aria-hidden="true" /> {lang ? 'Send via email' : 'Kirim via Email'}
+          </a>
+          <button className="key email-copy-chip" type="button" onClick={() => copyText(EMAIL, 'email')}
+            aria-label={EMAIL + (lang ? ' · copy email' : ' · salin email')}>
+            <EmailIcon size={16} aria-hidden="true" /> {EMAIL}
           </button>
           <div className="contact-secondary">
             <External className="key" href={GITHUB}>GitHub <ArrowUpRight size={15} aria-hidden="true" /></External>
-            <External className="key" href={LINKEDIN}>LinkedIn <ArrowUpRight size={15} aria-hidden="true" /></External>
+            {showLinkedIn && <External className="key" href={LINKEDIN}>LinkedIn <ArrowUpRight size={15} aria-hidden="true" /></External>}
             <button className="key resume-action" type="button" onClick={openResume}><FileText size={16} aria-hidden="true" /> {resumeLabel[lang]}</button>
           </div>
         </div>
-        <a className="email-address" href={'mailto:' + EMAIL}>{EMAIL}</a>
       </div>
-      <QuickBrief {...{ lang, copied, copyText }} />
+      <QuickBrief {...{ lang, copied, copyText, selection, setSelection }} />
     </section>
   )
 }

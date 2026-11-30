@@ -361,7 +361,7 @@ svg { flex: none; }
 .email-address:hover { color: var(--color-ink); }
 kbd { padding: 3px 7px; border: 1px solid var(--color-hairline); border-radius: 4px; color: var(--color-muted-text); background: var(--color-surface); font: 500 .75rem var(--font-mono); }
 .site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-top: 40px; padding: 24px 0 max(40px, env(safe-area-inset-bottom)); border-top: 1px solid var(--color-hairline); font-size: .82rem; color: var(--color-muted-text); }
-.site-footer span:last-child { display: flex; gap: 6px; align-items: center; }
+.site-footer span:has(svg) { display: flex; gap: 6px; align-items: center; }
 
 .playground-section { padding: clamp(16px, 3vw, 34px); }
 .play-intro { margin-bottom: 15px; }
@@ -841,7 +841,7 @@ body:has(dialog[open]), body:has(dialog[open]) .portfolio-scroll { overflow: hid
 }
 .contact-status .live-dot { flex: none; animation: status-pulse 2s ease-out infinite; }
 .contact-actions { margin-top: 18px; gap: 9px; }
-.contact-secondary { display: flex; flex-wrap: wrap; gap: 7px; }
+.contact-secondary { display: flex; flex-basis: 100%; flex-wrap: wrap; gap: 7px; }
 .contact-actions .key.primary {
   color: var(--color-canvas); min-width: 156px; font-weight: 750; font-size: 1.1875rem; line-height: 1.15;
 }
@@ -849,10 +849,7 @@ body:has(dialog[open]), body:has(dialog[open]) .portfolio-scroll { overflow: hid
   padding-inline: 10px; gap: 5px; background: var(--color-pill); border-color: #dcd7cd;
 }
 .contact-secondary .key:hover { background: #e4dfd5; }
-.epilog .email-address {
-  color: var(--color-tech); margin-top: 5px; text-decoration: underline; text-underline-offset: 4px;
-}
-.epilog .email-address:hover { color: var(--color-ink); }
+.epilog .email-copy-chip { color: var(--color-tech); min-width: 44px; min-height: 44px; overflow-wrap: anywhere; text-align: left; }
 
 .quick-brief {
   align-self: center; min-width: 0; padding: clamp(15px, 2vw, 24px); border: 1px solid #dfdbd2;
@@ -868,10 +865,9 @@ body:has(dialog[open]), body:has(dialog[open]) .portfolio-scroll { overflow: hid
 .brief-draft {
   margin-top: 12px; padding: 14px; min-height: 7.4rem; font-size: .875rem; line-height: 1.6;
   border: 1px solid #dfdbd2; border-radius: 8px; background: var(--color-surface);
-  color: var(--color-narrative); user-select: text;
+  color: var(--color-narrative); user-select: text; white-space: pre-line;
 }
 .brief-actions { gap: 4px 14px; margin-top: 10px; }
-.brief-actions .text-link { color: var(--color-tech); }
 .brief-copy { padding-inline: 9px; }
 
 @media (min-width: 901px) {
@@ -879,7 +875,7 @@ body:has(dialog[open]), body:has(dialog[open]) .portfolio-scroll { overflow: hid
 }
 @media (max-width: 575px) {
   .quick-brief .segment-tabs { flex-direction: column; }
-  .quick-brief .segment-tabs button { justify-content: start; min-height: 40px; padding-inline: 9px; }
+  .quick-brief .segment-tabs button { justify-content: start; min-height: 44px; padding-inline: 9px; }
   .brief-draft { min-height: 0; }
   .site-footer { margin-top: 30px; padding-top: 18px; }
 }

@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { ArrowRight, ArrowUpRight, Command, Copy, FileText, GitCommitHorizontal, Github, Images, MapPin, Zap } from 'lucide-react'
+import { ArrowRight, ArrowUp, ArrowUpRight, Command, Copy, FileText, GitCommitHorizontal, Github, Images, MapPin, Zap } from 'lucide-react'
 import content from './content.json'
 import { site } from './config/site'
 import Dialog from './Dialog'
@@ -273,7 +273,9 @@ export default function App() {
               <EditorialContact {...{ lang, copyText, openResume }} copied={toast?.success ? toast : null} />
             </DeferredChapter>
           </main>
-          <footer className="wrap site-footer"><span>M. Fahmi Rifaldi</span><span><MapPin size={15} aria-hidden="true" /> Bandung, Indonesia</span></footer>
+          <footer className="wrap site-footer"><span>M. Fahmi Rifaldi</span><span><MapPin size={15} aria-hidden="true" /> Bandung, Indonesia</span>
+            <a className="key back-to-top" href="#prolog"><ArrowUp size={16} aria-hidden="true" /> {lang ? 'Back to top' : 'Kembali ke atas'}</a>
+          </footer>
         </div>
         <div className="dock-lane"><FloatingChapterDock {...{ lang, scrollRoot }} /></div>
       </div>
