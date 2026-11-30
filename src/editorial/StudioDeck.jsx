@@ -117,13 +117,14 @@ export default function StudioDeck({ type, index, entries, lang, close, closeLab
     </button>
   </div>
 
-  return <Dialog className="studio-dossier" title={title} eyebrow={chapter} contentKey={index}
+  return <Dialog className="studio-dossier" title={title} eyebrow={chapter + ' · ' + showNumber(index + 1)} contentKey={index}
     onKeyDown={navigate} footer={actions} {...{ close, closeLabel }}
     headDetails={<div className="studio-head-details">
       <p>{organization}<span>{period}</span></p>
       <DeckStats key={index} stats={entry.stats} lang={lang} />
     </div>}>
     <div className="studio-dossier-body" key={index}>
+      {project && <p className="dossier-summary">{project.summary[lang]}</p>}
       <ul className="studio-impact">{entry.impact.map(impact => <li key={impact[0]}>{impact[lang]}</li>)}</ul>
       {project && <><LabDeckBody {...{ project, lang, openPreview }} />
         <div className="actions studio-project-links"><ProjectDossierActions {...{ project, lang }} /></div></>}

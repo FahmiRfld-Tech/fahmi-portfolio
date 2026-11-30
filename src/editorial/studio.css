@@ -181,6 +181,7 @@
 .studio-impact {
   display: grid;
   gap: 7px;
+  max-width: var(--measure);
   padding: 0 0 0 17px;
   margin: 0 0 12px;
   font-size: .86rem;
