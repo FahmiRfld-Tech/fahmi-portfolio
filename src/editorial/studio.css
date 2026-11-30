@@ -105,6 +105,16 @@
 .studio-index .row-trigger .row-icon { color: var(--color-muted-text); }
 .studio-index .row-trigger:hover .row-icon, .studio-index .row-trigger:focus-visible .row-icon { color: var(--color-brand); }
 .studio-index [data-lit]::after { z-index: 3; }
+.studio-index > li.glass:is(:hover, :focus-within) { background: var(--color-raised); border-color: var(--color-control-hover-border); }
+.experience-filters { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-block-end: var(--space-4); }
+.experience-filters .key { min-height: 44px; border-radius: 999px; }
+.experience-filters .key[aria-pressed="true"] { background: var(--color-accent-tint); border-color: var(--color-brand); }
+.row-tags { display: none; }
+@media (min-width: 1024px) {
+  .timeline.studio-index .row-trigger { grid-template-columns: 32px minmax(0, 1fr) minmax(14rem, auto) minmax(10rem, auto) 20px; }
+  .row-tags { display: flex; gap: 5px; flex-wrap: wrap; }
+  .row-tags > span { padding: 3px 7px; border: 1px solid var(--color-control-border); border-radius: 999px; color: var(--color-muted-text); font: 500 var(--type-label)/1.35 var(--font-sans); }
+}
 
 .dialog.studio-dossier[open] {
   --sheet-spring: cubic-bezier(.22, 1, .36, 1);

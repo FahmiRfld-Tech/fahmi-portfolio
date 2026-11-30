@@ -1,6 +1,6 @@
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import Dialog from '../Dialog'
-import { labMeta } from './content'
+import { formatDateRange, labMeta } from './content'
 import { ProjectDossier, ProjectDossierActions } from './Dossiers'
 import LabPreview from './LabPreview'
 import ClipperInspector from './ClipperInspector'
@@ -91,7 +91,7 @@ export default function StudioDeck({ type, index, entries, lang, close, closeLab
   const entry = isLab ? labEntries[project.id] : entries[index]
   const title = isLab ? project.name[lang] : entry.role
   const organization = isLab ? labMeta[project.id][lang] : entry.org[lang]
-  const period = isLab ? project.category[lang].split(' / ')[0] : entry.date[lang]
+  const period = isLab ? project.category[lang].split(' / ')[0] : formatDateRange(entry.date[lang])
   const chapter = isLab ? (lang ? '05 / Lab' : '05 / Laboratorium') : (lang ? '04 / Leadership' : '04 / Kepemimpinan')
   const showNumber = number => String(number).padStart(2, '0')
 

@@ -16,7 +16,7 @@ export default function RowDeckIndex({ rows, className, rowClassName, onOpen }) 
 
   useEffect(() => {
     const layout = new ResizeObserver(() => {
-      if (active.current) highlight(active.current)
+      if (active.current) highlight(active.current.isConnected ? active.current : null)
     })
     layout.observe(list.current)
     return () => layout.disconnect()
@@ -25,13 +25,14 @@ export default function RowDeckIndex({ rows, className, rowClassName, onOpen }) 
   return <ol ref={list} className={className + ' studio-index'}
     onPointerLeave={() => highlight(null)}
     onBlur={event => { if (!list.current.contains(event.relatedTarget)) highlight(null) }}>
-    {rows.map(({ id, title, subtitle, date }, index) =>
-      <li id={id} tabIndex={id ? -1 : undefined} key={title} className={rowClassName + ' glass'} data-spotlight=""
+    {rows.map(({ id, title, subtitle, date, tags, index: number }, index) =>
+      <li id={id} tabIndex={id ? -1 : undefined} key={title} data-row-title={title} className={rowClassName + ' glass'} data-spotlight=""
         onPointerEnter={event => { if (event.pointerType === 'mouse') highlight(event.currentTarget) }}
         onFocus={event => highlight(event.currentTarget)}>
         <button className="row-trigger" type="button" aria-haspopup="dialog" onClick={() => onOpen(index)}>
-          <span className="row-number">{String(index + 1).padStart(2, '0')}</span>
+          <span className="row-number">{String((number ?? index) + 1).padStart(2, '0')}</span>
           <span className="studio-row-copy"><strong>{title}</strong><span className="studio-row-subtitle">{subtitle}</span></span>
+          {tags && <span className="row-tags">{tags.map(tag => <span key={tag}>{tag}</span>)}</span>}
           <span className="date">{date}</span>
           <Plus className="row-icon" size={17} aria-hidden="true" />
         </button>

@@ -13,12 +13,14 @@ import useSpotlights from './editorial/useSpotlights'
 import { enhancedMotionMedia } from './editorial/motion'
 import { EditorialTicker } from './editorial/HeroMotion'
 import CopyToast from './editorial/CopyToast'
+import { orderExperience } from './editorial/experience'
 import './editorial/recruiter.css'
 
 const [flagship] = content.projects
 const community = content.projects.find(project => project.id === 'cireundeu')
 const lab = content.projects.filter(project => project !== flagship && project !== community)
 const commitLink = BATAM_UPGRADE
+const experience = orderExperience(content.roles)
 
 const chapterStages = () => import('./editorial/ChapterStages')
 const dossierModule = () => import('./editorial/Dossiers')
@@ -81,6 +83,7 @@ export default function App() {
       const id = location.hash.slice(1)
       const labIndex = lab.findIndex(project => id === 'lab-' + project.id)
       if (labIndex !== -1) setOverlay({ type: 'lab', project: labIndex })
+      if (id === 'stack') setOverlay({ type: 'stack' })
       if (id === 'batam-xray') {
         document.getElementById('hallo-batam')?.scrollIntoView({ behavior: 'instant' })
         setOverlay({ type: 'case', project: flagship, initialTab: 2 })
@@ -170,7 +173,7 @@ export default function App() {
     ['3.000+', 'Skala komunitas asrama yang dipimpin.', 'Residents in the community Fahmi helped lead.'],
     ['X-Ray', 'Pemandu wisata AI dengan kutipan sumber.', 'An AI travel guide with inspectable citations.'],
     ['13', 'Anggota tim di balik portal dan CMS UMKM.', 'Team members behind the portal and local-business CMS.'],
-    ['6', 'Peran dari praktikum hingga organisasi mahasiswa.', 'Roles across teaching and student organizations.'],
+    [String(experience.length), 'Peran dari praktikum hingga organisasi mahasiswa.', 'Roles across teaching and student organizations.'],
     ['4', 'Demo video, hafalan, retrieval, dan keamanan AI.', 'Demos spanning video, memorization, retrieval, and AI security.'],
     ['ID / EN', 'Kontak langsung dan CV siap cetak.', 'Direct contact and a print-ready CV.'],
   ]
@@ -291,7 +294,7 @@ export default function App() {
       </Dialog>}
       {(overlay?.type === 'leadership' || overlay?.type === 'lab') && <Suspense fallback={<Dialog title={loadingLabel[lang]} {...{ closeLabel, close }}><div className="deferred-panel" /></Dialog>}>
         <StudioDeck key={overlay.type}
-        type={overlay.type} index={overlay.project} entries={overlay.type === 'lab' ? lab : content.roles}
+        type={overlay.type} index={overlay.project} entries={overlay.type === 'lab' ? lab : experience}
         {...{ lang, closeLabel, close }} openPreview={openLabPreview}
         onChange={index => open(overlay.type, index)} />
       </Suspense>}

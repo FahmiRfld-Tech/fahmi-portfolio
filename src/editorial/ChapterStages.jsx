@@ -1,11 +1,13 @@
-import { useEffect, useState } from 'react'
-import { Layers3, Maximize2, Plus } from 'lucide-react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Maximize2, Plus } from 'lucide-react'
 import Playground from '../Playground'
 import content from '../content.json'
 import RowDeckIndex from './RowDeckIndex'
 import { chapterEyebrows, chapterTitles, formatDateRange } from './content'
 import BatamConversation from './BatamConversation'
 import { batamExamples } from './batam-examples'
+import { experienceFilters, experienceOrder, orderExperience } from './experience'
+import { useReducedMotionPreference } from './motion'
 import { BrowserFrame, ChapterHeader, ProjectLink, Screenshot } from './Shared'
 
 const cireundeuPeriod = content.roles.find(entry => entry.role === 'Project Manager & Full-Stack Lead').date
@@ -89,17 +91,54 @@ export function CireundeuShowcase({ project, lang, open }) {
   )
 }
 
+const orderedRoles = orderExperience(content.roles)
+
 export function LeadershipTimeline({ lang, open }) {
+  const [filter, setFilter] = useState('all')
+  const list = useRef(null)
+  const positions = useRef(null)
+  const reduce = useReducedMotionPreference()
+  const rows = orderedRoles.flatMap(({ role, org, date }, index) => {
+    const tags = experienceOrder[index][1]
+    return filter === 'all' || tags.includes(filter) ? [{
+      title: role, subtitle: org[lang], date: formatDateRange(date[lang]), index,
+      tags: tags.map(tag => experienceFilters[tag][lang]),
+    }] : []
+  })
+
+  function filterBy(next) {
+    if (next === filter) return
+    positions.current = reduce ? null : new Map([...list.current.querySelectorAll('li[data-row-title]')]
+      .map(row => [row.dataset.rowTitle, row.getBoundingClientRect().top]))
+    setFilter(next)
+  }
+
+  useLayoutEffect(() => {
+    const previous = positions.current
+    positions.current = null
+    if (!previous || reduce) return
+    const timing = { duration: 250, easing: 'cubic-bezier(.22, 1, .36, 1)' }
+    const animations = [...list.current.querySelectorAll('li[data-row-title]')].map(row => {
+      const start = previous.get(row.dataset.rowTitle)
+      if (start === undefined) return row.animate([{ opacity: 0 }, { opacity: 1 }], timing)
+      const delta = start - row.getBoundingClientRect().top
+      return delta ? row.animate([{ transform: 'translateY(' + delta + 'px)' }, { transform: 'translateY(0)' }], timing) : null
+    })
+    return () => animations.forEach(animation => animation?.cancel())
+  }, [filter, reduce])
+
   return (
     <section id="experience" tabIndex="-1" className="chapter" aria-labelledby="experience-title">
       <ChapterHeader chapter="experience" category="2024–2026" headingId="experience-title"
         title={chapterTitles.experience[lang]} />
-      <RowDeckIndex className="timeline" rowClassName="timeline-row" onOpen={index => open('leadership', index)}
-        rows={content.roles.map(({ role, org, date }) => ({ title: role, subtitle: org[lang], date: date[lang] }))} />
-      <div id="stack" className="chapter-actions">
-        <button className="key" type="button" aria-haspopup="dialog" onClick={() => open('stack')}>
-          <Layers3 size={16} aria-hidden="true" />{lang ? 'Tools & education' : 'Teknologi & pendidikan'}
-        </button>
+      <span className="anchor-alias" id="stack" tabIndex="-1" />
+      <div className="experience-filters" role="group" aria-label={lang ? 'Filter experience' : 'Saring pengalaman'}>
+        {Object.entries(experienceFilters).map(([key, label]) => <button key={key} type="button"
+          className="key" aria-pressed={filter === key} onClick={() => filterBy(key)}>{label[lang]}</button>)}
+      </div>
+      <div ref={list}>
+        <RowDeckIndex className="timeline" rowClassName="timeline-row"
+          onOpen={index => open('leadership', rows[index].index)} rows={rows} />
       </div>
     </section>
   )
