@@ -286,7 +286,7 @@ function App() {
   const hasSubtitles = selected && cues.some(cue => cue.start < selected.end && cue.end > selected.start)
   return <>
     <header className="top"><div className="workspace top-content">
-      <a href={lang ? "/?lang=en#projects" : "/#projects"}><ArrowLeft size={17} /> {t('back')}</a>
+      <a href={lang ? "/?lang=en#projects" : "/#projects"}><ArrowLeft aria-hidden="true" size={17} /> {t('back')}</a>
       <div className="locale" aria-label={lang ? 'Language' : 'Bahasa'} role="group">
         <button type="button" aria-pressed={!lang} onClick={() => setLang(0)} aria-label="Bahasa Indonesia">ID</button>
         <button type="button" aria-pressed={!!lang} onClick={() => setLang(1)} aria-label="English">EN</button>
@@ -295,12 +295,12 @@ function App() {
     <main className="workspace">
       <section className="intro" aria-labelledby="page-title">
         <div><h1 id="page-title"><Scissors aria-hidden="true" size={34} /> AI Video Clipper</h1><p>{t('lead')}</p></div>
-        <p className="private"><ShieldCheck size={17} /> {t('private')}</p>
+        <p className="private"><ShieldCheck aria-hidden="true" size={17} /> {t('private')}</p>
       </section>
       <div className="editor">
         <section className="panel monitor" aria-labelledby="monitor-title">
           <div className="panel-header">
-            <h2 id="monitor-title"><Video size={17} /> {t('media')}</h2>
+            <h2 id="monitor-title"><Video aria-hidden="true" size={17} /> {t('media')}</h2>
             <span className="time" role="status">
               {selected
                 ? (lang ? 'Clip ' : 'Klip ') + clock(selected.start) + '–' + clock(selected.end)
@@ -319,10 +319,10 @@ function App() {
               }} />
           </div>
           <div className="media-details">
-            <span className="source-name"><Film size={16} /> {source.name}</span>
+            <span className="source-name"><Film aria-hidden="true" size={16} /> {source.name}</span>
             <div className="actions">
               {(source !== sample) && <button className="plain" type="button" disabled={!!task} onClick={() => load(sample)}>{t('sample')}</button>}
-              <label className="button control"><Upload size={16} />{t('replace')}<input type="file" accept="video/mp4,video/webm" disabled={!!task} onChange={event => {
+              <label className="button control"><Upload aria-hidden="true" size={16} />{t('replace')}<input type="file" accept="video/mp4,video/webm" disabled={!!task} onChange={event => {
                 uploadVideo(event.target.files[0]); event.target.value = ''
               }} /></label>
             </div>
@@ -335,26 +335,26 @@ function App() {
             </fieldset>
             <div className="actions">
               {portrait ? <button className="button" type="button" onClick={() => { video.current.pause(); previewEnd.current = null; setPortrait(false) }}>{t('sourceView')}</button>
-                : <button className="button" type="button" disabled={!selected || !!task} onClick={play}><Play size={16} /> {t('preview')}</button>}
+                : <button className="button" type="button" disabled={!selected || !!task} onClick={play}><Play aria-hidden="true" size={16} /> {t('preview')}</button>}
             </div>
           </div>
           <div className="panel-footer actions">
             <button className="button primary" type="button" disabled={!selected || !!task} onClick={renderClip}>
-              <Download size={17} />{t('export')}
+              <Download aria-hidden="true" size={17} />{t('export')}
             </button>
-            <button className="button" type="button" disabled={!hasSubtitles || !!task} onClick={downloadSrt}><Captions size={17} />{t('srt')}</button>
-            {result && <a className="button download" href={result.url} download={result.name}><Check size={16} />{t('output')} .{result.name.split('.').at(-1)}</a>}
+            <button className="button" type="button" disabled={!hasSubtitles || !!task} onClick={downloadSrt}><Captions aria-hidden="true" size={17} />{t('srt')}</button>
+            {result && <a className="button download" href={result.url} download={result.name}><Check aria-hidden="true" size={16} />{t('output')} .{result.name.split('.').at(-1)}</a>}
           </div>
         </section>
         <aside className="sidebar">
           <section className="panel" aria-labelledby="transcript-title">
-            <div className="panel-header"><h2 id="transcript-title"><Captions size={18} />{t('transcript')}</h2>
+            <div className="panel-header"><h2 id="transcript-title"><Captions aria-hidden="true" size={18} />{t('transcript')}</h2>
               {!!cues.length && <span className="time">{t(transcriptKind)} · {cues.length}</span>}
             </div>
             <div className="panel-body transcript">
               <div className="actions">
-                <button className="button whisper" type="button" disabled={!duration || !!task} onClick={runWhisper}><Sparkles size={16} />{t('transcribe')}</button>
-                <label className="button control"><FileUp size={16} />{t('import')}<input type="file" accept=".srt" disabled={!duration || !!task} onChange={event => {
+                <button className="button whisper" type="button" disabled={!duration || !!task} onClick={runWhisper}><Sparkles aria-hidden="true" size={16} />{t('transcribe')}</button>
+                <label className="button control"><FileUp aria-hidden="true" size={16} />{t('import')}<input type="file" accept=".srt" disabled={!duration || !!task} onChange={event => {
                   importSrt(event.target.files[0]); event.target.value = ''
                 }} /></label>
               </div>
@@ -371,8 +371,8 @@ function App() {
           </section>
 
           <section className="panel highlights" aria-labelledby="highlights-title">
-            <div className="panel-header"><h2 id="highlights-title"><Scissors size={17} />{t('highlights')}</h2>
-              <button className="plain text-action" type="button" disabled={!cues.length || !!task} onClick={() => locate(cues)}>{t('scan')} <ArrowRight size={14} /></button>
+            <div className="panel-header"><h2 id="highlights-title"><Scissors aria-hidden="true" size={17} />{t('highlights')}</h2>
+              <button className="plain text-action" type="button" disabled={!cues.length || !!task} onClick={() => locate(cues)}>{t('scan')} <ArrowRight aria-hidden="true" size={14} /></button>
             </div>
             <div className="panel-body">
               {clips.length ? <ol className="candidates">
@@ -400,12 +400,12 @@ function App() {
       </div>
       <div className="feedback" aria-live="polite" aria-atomic="true">
         {task && <div className="task"><p>{t(task.kind)}</p>
-          <button type="button" className="button" onClick={cancel}><Square size={14} />{t('cancel')}</button>
+          <button type="button" className="button" onClick={cancel}><Square aria-hidden="true" size={14} />{t('cancel')}</button>
           {task.kind === 'exporting' && <progress value={task.progress} max="100" aria-label={t('exporting')} />}
         </div>}
         {!task && feedback && <p>{t(feedback)}</p>}
       </div>
-      <footer><Laptop size={17} /> {t('desktop')}</footer>
+      <footer><Laptop aria-hidden="true" size={17} /> {t('desktop')}</footer>
     </main>
   </>
 }

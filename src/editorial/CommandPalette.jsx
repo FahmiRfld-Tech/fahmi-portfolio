@@ -27,20 +27,20 @@ export default function CommandPalette({ lang, groups, close }) {
       event.preventDefault()
       const next = (matches.indexOf(selected) + (event.key === 'ArrowDown' ? 1 : -1) + matches.length) % matches.length
       setIndex(next)
-      document.getElementById('cmd-' + matches[next].id)?.scrollIntoView({ block: 'nearest' })
+      document.getElementById('cmd-' + matches[next].id)?.scrollIntoView({ block: 'nearest', behavior: 'instant' })
     }
   }
 
   return <div className="spotlight-layout">
     <div className="spotlight-controls">
       <div className="command-search"><Search size={21} aria-hidden="true" />
-        <input data-initial-focus aria-label={lang ? 'Search commands' : 'Cari perintah'}
+        <input autoFocus data-initial-focus aria-label={lang ? 'Search commands' : 'Cari perintah'}
           placeholder={lang ? 'Find a chapter, project or action…' : 'Cari bab, proyek, atau aksi…'}
           value={query} onChange={event => { setQuery(event.target.value); setIndex(0) }}
-          role="combobox" aria-autocomplete="list" aria-expanded={!!matches.length} aria-controls="command-list"
+          role="combobox" aria-haspopup="listbox" aria-autocomplete="list" aria-expanded={!!matches.length} aria-controls="command-list"
           aria-activedescendant={selected ? 'cmd-' + selected.id : undefined} onKeyDown={move} />
       </div>
-      <div className="command-list" id="command-list" role="listbox" aria-label={lang ? 'Available commands' : 'Perintah yang tersedia'}>
+      <div className="command-list" id="command-list" role="listbox" hidden={!matches.length} aria-label={lang ? 'Available commands' : 'Perintah yang tersedia'}>
         {filtered.map(({ id, label, commands }) => <div className="command-group" data-tone={id} role="group" key={id} aria-labelledby={'cmd-group-' + id}>
           <p className="eyebrow" id={'cmd-group-' + id}>{label}</p>
           {commands.map(command => <div key={command.id} id={'cmd-' + command.id} role="option" aria-selected={selected === command}

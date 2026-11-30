@@ -1,12 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowDown, ArrowUpRight, FileText, Layers3 } from 'lucide-react'
-import Playground from '../Playground'
-import RowDeckIndex from './RowDeckIndex'
+import { ArrowDown, ArrowUpRight, FileText } from 'lucide-react'
 import { HeroHeadline, HeroMetrics } from './HeroMotion'
 import content from '../content.json'
+import { identity } from '../config/site'
 import Workbench from './Workbench'
-import { chapterNumber, chapters } from './content'
-import { BrowserFrame, ChapterHeader, ProjectLink, Screenshot } from './Shared'
+import { chapterNumber, chapters, heroSummary } from './content'
 
 export function FloatingChapterDock({ lang, scrollRoot }) {
   const [active, setActive] = useState('prolog')
@@ -15,8 +13,7 @@ export function FloatingChapterDock({ lang, scrollRoot }) {
 
   useEffect(() => {
     const root = scrollRoot.current
-    const targets = chapters.map(({ id }) => document.getElementById(id))
-    const epilog = root.querySelector('.epilog')
+    let epilog
     const footer = root.querySelector('.site-footer')
     const nav = dock.current
     let frame
@@ -28,7 +25,16 @@ export function FloatingChapterDock({ lang, scrollRoot }) {
       nav.style.setProperty('--progress', progress)
       root.parentElement.style.setProperty('--page-progress', progress)
       const readingLine = root.getBoundingClientRect().top + root.clientHeight * .38
-      const found = targets.findLast(target => target.getBoundingClientRect().top <= readingLine)
+      const currentEpilog = document.getElementById('contact')
+      if (epilog !== currentEpilog) {
+        if (epilog) {
+          endObserver.unobserve(epilog)
+          visibleEndSections.delete(epilog)
+        }
+        epilog = currentEpilog
+        if (epilog) endObserver.observe(epilog)
+      }
+      const found = chapters.findLast(({ id }) => document.getElementById(id)?.getBoundingClientRect().top <= readingLine)
       const next = found?.id ?? chapters[0].id
       if (next !== activeChapter) {
         setActive(next)
@@ -47,7 +53,6 @@ export function FloatingChapterDock({ lang, scrollRoot }) {
       setRetired(visibleEndSections.size > 0)
     }, { root })
     const resize = new ResizeObserver(submit)
-    endObserver.observe(epilog)
     endObserver.observe(footer)
     resize.observe(root)
     resize.observe(root.querySelector('main'))
@@ -84,12 +89,9 @@ export function EditorialProlog({ lang, openResume, project, evidence }) {
   return (
     <section id="prolog" className="prolog" aria-labelledby="thesis" tabIndex="-1">
       <div className="prolog-heading">
-        <p className="eyebrow hero-kicker"><span className="prolog-number">{chapterNumber('prolog')}</span><i className="live-dot" aria-hidden="true" /> {lang ? 'Applied AI & Full-Stack Engineer · Multimedia Systems' : 'Rekayasa AI Terapan & Full-Stack · Sistem Multimedia'}</p>
+        <p className="eyebrow hero-kicker"><span className="prolog-number">{chapterNumber('prolog')}</span><i className="live-dot" aria-hidden="true" /> {identity[lang ? 'en' : 'id']}</p>
         <HeroHeadline lang={lang} />
-        <p className="narrative thesis-copy">{lang
-          ? 'I build AI with verifiable answers and web products that communities can run themselves.'
-          : 'Saya merancang AI dengan jawaban yang bisa diperiksa dan produk web yang bisa dikelola komunitas sendiri.'}
-        </p>
+        <p className="narrative thesis-copy">{heroSummary[lang]}</p>
         <div className="hero-actions">
           <a className="key start-link" href="#hallo-batam" data-magnetic="">
             {lang ? 'Explore Work' : 'Eksplorasi Karya'} <ArrowDown size={17} aria-hidden="true" />
@@ -105,90 +107,4 @@ export function EditorialProlog({ lang, openResume, project, evidence }) {
   )
 }
 
-const projectSignals = {
-  batam: [
-    ['2', 'Teks & suara', 'Text & voice'],
-    ['ID / EN', 'Bahasa', 'Languages'],
-    ['X-Ray', 'Sumber', 'Sources'],
-  ],
-  cireundeu: [
-    ['13', 'Anggota tim', 'Team members'],
-    ['Feb–Jul ’26', 'Periode proyek', 'Delivery window'],
-    ['CMS', 'Mandiri untuk UMKM', 'Self-service for businesses'],
-  ],
-}
-
-function ProjectSignals({ project, lang, open }) {
-  return <div className="project-signals">
-    <ul aria-label={lang ? 'Project at a glance' : 'Proyek sekilas'}>
-      {projectSignals[project.id].map(([signal, id, en]) => <li key={signal}><strong>{signal}</strong><span>{lang ? en : id}</span></li>)}
-    </ul>
-    <button className="key technical-trigger" type="button" aria-haspopup="dialog" onClick={() => open('case', project)}>
-      {lang ? 'Technical breakdown (3)' : 'Bedah Teknis (3)'} <ArrowUpRight size={16} aria-hidden="true" />
-    </button>
-  </div>
-}
-
-export function HalloBatamStage({ project, lang, open }) {
-  const [demo, setDemo] = useState(() => location.hash === '#playground')
-  useEffect(() => {
-    function sync() {
-      if (location.hash !== '#playground') return
-      setDemo(true)
-      requestAnimationFrame(() => document.getElementById('playground')?.scrollIntoView({ behavior: 'instant' }))
-    }
-    window.addEventListener('hashchange', sync)
-    return () => window.removeEventListener('hashchange', sync)
-  }, [])
-  return (
-    <section id="hallo-batam" className="chapter" aria-labelledby="batam-title" tabIndex="-1">
-      <span className="anchor-alias" id="projects" tabIndex="-1" />
-      <ChapterHeader chapter="hallo-batam" category="Applied AI & RAG Architecture" title={project.name[lang]} headingId="batam-title">
-        <p className="narrative">{lang ? 'Explore Batam with an AI guide that shows its sources.' : 'Jelajahi Batam dengan pemandu AI yang menyertakan sumber.'}</p>
-      </ChapterHeader>
-      <ProjectSignals {...{ project, lang, open }} />
-      <BrowserFrame project={project} actions={<ProjectLink project={project} lang={lang} />}>
-        <div className="stage-choices" role="group" aria-label={lang ? 'Stage view' : 'Tampilan panggung'}>
-          <button type="button" aria-pressed={!demo} onClick={() => setDemo(false)}>{lang ? 'Nongsa conversation' : 'Percakapan Nongsa'}</button>
-          <button type="button" aria-pressed={demo} onClick={() => setDemo(true)}>{lang ? 'Interactive demo' : 'Demo interaktif'}</button>
-        </div>
-        <div className="batam-capture" hidden={demo}>
-          <Screenshot project={project} lang={lang} open={open} eager />
-        </div>
-        <div hidden={!demo}>
-          <Playground lang={lang} liveUrl={project.preview} />
-        </div>
-      </BrowserFrame>
-    </section>
-  )
-}
-
-export function CireundeuShowcase({ project, lang, open }) {
-  return (
-    <section id="cireundeu" tabIndex="-1" className="chapter" aria-labelledby="cireundeu-title">
-      <ChapterHeader chapter="cireundeu" category="Community & Full-Stack Systems" title={project.name[lang]} headingId="cireundeu-title">
-        <p className="narrative">{lang ? 'A visitor portal local businesses can update themselves.' : 'Portal wisata yang bisa dikelola sendiri oleh UMKM setempat.'}</p>
-      </ChapterHeader>
-      <ProjectSignals {...{ project, lang, open }} />
-      <BrowserFrame project={project} actions={<ProjectLink project={project} lang={lang} />}>
-        <Screenshot project={project} lang={lang} open={open} className="cireundeu-capture" />
-      </BrowserFrame>
-    </section>
-  )
-}
-
-export function LeadershipTimeline({ lang, open }) {
-  return (
-    <section id="experience" tabIndex="-1" className="chapter" aria-labelledby="experience-title">
-      <ChapterHeader chapter="experience" category="2024–2026" headingId="experience-title"
-        title={lang ? 'Leadership & Experience' : 'Kepemimpinan & Pengalaman'} />
-      <RowDeckIndex className="timeline" rowClassName="timeline-row" onOpen={index => open('leadership', index)}
-        rows={content.roles.map(({ role, org, date }) => ({ title: role, subtitle: org[lang], date: date[lang] }))} />
-      <div id="stack" className="chapter-actions">
-        <button className="key" type="button" aria-haspopup="dialog" onClick={() => open('stack')}>
-          <Layers3 size={16} aria-hidden="true" />{lang ? 'Tools & education' : 'Teknologi & pendidikan'}
-        </button>
-      </div>
-    </section>
-  )
-}
+export { CireundeuShowcase, HalloBatamStage, LeadershipTimeline } from './ChapterStages'

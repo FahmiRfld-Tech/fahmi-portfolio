@@ -1,0 +1,95 @@
+import { useEffect, useState } from 'react'
+import { ArrowUpRight, Layers3 } from 'lucide-react'
+import Playground from '../Playground'
+import content from '../content.json'
+import RowDeckIndex from './RowDeckIndex'
+import { chapterTitles } from './content'
+import { BrowserFrame, ChapterHeader, ProjectLink, Screenshot } from './Shared'
+
+const projectSignals = {
+  batam: [
+    ['2', 'Teks & suara', 'Text & voice'],
+    ['ID / EN', 'Bahasa', 'Languages'],
+    ['X-Ray', 'Sumber', 'Sources'],
+  ],
+  cireundeu: [
+    ['13', 'Anggota tim', 'Team members'],
+    ['Feb–Jul ’26', 'Periode proyek', 'Delivery window'],
+    ['CMS', 'Mandiri untuk UMKM', 'Self-service for businesses'],
+  ],
+}
+
+function ProjectSignals({ project, lang, open }) {
+  return <div className="project-signals">
+    <ul aria-label={lang ? 'Project at a glance' : 'Proyek sekilas'}>
+      {projectSignals[project.id].map(([signal, id, en]) => <li key={signal}><strong>{signal}</strong><span>{lang ? en : id}</span></li>)}
+    </ul>
+    <button className="key technical-trigger" type="button" aria-haspopup="dialog" onClick={() => open('case', project)}>
+      {lang ? 'Technical breakdown (3)' : 'Bedah Teknis (3)'} <ArrowUpRight size={16} aria-hidden="true" />
+    </button>
+  </div>
+}
+
+export function HalloBatamStage({ project, lang, open }) {
+  const [demo, setDemo] = useState(() => location.hash === '#playground')
+  useEffect(() => {
+    function sync() {
+      if (location.hash !== '#playground') return
+      setDemo(true)
+      requestAnimationFrame(() => document.getElementById('playground')?.scrollIntoView({ behavior: 'instant' }))
+    }
+    window.addEventListener('hashchange', sync)
+    return () => window.removeEventListener('hashchange', sync)
+  }, [])
+  return (
+    <section id="hallo-batam" className="chapter" aria-labelledby="batam-title" tabIndex="-1">
+      <span className="anchor-alias" id="projects" tabIndex="-1" />
+      <ChapterHeader chapter="hallo-batam" category="Applied AI & RAG Architecture" title={project.name[lang]} headingId="batam-title">
+        <p className="narrative">{lang ? 'Explore Batam with an AI guide that shows its sources.' : 'Jelajahi Batam dengan pemandu AI yang menyertakan sumber.'}</p>
+      </ChapterHeader>
+      <ProjectSignals {...{ project, lang, open }} />
+      <BrowserFrame project={project} actions={<ProjectLink project={project} lang={lang} />}>
+        <div className="stage-choices" role="group" aria-label={lang ? 'Stage view' : 'Tampilan panggung'}>
+          <button type="button" aria-pressed={!demo} onClick={() => setDemo(false)}>{lang ? 'Nongsa conversation' : 'Percakapan Nongsa'}</button>
+          <button type="button" aria-pressed={demo} onClick={() => setDemo(true)}>{lang ? 'Interactive demo' : 'Demo interaktif'}</button>
+        </div>
+        <div className="batam-capture" hidden={demo}>
+          <Screenshot project={project} lang={lang} open={open} />
+        </div>
+        <div hidden={!demo}>
+          <Playground lang={lang} liveUrl={project.preview} />
+        </div>
+      </BrowserFrame>
+    </section>
+  )
+}
+
+export function CireundeuShowcase({ project, lang, open }) {
+  return (
+    <section id="cireundeu" tabIndex="-1" className="chapter" aria-labelledby="cireundeu-title">
+      <ChapterHeader chapter="cireundeu" category="Community & Full-Stack Systems" title={project.name[lang]} headingId="cireundeu-title">
+        <p className="narrative">{lang ? 'A visitor portal local businesses can update themselves.' : 'Portal wisata yang bisa dikelola sendiri oleh UMKM setempat.'}</p>
+      </ChapterHeader>
+      <ProjectSignals {...{ project, lang, open }} />
+      <BrowserFrame project={project} actions={<ProjectLink project={project} lang={lang} />}>
+        <Screenshot project={project} lang={lang} open={open} className="cireundeu-capture" />
+      </BrowserFrame>
+    </section>
+  )
+}
+
+export function LeadershipTimeline({ lang, open }) {
+  return (
+    <section id="experience" tabIndex="-1" className="chapter" aria-labelledby="experience-title">
+      <ChapterHeader chapter="experience" category="2024–2026" headingId="experience-title"
+        title={chapterTitles.experience[lang]} />
+      <RowDeckIndex className="timeline" rowClassName="timeline-row" onOpen={index => open('leadership', index)}
+        rows={content.roles.map(({ role, org, date }) => ({ title: role, subtitle: org[lang], date: date[lang] }))} />
+      <div id="stack" className="chapter-actions">
+        <button className="key" type="button" aria-haspopup="dialog" onClick={() => open('stack')}>
+          <Layers3 size={16} aria-hidden="true" />{lang ? 'Tools & education' : 'Teknologi & pendidikan'}
+        </button>
+      </div>
+    </section>
+  )
+}

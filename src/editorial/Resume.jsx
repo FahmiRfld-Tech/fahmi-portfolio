@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Printer } from 'lucide-react'
 import content from '../content.json'
+import { site } from '../config/site'
 import { EMAIL, GITHUB } from './content'
 
 const portfolio = new URL(document.querySelector('link[rel=canonical]').href)
@@ -11,7 +12,7 @@ const projects = [
   ['promptgate', ['Middleware Python tanpa dependensi untuk menyaring prompt injection, menyamarkan PII, dan memperbaiki sintaks JSON secara deterministik.', 'Dependency-free Python middleware for prompt injection screening, PII redaction, and deterministic JSON auto-repair.']],
 ]
 
-export const resumeLabel = ['Lihat / Unduh CV (PDF)', 'View / Download CV (PDF)']
+export { resumeLabel } from './content'
 
 export function PrintResume({ lang }) {
   return <button className="key primary" type="button" onClick={() => window.print()}>
@@ -33,8 +34,8 @@ export default function Resume({ lang }) {
     </div>
     <article className="resume-paper" data-section={filter} aria-labelledby="resume-name">
       <header>
-        <h2 id="resume-name">M. Fahmi Rifaldi</h2>
-        <p className="resume-position">Applied AI &amp; Full-Stack Product Engineer</p>
+        <h2 id="resume-name">{site.name}</h2>
+        <p className="resume-position">{site.role}</p>
         <address>
           <span>{lang ? 'Bandung, West Java, Indonesia' : 'Bandung, Jawa Barat, Indonesia'}</span>
           <a href={'mailto:' + EMAIL}>{EMAIL}</a>

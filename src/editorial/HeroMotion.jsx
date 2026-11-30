@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Pause, Play } from 'lucide-react'
+import { heroHeadline } from './content'
 
 function EditorialAccent({ children }) {
   return <span className="headline-accent">
@@ -10,10 +11,6 @@ function EditorialAccent({ children }) {
   </span>
 }
 
-const headline = [
-  [<>Membangun sistem AI</>, <>yang <EditorialAccent>terverifikasi</EditorialAccent> dan</>, <>teknologi yang</>, <><EditorialAccent>membumi</EditorialAccent> bagi manusia.</>],
-  [<>Building <EditorialAccent>verified</EditorialAccent> AI</>, <>systems and <EditorialAccent>grounded</EditorialAccent></>, <>technology for people.</>],
-]
 const domains = [
   'Applied AI Systems',
   'Multimedia Engineering',
@@ -23,9 +20,9 @@ const domains = [
 ]
 
 export function HeroHeadline({ lang }) {
-  return <h1 id="thesis">{headline[lang].map((line, index) =>
+  return <h1 id="thesis">{heroHeadline[lang].map((line, index) =>
     <span className="headline-mask" key={index}>{index > 0 && ' '}
-      <span className="headline-line" style={{ '--line': index }}>{line}</span>
+      <span className="headline-line" style={{ '--line': index }}>{line.map(part => typeof part === 'string' ? part : <EditorialAccent key={part.accent}>{part.accent}</EditorialAccent>)}</span>
     </span>)}</h1>
 }
 
@@ -83,7 +80,7 @@ export function EditorialTicker({ lang }) {
       </div>
     </div>
     <button className="ticker-toggle" type="button" onClick={() => setPaused(!paused)}
-      aria-label={paused ? (lang ? 'Resume ticker' : 'Lanjutkan ticker') : (lang ? 'Pause ticker' : 'Jeda ticker')}>
+      aria-pressed={paused} aria-label={lang ? 'Pause ticker' : 'Jeda ticker'}>
       <Icon size={15} aria-hidden="true" />
     </button>
   </div>

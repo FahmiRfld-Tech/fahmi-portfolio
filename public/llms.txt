@@ -1,6 +1,9 @@
 # M. Fahmi Rifaldi
 
-> Applied AI & Full-Stack Product Engineer in Bandung, Indonesia. Builds source-grounded travel AI, local-first video tooling, and full-stack community products.
+> %PORTFOLIO_ROLE% · %PORTFOLIO_DISCIPLINE% · Bandung, Indonesia.
+
+- ID: %PORTFOLIO_DESCRIPTION_ID%
+- EN: %PORTFOLIO_DESCRIPTION_EN%
 
 Fahmi is studying D4 Teknologi Rekayasa Multimedia at Telkom University. His portfolio is bilingual in Indonesian and English. Engineering notes distinguish production behavior from prototypes, examples, and performance targets.
 

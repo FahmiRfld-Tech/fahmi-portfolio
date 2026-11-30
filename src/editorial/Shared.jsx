@@ -49,7 +49,7 @@ export function Screenshot({ project, lang, open, className = '', eager = false 
     <button type="button" className={'project-window ' + className} onClick={() => open('preview', project)}
       aria-label={(lang ? 'Enlarge screenshot: ' : 'Perbesar tangkapan layar: ') + project.name[lang]}>
       <img src={project.image} alt="" width={project.width} height={project.height} loading={eager ? 'eager' : 'lazy'} decoding="async" />
-      <span className="enlarge-icon" aria-hidden="true"><Maximize2 size={17} /></span>
+      <span className="enlarge-icon" aria-hidden="true"><Maximize2 aria-hidden="true" size={17} /></span>
     </button>
   )
 }

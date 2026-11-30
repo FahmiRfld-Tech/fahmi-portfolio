@@ -22,7 +22,7 @@ GitHub Actions builds, tests and deploys the existing `fahmirifaldi` Pages proje
 
 Run **Actions → Deploy Cloudflare Pages → Run workflow** on `main` for the first deployment. The workflow defaults to `https://fahmirifaldi.pages.dev` for public metadata. To change it after a custom domain is active, set the optional repository variable `PORTFOLIO_SITE_URL` to that HTTPS origin.
 
-Deploy the built output from `dist/`. `site.config.js` defaults to `https://fahmirifaldi.is-a.dev`. Set the optional public build variable `PORTFOLIO_SITE_URL` to use another HTTPS origin, such as `https://fahmirifaldi.pages.dev` before the custom domain is active. The build uses that same origin for canonical metadata, social images, the resume, robots.txt and sitemap.xml.
+Deploy the built output from `dist/`. `src/config/site.js` defines the production origin. Set the optional public build variable `PORTFOLIO_SITE_URL` to override it. The build uses that same origin for canonical metadata, social images, the resume, robots.txt and sitemap.xml.
 
 ```sh
 npx wrangler login && npx wrangler pages deploy dist --project-name=fahmirifaldi --branch=main

@@ -17,7 +17,7 @@ export default function CopyToast({ lang, toast }) {
   else message = EMAIL
 
   return <div ref={island} className="copy-island" popover="manual" hidden={!toast}>
-    {toast && <div className="copy-island-message" role="status" key={toast.key}>
+    {toast && <div className="copy-island-message" role="status" aria-live="polite" key={toast.key}>
       {toast.success && <span className="copy-island-check"><Check size={15} aria-hidden="true" /></span>}
       {message}
     </div>}

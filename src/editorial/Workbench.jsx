@@ -1,10 +1,12 @@
-import { useEffect, useRef, useState } from 'react'
-import { useReducedMotion } from 'framer-motion'
-import { ArrowUpRight, AudioLines, GitCommitHorizontal, Pause, Play, Search, ShieldCheck, Ship, Sparkles, Umbrella, Utensils, Workflow } from 'lucide-react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { useReducedMotionPreference } from './motion'
+import { ArrowUpRight, AudioLines, Pause, Play, Search, ShieldCheck, Ship, Sparkles, Umbrella, Utensils, Workflow } from 'lucide-react'
 import { batamExamples } from './batam-examples'
 import { External } from './Shared'
 import SegmentTabs from './SegmentTabs'
-import { BATAM_UPGRADE } from './EngineeringNotes'
+import { loadingLabel } from './content'
+
+const TracePreview = lazy(() => import('./TracePreview'))
 
 const icons = { beach: Umbrella, food: Utensils, ferry: Ship }
 const vector = [21, 64, 43, 89, 51, 72, 34, 59, 95, 42, 66, 31, 75, 55, 86, 48]
@@ -59,46 +61,19 @@ function ChatPreview({ example, text, done, lang }) {
   )
 }
 
-function TracePreview({ lang, evidence }) {
-  const [design, setDesign] = useState(false)
-  return (
-    <div className="inspector">
-      <div className="trace-switch" role="group" aria-label={lang ? 'Evidence level' : 'Jenis bukti'}>
-        <button className="key" type="button" aria-pressed={!design} onClick={() => setDesign(false)}>{lang ? 'Production trace' : 'Trace produksi'}</button>
-        <button className="key" type="button" aria-pressed={design} onClick={() => setDesign(true)}>{lang ? 'SQL design' : 'Desain SQL'}</button>
-      </div>
-      <div className="inspector-chunk">
-        <p className="workbench-label"><Workflow size={14} aria-hidden="true" /> {lang ? 'Retrieval method' : 'Metode retrieval'}</p>
-        <p>{design
-          ? 'Hybrid Search · PostgreSQL tsvector (ts_rank_cd) + pgvector RRF'
-          : 'PostgreSQL tsvector (ts_rank_cd) · ' + (lang ? 'metadata filters and entity reranking' : 'filter metadata dan reranking entitas')}</p>
-      </div>
-      {design ? <dl className="inspector-metrics">
-        <div><dt>{lang ? 'Illustrative semantic cache' : 'Ilustrasi cache semantik'} · sim. 0.95</dt><dd>68<small> ms</small></dd></div>
-        <div><dt>{lang ? 'Illustrative hybrid RRF · top 3' : 'Ilustrasi hybrid RRF · top 3'}</dt><dd>{lang ? '1.1' : '1,1'}<small> s</small></dd></div>
-      </dl> : <dl className="inspector-metrics">
-        <div><dt>{lang ? 'Exact-query cache hit' : 'Cache kueri identik'}</dt><dd>472<small> ms</small></dd></div>
-        <div><dt>{lang ? 'Grounded retrieval + generation' : 'Retrieval + generasi grounded'}</dt><dd>{lang ? '5.91' : '5,91'}<small> s</small></dd></div>
-      </dl>}
-      <p className="trace-guard"><ShieldCheck size={16} aria-hidden="true" /> <span><strong>Evidence Gap Guard</strong> · {lang ? 'Active. Current crowd claims are withheld when sources have no evidence.' : 'Aktif. Klaim keramaian terkini ditahan saat sumber belum punya bukti.'}</span></p>
-      <p className="engineering-caption">{design
-        ? (lang ? 'Illustrative timings. Vector retrieval and semantic cache require compatible embeddings.' : 'Waktu ilustratif. Retrieval vektor dan cache semantik membutuhkan embedding yang kompatibel.')
-        : (lang ? 'Production smoke test, 27 Nov 2026 · Pantai Tanjung Memban. One observed request per state.' : 'Smoke test produksi, 27 Nov 2026 · Pantai Tanjung Memban. Satu pengukuran per kondisi.')}</p>
-      <External href={BATAM_UPGRADE} className="text-link evidence-link"><GitCommitHorizontal size={17} aria-hidden="true" /> {evidence.label[lang]} <ArrowUpRight size={14} aria-hidden="true" /></External>
-    </div>
-  )
-}
-
 export default function Workbench({ lang, project, evidence }) {
   const [selected, setSelected] = useState(0)
   const [mode, setMode] = useState(() => location.hash === "#rag-trace" ? 1 : 0)
-  const [position, setPosition] = useState(0)
+  // Show the initial reply with the opening stage; later replies still stream.
+  const [position, setPosition] = useState(Infinity)
   const [playing, setPlaying] = useState(() => location.hash !== '#rag-trace' && !matchMedia('(prefers-reduced-motion: reduce)').matches)
   const cycle = useRef(null)
-  const reduce = useReducedMotion()
+  const [hovered, setHovered] = useState(false)
+  const [focused, setFocused] = useState(false)
+  const reduce = useReducedMotionPreference()
   const example = batamExamples[selected]
   const answer = example.answer[lang]
-  const done = !!reduce || position >= answer.length
+  const done = reduce || position >= answer.length
 
   useEffect(() => {
     if (done) return
@@ -107,7 +82,7 @@ export default function Workbench({ lang, project, evidence }) {
   }, [example, position, done])
 
   useEffect(() => {
-    if (!playing) return
+    if (!playing || hovered || focused || reduce) return
     function step() {
       setPosition(0)
       setSelected(current => (current + 1) % batamExamples.length)
@@ -123,20 +98,14 @@ export default function Workbench({ lang, project, evidence }) {
       window.clearTimeout(cycle.current)
       document.removeEventListener('visibilitychange', schedule)
     }
-  }, [playing])
+  }, [playing, hovered, focused, reduce])
 
   useEffect(() => {
-    const motion = matchMedia('(prefers-reduced-motion: reduce)')
-    function respect(event) {
-      if (event.matches) {
-        window.clearTimeout(cycle.current)
-        setPlaying(false)
-        setPosition(Infinity)
-      }
+    if (reduce) {
+      setPlaying(false)
+      setPosition(Infinity)
     }
-    motion.addEventListener('change', respect)
-    return () => motion.removeEventListener('change', respect)
-  }, [])
+  }, [reduce])
 
   function stop() {
     window.clearTimeout(cycle.current)
@@ -163,7 +132,11 @@ export default function Workbench({ lang, project, evidence }) {
   const PlaybackIcon = playing ? Pause : Play
 
   return (
-    <aside id="rag-trace" tabIndex={-1} className="workbench glass alabaster" data-spotlight="" data-tilt="" onFocus={event => { if (event.target.closest('.source-chip')) stop() }} aria-label={lang ? 'Hallo Batam AI interactive demo' : 'Demo interaktif Hallo Batam AI'}>
+    <aside id="rag-trace" tabIndex={-1} className="workbench glass alabaster" data-spotlight="" data-tilt="" onPointerEnter={event => { if (event.pointerType === 'mouse') setHovered(true) }}
+      onPointerLeave={() => setHovered(false)}
+      onFocus={() => setFocused(true)}
+      onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false) }}
+      aria-label={lang ? 'Hallo Batam AI interactive demo' : 'Demo interaktif Hallo Batam AI'}>
       <div className="workbench-top">
         <div className="workbench-location">
           <p className="workbench-label"><i className="live-dot" aria-hidden="true" /> Bandung, ID <span aria-hidden="true">·</span> <BandungTime /></p>
@@ -173,12 +146,21 @@ export default function Workbench({ lang, project, evidence }) {
       </div>
       <SegmentTabs activeIndex={mode} onSelect={index => { stop(); setMode(index) }} label={lang ? 'Demo mode' : 'Mode demo'}
         items={[<><Sparkles size={15} aria-hidden="true" /> Live Chat</>, <><Workflow size={15} aria-hidden="true" /> RAG Trace</>]}>
-        {mode => mode === 0 ? <ChatPreview {...{ example, lang, done }} text={done ? answer : answer.slice(0, position)} />
-          : <TracePreview {...{ lang, evidence }} />}
+        {mode => mode === 0 ? <div className="conversation-sizing">
+            <ChatPreview {...{ example, lang, done }} text={done ? answer : answer.slice(0, position)} />
+            {batamExamples.filter(item => item !== example).map(item => (
+              <div className="conversation-measure" key={item.icon} aria-hidden="true" inert>
+                <ChatPreview example={item} lang={lang} done text={item.answer[lang]} />
+              </div>
+            ))}
+          </div> : <Suspense fallback={<div className="deferred-trace" role="status" aria-label={loadingLabel[lang]} />}>
+            <TracePreview {...{ lang, evidence }} />
+          </Suspense>}
       </SegmentTabs>
       <div className="demo-playback" data-playing={playing}>
         <button className="demo-toggle" type="button" onClick={() => playing ? stop() : setPlaying(true)}
-          aria-label={playing ? (lang ? 'Pause auto-demo' : 'Jeda auto-demo') : (lang ? 'Resume auto-demo' : 'Lanjutkan auto-demo')}>
+          aria-pressed={playing} disabled={reduce}
+          aria-label={lang ? 'Auto-Demo playback' : 'Auto-Demo, pemutaran otomatis'}>
           <i className="live-dot" aria-hidden="true" /> Auto-Demo <PlaybackIcon size={14} aria-hidden="true" />
         </button>
         <div className="retrieval-pulse" key={selected} aria-hidden="true">
@@ -188,7 +170,7 @@ export default function Workbench({ lang, project, evidence }) {
       <div className="hero-prompts" role="group" aria-label={lang ? 'Try a question' : 'Coba pertanyaan'}>
         {batamExamples.map(({ icon, prompt, short }, index) => {
           const Icon = icons[icon]
-          return <button type="button" key={icon} aria-label={prompt[lang]} aria-pressed={selected === index}
+          return <button type="button" key={icon} aria-label={short[lang] + ': ' + prompt[lang]} aria-pressed={selected === index}
             title={prompt[lang]} onClick={() => run(index)}>
             <Icon size={15} aria-hidden="true" /> {short[lang]}
           </button>

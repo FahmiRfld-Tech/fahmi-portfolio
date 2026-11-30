@@ -1,4 +1,5 @@
 import { architecture } from './editorial/clipper-story'
+import { batamEvidence } from './editorial/content'
 
 export const caseStudies = {
   batam: [
@@ -13,7 +14,7 @@ export const caseStudies = {
       lead: ['Kutipan resmi di dalam percakapan', 'Official references inside the chat'],
       plain: ['Pengguna bisa membandingkan jawaban dengan keterangan dari sumbernya langsung.', 'Users can compare the answer with what the original source actually says.'],
       copy: ['Saya memperbarui penyajian kutipan di pesan chat dan mengoreksi entri destinasi yang dirujuk.', 'I updated citation rendering in chat messages and corrected the referenced destination entries.'],
-      evidence: { href: 'https://github.com/FahmiRfld-Tech/wisatabatam/commit/02d2abb2cd4d4e766349f45b124d8cda0ff09ac5', label: ['Lihat commit', 'View commit'] },
+      evidence: batamEvidence,
     },
     {
       label: ['Keputusan teknis', 'Technical decision'],
