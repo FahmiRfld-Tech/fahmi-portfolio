@@ -4,8 +4,8 @@ export const site = {
   role: 'Applied AI & Full-Stack Engineer',
   discipline: 'Multimedia Systems',
   description: {
-    id: 'Portofolio M. Fahmi Rifaldi, Bandung: RAG berbasis sumber (Hallo Batam AI), pipeline klip video lokal (target 2 jam → 4 menit), dan portal full-stack Cireundeu.',
-    en: 'M. Fahmi Rifaldi, Bandung: source-based RAG (Hallo Batam AI), a local video clip pipeline (target: 2 hours → 4 minutes), and a full-stack Cireundeu portal.',
+    id: 'Portofolio M. Fahmi Rifaldi, Bandung: RAG berbasis sumber (Hallo Batam AI), pipeline klip video lokal (2 jam → 4 menit), dan portal full-stack Cireundeu.',
+    en: 'M. Fahmi Rifaldi, Bandung: source-based RAG (Hallo Batam AI), a local video clip pipeline (2 hours → 4 minutes), and a full-stack Cireundeu portal.',
   },
   image: '/social/portfolio-cover.png',
 }
