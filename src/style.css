@@ -243,10 +243,14 @@ svg { flex: none; }
 .thesis-copy { margin-top: 23px; }
 .start-link { margin-top: 13px; }
 .metrics { grid-area: metrics; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.metrics > div { display: flex; flex-direction: column-reverse; align-items: flex-start; justify-content: flex-end; gap: 8px; padding: 3px 9px 5px 13px; border-left: 1px solid var(--color-control-border); }
+.metrics > div { display: grid; grid-template-rows: auto 2.8em; row-gap: var(--space-2); align-items: start; min-width: 0; padding: 3px 5px 5px 8px; border-left: 1px solid var(--color-control-border); font-size: var(--type-label); }
+.metrics dt { grid-row: 2; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.metrics dd { grid-row: 1; align-self: baseline; }
+.metrics [data-wide] .metric-value { font: 750 clamp(.75rem, 1.24vw, 1.12rem)/1 var(--font-sans); letter-spacing: -.04em; }
+.metric-value { display: inline-block; white-space: nowrap; }
 .metrics > div:first-child { padding-left: 0; border-left: 0; }
 .metrics dt { color: var(--color-muted-text); font: 500 var(--type-label)/1.4 var(--font-sans); }
-.metrics dd { min-inline-size: 6ch; font: 600 clamp(1.3rem, 2.25vw, 2rem)/1 var(--font-mono); letter-spacing: -.065em; color: var(--color-ink); font-variant-numeric: tabular-nums; }
+.metrics dd { min-width: 0; font: 600 clamp(.87rem, 2vw, 1.75rem)/1.2 var(--font-mono); letter-spacing: -.065em; color: var(--color-ink); font-variant-numeric: tabular-nums; }
 
 .chapter { position: relative; margin-top: var(--chapter-space); }
 .anchor-alias { position: absolute; top: 0; left: 0; height: 1px; }
@@ -445,9 +449,8 @@ body:has(dialog[open]), body:has(dialog[open]) .portfolio-scroll { overflow: hid
   .prolog { padding-top: 54px; }
   .thesis-copy { margin-top: 15px; }
   .start-link { margin-top: 7px; }
-  .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 12px; }
-  .metrics > div { gap: 6px; }
-  .metrics > div:nth-child(odd) { border-left: 0; padding-left: 0; }
+  .metrics > div { gap: 4px; padding-inline: 4px 2px; }
+  .metrics [data-wide] .metric-value { transform: scaleX(.87); transform-origin: left; }
   .metrics dt { font-size: .75rem; }
   .browser-bar { grid-template-columns: minmax(0,1fr) auto; padding: 3px 8px; }
   .browser-bar .window-dots { display: none; }
@@ -561,7 +564,7 @@ body:has(dialog[open]), body:has(dialog[open]) .portfolio-scroll { overflow: hid
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 19px; align-items: center; }
 .hero-actions .start-link { margin: 0; color: var(--color-canvas); border-color: var(--color-brand); border-radius: 9px; background: var(--color-brand); box-shadow: inset 0 1px rgba(255, 255, 255, .28); }
 .hero-actions .start-link:hover:not([aria-disabled="true"]) { background: var(--color-brand-hover); border-color: var(--color-brand-hover); }
-.metrics dt { overflow-wrap: anywhere; }
+.metrics dt { overflow-wrap: normal; }
 
 .workbench { grid-area: bench; align-self: start; min-width: 0; padding: clamp(13px, 2vw, 24px); border-radius: 21px; }
 .workbench-top, .workbench-label, .workbench-domain, .workbench-demo, .hero-question { display: flex; align-items: center; gap: 7px; }
@@ -585,7 +588,14 @@ body:has(dialog[open]), body:has(dialog[open]) .portfolio-scroll { overflow: hid
 @keyframes panel-in { from { opacity: .4; transform: translateY(5px); } to { opacity: 1; transform: none; } }
 .workbench .segment-tabs { margin-top: 10px; }
 .workbench .segment-tabs button { white-space: nowrap; }
-.workbench .segment-panel { margin-top: 12px; }
+.workbench .segment-panel { margin-top: 12px; height: clamp(17rem, 21vw, 19rem); overflow-y: auto; scrollbar-width: thin; overscroll-behavior: contain; }
+.workbench-demo { white-space: nowrap; }
+.workbench-demo[data-mode="0"] { padding: 4px 8px; border: 1px solid var(--color-control-border); border-radius: 999px; background: var(--color-control); }
+.workbench .workbench-note { min-height: 3.3em; }
+@media (max-width: 575px) {
+  .workbench .segment-panel { height: 19.5rem; }
+  .workbench .workbench-note { min-height: 4.95em; }
+}
 .hero-conversation, .inspector { display: grid; align-content: start; gap: 8px; min-height: 205px; padding: 11px; border-radius: 12px; border: 1px solid var(--color-hairline); background: var(--color-inset); }
 .hero-question { justify-self: end; max-width: 100%; padding: 6px 9px; border: 1px solid var(--color-control-border); border-radius: 9px; background: var(--color-raised); color: var(--color-ink); font-size: .84rem; overflow-wrap: anywhere; }
 .hero-answer { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 9px; align-items: start; }
@@ -764,7 +774,8 @@ body:has(dialog[open]), body:has(dialog[open]) .portfolio-scroll { overflow: hid
   color: var(--color-muted-text);
 }
 .ticker-window { min-width: 0; flex: 1; overflow-x: auto; scrollbar-width: none; }
-.ticker-window:focus-visible { outline-offset: -2px; }
+.ticker-window { mask-image: linear-gradient(to right, transparent, #000 16px, #000 calc(100% - 16px), transparent); }
+.ticker-window:focus-visible { mask-image: none; outline-offset: -2px; }
 .ticker-track, .ticker-track ul { display: flex; width: max-content; }
 
 .ticker-track ul {
@@ -774,7 +785,7 @@ body:has(dialog[open]), body:has(dialog[open]) .portfolio-scroll { overflow: hid
 .ticker-track li { display: flex; align-items: center; gap: 15px; padding-block: 10px; padding-inline-end: 15px; white-space: nowrap; }
 .ticker-track li::after { content: "·"; color: var(--color-brand); }
 .editorial-ticker:is(:hover, [data-paused="true"], :focus-within) .ticker-track { animation-play-state: paused; }
-.ticker-toggle { min-width: 44px; border-inline-start: 1px solid var(--color-hairline); }
+.ticker-toggle { align-items: center; justify-content: center; min-width: 44px; min-height: 44px; border-inline-start: 1px solid var(--color-hairline); }
 .ticker-toggle:hover { color: var(--color-ink); background: var(--color-surface); }
 @keyframes ticker-slide { to { transform: translateX(-50%); } }
 .ticker-toggle, .ticker-track ul[aria-hidden="true"] { display: none; }

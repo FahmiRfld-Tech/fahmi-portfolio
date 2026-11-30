@@ -36,6 +36,13 @@ export const heroHeadline = [
   [['Building ', { accent: 'verified' }, ' AI'], ['systems and ', { accent: 'grounded' }], ['technology for people.']],
 ]
 
+export const heroMetrics = [
+  { number: ['<100 ms', '<100 ms'], label: ['Respons cache semantik', 'Semantic cache response'] },
+  { number: ['2 jam → 4 menit', '2 hours → 4 min'], label: ['Waktu edit klip video', 'Video clip editing time'] },
+  { number: ['3.000+', '3,000+'], label: ['Penghuni asrama dipimpin', 'Dorm residents led'] },
+  { number: ['13', '13'], label: ['Anggota tim lintas disiplin', 'Cross-functional team members'] },
+]
+
 export const heroSummary = [
   'Saya merancang AI dengan jawaban yang bisa diperiksa dan produk web yang bisa dikelola komunitas sendiri.',
   'I build AI with verifiable answers and web products that communities can run themselves.',

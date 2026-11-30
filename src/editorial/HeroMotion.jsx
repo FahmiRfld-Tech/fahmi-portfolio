@@ -60,10 +60,12 @@ export function HeroMetrics({ metrics, lang }) {
   return <dl className="metrics" aria-label={lang ? 'Impact in numbers' : 'Dampak dalam angka'}>
     {metrics.map(({ number, label }) => {
       const final = number[lang]
-      const total = Number.parseInt(final.replace(/[.,]/g, ''), 10)
-      return <div key={number[0]}><dt>{label[lang]}</dt><dd>
+      const countable = /^\d[\d.,]*\+?$/.test(final)
+      const total = countable ? Number.parseInt(final.replace(/[.,]/g, ''), 10) : 0
+      const value = !countable || progress === 1 ? final : format.format(Math.floor(total * progress)) + (final.endsWith('+') ? '+' : '')
+      return <div key={number[0]} data-wide={final.length > 9 ? '' : undefined}><dt>{label[lang]}</dt><dd>
         <span className="sr-only">{final}</span>
-        <span aria-hidden="true">{progress === 1 ? final : format.format(Math.floor(total * progress)) + (final.endsWith('+') ? '+' : '')}</span>
+        <span className="metric-value" aria-hidden="true">{value}</span>
       </dd></div>
     })}
   </dl>

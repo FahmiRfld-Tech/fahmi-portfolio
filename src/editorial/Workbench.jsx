@@ -142,7 +142,7 @@ export default function Workbench({ lang, project, evidence }) {
           <p className="workbench-label"><i className="live-dot" aria-hidden="true" /> Bandung, ID <span aria-hidden="true">·</span> <BandungTime /></p>
           <External href={project.preview} className="workbench-domain">batamtes.vercel.app <ArrowUpRight size={13} aria-hidden="true" /></External>
         </div>
-        <span className="workbench-demo"><AudioLines size={14} aria-hidden="true" /> {mode ? (lang ? 'Architecture & measurements' : 'Arsitektur & pengukuran') : (lang ? 'Local simulation' : 'Simulasi lokal')}</span>
+        <span className="workbench-demo" data-mode={mode}><AudioLines size={14} aria-hidden="true" /> {mode ? (lang ? 'Architecture & measurements' : 'Arsitektur & pengukuran') : (lang ? 'Local simulation' : 'Simulasi lokal')}</span>
       </div>
       <SegmentTabs activeIndex={mode} onSelect={index => { stop(); setMode(index) }} label={lang ? 'Demo mode' : 'Mode demo'}
         items={[<><Sparkles size={15} aria-hidden="true" /> Live Chat</>, <><Workflow size={15} aria-hidden="true" /> RAG Trace</>]}>

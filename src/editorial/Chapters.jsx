@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowDown, FileText } from 'lucide-react'
 import { HeroHeadline, HeroMetrics } from './HeroMotion'
-import content from '../content.json'
 import { identity } from '../config/site'
 import Workbench from './Workbench'
-import { chapterNumber, chapters, heroSummary } from './content'
+import { chapterNumber, chapters, heroMetrics, heroSummary } from './content'
 
 export function FloatingChapterDock({ lang, scrollRoot }) {
   const [active, setActive] = useState('prolog')
@@ -80,12 +79,6 @@ export function FloatingChapterDock({ lang, scrollRoot }) {
 }
 
 export function EditorialProlog({ lang, openResume, project, evidence }) {
-  const metrics = [
-    { number: content.metrics[2].number, label: ['Penghuni Asrama Dipimpin', 'Dormitory Residents Led'] },
-    { number: content.metrics[1].number, label: ['Mahasiswa & Praktikan Dibimbing', 'Students Mentored'] },
-    { number: content.metrics[0].number, label: ['Anggota Tim Lintas Disiplin', 'Cross-Functional Team Members'] },
-    { number: ['4+', '4+'], label: ['Sistem Produksi & Riset AI', 'Production & AI Research Systems'] },
-  ]
   return (
     <section id="prolog" className="prolog" aria-labelledby="thesis" tabIndex="-1">
       <div className="prolog-heading">
@@ -102,7 +95,7 @@ export function EditorialProlog({ lang, openResume, project, evidence }) {
         </div>
       </div>
       <Workbench {...{ lang, project, evidence }} />
-      <HeroMetrics {...{ metrics, lang }} />
+      <HeroMetrics metrics={heroMetrics} lang={lang} />
     </section>
   )
 }
