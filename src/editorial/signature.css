@@ -57,6 +57,11 @@
   font-size: .75rem;
   font-weight: 650;
 }
+:is(.brand-detail, .hero-kicker, .workbench-location, .identity-status, .contact-status) .live-dot {
+  background: var(--color-brand);
+  box-shadow: 0 0 0 3px rgb(255 77 28 / .18);
+  animation: none;
+}
 
 .portfolio-photo {
   display: block;
@@ -232,6 +237,11 @@
 .epilog-signature { max-width: 160px; max-height: 96px; display: block; }
 .epilog .contact-actions .primary { background: var(--color-brand); border-color: var(--color-brand); color: #121110; }
 .epilog .contact-actions .primary:hover { background: #ff6d47; color: #121110; }
+.epilog .contact-status {
+  color: var(--color-ink);
+  background: rgb(255 77 28 / .08);
+  border-color: rgb(255 77 28 / .22);
+}
 
 .batam-pipeline { margin-block: clamp(48px, 8vw, 112px) 0; }
 .batam-pipeline > h3 { font-size: clamp(1.75rem, 4vw, 3.5rem); letter-spacing: -.04em; line-height: 1.05; }
@@ -336,7 +346,7 @@
 }
 @media (min-width: 768px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .featured-role[data-kind="residence"] { animation: featured-arrive .36s var(--ease) both; }
-  .featured-current i { animation: current-status 2s ease-in-out infinite; }
+  :is(.featured-current i, .brand-detail .live-dot, .contact-status .live-dot) { animation: current-status 2s ease-in-out; }
   .identity-tour-progress span { transition: transform .09s linear; }
 }
 @keyframes featured-arrive { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
