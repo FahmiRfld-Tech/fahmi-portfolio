@@ -1,8 +1,28 @@
-import { createRoot } from 'react-dom/client'
-import App from './App.jsx'
-import './style.css'
-import './editorial/tactile.css'
-import './editorial/studio.css'
-import './editorial/signature.css'
+const button = document.querySelector('[data-copy-email]')
+const feedback = document.querySelector('.copy-feedback')
 
-createRoot(document.getElementById('root')).render(<App />)
+if (button && feedback) {
+  let reset
+  button.hidden = false
+
+  button.addEventListener('click', async () => {
+    clearTimeout(reset)
+    feedback.textContent = ''
+
+    try {
+      await navigator.clipboard.writeText(button.dataset.copyEmail)
+      button.textContent = 'Tersalin ✓'
+      feedback.textContent = 'Alamat email disalin.'
+      feedback.classList.remove('copy-feedback-visible')
+    } catch {
+      button.textContent = 'Salin Email'
+      feedback.textContent = 'Salin alamat ini: ' + button.dataset.copyEmail
+      feedback.classList.add('copy-feedback-visible')
+    }
+
+    reset = setTimeout(() => {
+      button.textContent = 'Salin Email'
+      if (!feedback.classList.contains('copy-feedback-visible')) feedback.textContent = ''
+    }, 2000)
+  })
+}

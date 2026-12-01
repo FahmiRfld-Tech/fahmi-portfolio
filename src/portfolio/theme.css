@@ -1,0 +1,34 @@
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/fonts/plus-jakarta-sans.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/jetbrains-mono.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --color-canvas: #FAFAF9;
+  --color-surface: #FFFFFF;
+  --color-hairline: #E4E4E7;
+  --color-control-border: #D4D4D8;
+  --color-ink: #09090B;
+  --color-narrative: #52525B;
+  --color-muted-text: #52525B;
+  --color-brand: #1D4ED8;
+  --color-brand-hover: #1E40AF;
+  --color-active: #059669;
+  --color-raised: #F4F4F5;
+  --color-inset: #F4F4F5;
+  --color-glass: #FFFFFF;
+  --font-sans: "Plus Jakarta Sans", Inter, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}

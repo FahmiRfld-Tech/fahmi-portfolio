@@ -4,8 +4,8 @@ export const site = {
   role: 'Applied AI & Full-Stack Engineer',
   discipline: 'Multimedia Systems',
   description: {
-    id: 'Portofolio M. Fahmi Rifaldi, Bandung: RAG berbasis sumber (Hallo Batam AI), pipeline klip video lokal (2 jam → 4 menit), dan portal full-stack Cireundeu.',
-    en: 'M. Fahmi Rifaldi, Bandung: source-based RAG (Hallo Batam AI), a local video clip pipeline (2 hours → 4 minutes), and a full-stack Cireundeu portal.',
+    id: 'Portofolio M. Fahmi Rifaldi: sistem RAG berbasis sumber, PromptGate, portal Cireundeu, dan website CoE GreenTech Telkom University.',
+    en: 'M. Fahmi Rifaldi’s portfolio: source-grounded RAG, PromptGate, the Cireundeu portal, and the Telkom University CoE GreenTech website.',
   },
   image: '/social/portfolio-cover-v2.png',
   imageAlt: 'M. Fahmi Rifaldi, Applied AI & Full-Stack Engineer',
@@ -28,4 +28,13 @@ export const clipperPage = {
     id: 'Kembali ke portofolio',
     en: 'Back to portfolio',
   },
+}
+
+export const greenTech = {
+  id: 'greentech',
+  name: ['Website CoE GreenTech', 'GreenTech CoE Website'],
+  preview: 'https://greentech.center.telkomuniversity.ac.id/',
+  image: '/projects/greentech.webp',
+  width: 832,
+  height: 468,
 }
