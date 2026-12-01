@@ -1,4 +1,12 @@
 @font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/fonts/bricolage-grotesque.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700 800;
+  font-display: swap;
+}
+
+@font-face {
   font-family: "Plus Jakarta Sans";
   src: url("/fonts/plus-jakarta-sans.woff2") format("woff2");
   font-style: normal;
@@ -16,19 +24,22 @@
 
 :root {
   color-scheme: light;
-  --color-canvas: #FAFAF9;
+  --color-canvas: #F3F2ED;
   --color-surface: #FFFFFF;
-  --color-hairline: #E4E4E7;
-  --color-control-border: #D4D4D8;
-  --color-ink: #09090B;
-  --color-narrative: #52525B;
-  --color-muted-text: #52525B;
+  --color-hairline: #DCDAD1;
+  --color-control-border: #BEBBB0;
+  --color-ink: #111111;
+  --color-narrative: #57554E;
+  --color-muted-text: #57554E;
   --color-brand: #1D4ED8;
+  --color-signal: #EA580C;
+  --color-guide: #E2E0D8;
   --color-brand-hover: #1E40AF;
   --color-active: #059669;
-  --color-raised: #F4F4F5;
-  --color-inset: #F4F4F5;
+  --color-raised: #EAE8E1;
+  --color-inset: #EAE8E1;
   --color-glass: #FFFFFF;
   --font-sans: "Plus Jakarta Sans", Inter, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", var(--font-sans);
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
