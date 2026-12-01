@@ -1,8 +1,9 @@
 import { greenTech, site } from '../config/site.js'
 import { BATAM_UPGRADE, EMAIL, GITHUB } from '../editorial/content.js'
+import { renderStudio, waveform } from './studio.js'
 
 export const headline = 'Sistem AI terverifikasi. Produk web yang mandiri.'
-export const introduction = 'Merancang arsitektur AI anti-halusinasi dan platform digital siap pakai yang mudah dikelola oleh bisnis maupun komunitas.'
+export const introduction = 'Merancang arsitektur AI anti-halusinasi dan platform digital siap pakai yang mudah dikelola bisnis maupun komunitas.'
 
 const featured = [
   {
@@ -76,47 +77,42 @@ function sectionHeader(label, title, id) {
   return `<div class="section-heading"><p class="eyebrow">${label}</p><h2 id="${id}">${title}</h2></div>`
 }
 
-function pipeline(label, steps) {
-  const description = label + '. ' + steps.map(([name, detail]) => name + ': ' + detail).join('. ') + '.'
-  return `<figure class="project-preview diagram-preview" role="img" aria-label="${escapeHtml(description)}">
-    <p class="preview-label" aria-hidden="true">${label}</p>
-    <ol class="pipeline" aria-hidden="true">${steps.map(([name, detail], index) =>
-      `<li${index === 1 ? ' class="pipeline-emphasis"' : ''}><strong>${name}</strong><span>${detail}</span></li>`).join('')}</ol>
-  </figure>`
-}
-
 function projectPreview(project) {
   if (project.id === 'batam') {
-    return pipeline('Rancangan Hybrid RAG', [
-      ['Kueri', 'Suara atau teks'],
-      ['Retrieval RRF', 'tsvector + pgvector'],
-      ['Jawaban', 'Dengan sumber'],
-    ])
-  }
-
-  if (project.id === 'promptgate') {
-    return pipeline('Alur proteksi input', [
-      ['Prompt', 'Input mentah'],
-      ['Guardrail', 'Filter injeksi + masking NIK/PII'],
-      ['JSON', 'Sintaks valid'],
-    ])
-  }
-
-  if (project.id === 'greentech') {
-    return `<figure class="project-preview greentech-preview">
-      <img src="${escapeHtml(project.image)}" width="${project.width}" height="${project.height}" alt="Halaman depan website CoE GreenTech Telkom University" loading="lazy" decoding="async">
+    return `<figure class="project-preview batam-preview" role="img"
+      aria-label="Pratinjau asisten suara dwibahasa dengan rujukan sumber resmi">
+      <div class="preview-bar"><span><span class="preview-live" aria-hidden="true"></span> Voice concierge</span><span class="preview-lang"><b>ID</b><span>EN</span></span></div>
+      ${waveform()}
+      <div class="preview-source">
+        <span class="preview-check" aria-hidden="true">✓</span>
+        <div><strong>Sumber Resmi Terverifikasi</strong><span>BP Batam · Terminal Batam Centre</span></div>
+      </div>
     </figure>`
   }
 
-  return `<figure class="project-preview portal-preview" aria-label="Pratinjau portal wisata dan struktur CMS mandiri Cireundeu">
-    <div class="portal-window">
-      <p class="preview-label">Portal wisata</p>
-      <img src="${escapeHtml(project.image)}" width="${project.width}" height="${project.height}" alt="Halaman depan Kampung Adat Cireundeu" loading="lazy" decoding="async">
+  if (project.id === 'promptgate') {
+    return `<figure class="project-preview guard-preview" role="img"
+      aria-label="Alur PromptGate dari input melalui penyaring injeksi dan masker PII hingga JSON valid. Empat tahap dengan waktu contoh 14 milidetik.">
+      <div class="preview-bar"><span>Alur proteksi</span><span class="preview-sample">14 ms · contoh</span></div>
+      <div class="guard-flow">
+        <div class="guard-node"><b>Input</b><code>prompt</code></div>
+        <div class="guard-node"><b>Injection Shield</b><code>scan</code></div>
+        <div class="guard-node"><b>PII Masker</b><code>redact</code></div>
+        <div class="guard-node"><b>Valid JSON</b><code>{ }</code></div>
+      </div>
+    </figure>`
+  }
+
+  const green = project.id === 'greentech'
+  const alt = green ? 'Halaman depan website CoE GreenTech Telkom University' : 'Halaman depan Kampung Adat Cireundeu'
+  const hostname = new URL(project.preview).hostname
+  return `<figure class="project-preview browser-preview">
+    <div class="preview-bar browser-bar" aria-hidden="true">
+      <span class="browser-dots"><i></i><i></i><i></i></span>
+      <span class="browser-host">${escapeHtml(hostname)}</span>
+      ${green ? '<span class="preview-lang"><b>ID</b><span>EN</span></span>' : ''}
     </div>
-    <div class="portal-cms">
-      <p class="preview-label">CMS mandiri</p>
-      <p>Reservasi</p><p>Katalog UMKM</p><p>Konten wisata</p>
-    </div>
+    <div class="browser-canvas"><img src="${escapeHtml(project.image)}" width="${project.width}" height="${project.height}" alt="${alt}" loading="lazy" decoding="async"></div>
   </figure>`
 }
 
@@ -150,7 +146,7 @@ function experienceRow(roles, item) {
   </li>`
 }
 
-function labCard(project, item) {
+function labCard(project, item, index) {
   const href = item.reference ?? project.preview
   const external = href.startsWith('https://')
   const source = project.link && project.link !== project.preview && project.link !== href
@@ -158,7 +154,8 @@ function labCard(project, item) {
   const name = escapeHtml(project.name[0])
   return `<article class="lab-card" id="lab-${item.id}">
     <a class="lab-main" href="${escapeHtml(href)}"${external ? ' target="_blank" rel="noopener noreferrer"' : ''}>
-      <h3>${name}${arrow}</h3>
+      <div class="lab-card-top"><span class="lab-index" aria-hidden="true">0${index + 1}</span>${arrow}</div>
+      <h3>${name}</h3>
       <p>${item.description}</p>
       ${item.referenceLabel ? `<span class="lab-reference">${item.referenceLabel}</span>` : ''}
     </a>
@@ -172,40 +169,48 @@ export function renderHome(projects, roles) {
     <a class="skip-link" href="#main">Lewati ke konten</a>
     <header class="site-header">
       <div class="container header-inner">
-        <a class="brand" href="#prolog">${escapeHtml(site.name)}</a>
+        <div class="header-identity"><a class="brand" href="#prolog">${escapeHtml(site.name)}</a><span class="location-label" aria-label="Bandung, Indonesia">BDG · ID</span></div>
         <nav class="header-nav" aria-label="Navigasi utama">
           <a href="#karya">Karya</a><a href="#pengalaman">Rekam Jejak</a><a href="#lab">Lab</a>
         </nav>
-        <a class="button button-primary header-contact" href="${mail}">Diskusi Proyek</a>
+        <a class="button button-primary header-contact" href="${mail}">Diskusi Proyek ${arrow}</a>
       </div>
     </header>
     <main id="main" class="container" tabindex="-1">
       <section class="hero section" id="prolog" aria-labelledby="hero-title">
-        <p class="hero-status"><span class="status-dot" aria-hidden="true"></span>${escapeHtml(site.role)}</p>
-        <h1 id="hero-title">${headline}</h1>
-        <p class="hero-intro">${introduction}</p>
-        <div class="actions hero-actions">
-          <a class="button button-primary" href="#karya">Lihat Karya Pilihan ${downArrow}</a>
-          ${projectLink(GITHUB, 'GitHub', 'button button-secondary')}
+        <div class="hero-copy">
+          <p class="hero-status"><span class="status-dot" aria-hidden="true"></span>Applied AI &amp; Multimedia Engineer</p>
+          <h1 id="hero-title">${headline}</h1>
+          <p class="hero-intro">${introduction}</p>
+          <div class="actions hero-actions">
+            <a class="button button-primary" href="#karya">Lihat Karya Pilihan ${downArrow}</a>
+            ${projectLink(GITHUB, 'GitHub', 'button button-secondary')}
+          </div>
+          <dl class="hero-specs">
+            <div><dt>01 / RAG</dt><dd>tsvector + pgvector</dd></div>
+            <div><dt>02 / Guardrail</dt><dd>PII &amp; Injection Filter</dd></div>
+            <div><dt>03 / Product</dt><dd>3.000+ penghuni asrama</dd></div>
+          </dl>
         </div>
+        ${renderStudio()}
       </section>
       <section class="section" id="karya" aria-labelledby="work-title">
         ${anchorAlias('projects')}
-        ${sectionHeader('SELECTED WORK', 'Produk &amp; Arsitektur Pilihan', 'work-title')}
+        ${sectionHeader('01 // SELECTED WORK', 'Produk &amp; Arsitektur Pilihan', 'work-title')}
         <div class="work-grid">
           ${featured.map(item => featureCard(projectsById.get(item.id), item)).join('')}
         </div>
       </section>
       <section class="section" id="pengalaman" aria-labelledby="experience-title">
         ${anchorAlias('experience')}${anchorAlias('stack')}
-        ${sectionHeader('TRACK RECORD', 'Rekam Jejak &amp; Kepemimpinan', 'experience-title')}
+        ${sectionHeader('02 // TRACK RECORD', 'Rekam Jejak &amp; Kepemimpinan', 'experience-title')}
         <ol class="experience-list" role="list">
           ${trackRecord.map(item => experienceRow(roles, item)).join('')}
         </ol>
       </section>
       <section class="section" id="lab" aria-labelledby="lab-title">
-        <div class="section-heading"><h2 id="lab-title">Laboratorium &amp; Eksplorasi</h2></div>
-        <div class="lab-grid">${lab.map(item => labCard(projectsById.get(item.id), item)).join('')}</div>
+        ${sectionHeader('03 // LAB', 'Laboratorium &amp; Eksplorasi', 'lab-title')}
+        <div class="lab-grid">${lab.map((item, index) => labCard(projectsById.get(item.id), item, index)).join('')}</div>
       </section>
     </main>
     <footer class="container section" id="contact" aria-labelledby="contact-title">

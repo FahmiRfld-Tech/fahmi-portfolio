@@ -4,6 +4,8 @@ import { test } from 'node:test'
 import { resolveSiteUrl, siteMetadata } from '../site.config.js'
 import { greenTech, identity, site } from '../src/config/site.js'
 import { headline, introduction } from '../src/portfolio/home.js'
+import { injectionExample, nikExample } from '../src/portfolio/studio.js'
+import { redact, scan } from '../src/editorial/promptgate.ts'
 import { chapterEyebrows, chapters, chapterTitles, formatDateRange, heroHeadline, heroMetrics, heroStageLabels, heroStageNotes, heroSummary, labMeta, labProof, loadingLabel } from '../src/editorial/content.js'
 import { experienceFilters, experienceOrder, orderExperience } from '../src/editorial/experience.js'
 import { evidenceLedger } from '../src/content/proof.ts'
@@ -42,7 +44,10 @@ test('static portfolio content, crawler files, and Person schema use the canonic
   assert.doesNotMatch(html, /href="https:\/\/github\.com\/FahmiRfld-Tech\/wisatabatam-backend"/)
   assert.match(html, /Hallo Batam AI/)
   assert.match(html, /Digitalisasi Cireundeu/)
-  assert.match(html, /href="\/clipper\/">\s*<h3>AI Video Clipper/)
+  assert.match(html, /src="\/projects\/cireundeu.webp"/)
+  assert.match(html, /src="\/projects\/greentech.webp"/)
+  assert.equal((html.match(/role="tab"/g) ?? []).length, 3)
+  assert.match(html, /href="\/clipper\/">\s*<div class="lab-card-top">[^\n]+<\/div>\s*<h3>AI Video Clipper/)
   assert.ok(html.includes('<link rel="canonical" href="' + origin + '/">'))
   assert.ok(html.includes('<meta property="og:url" content="' + origin + '/">'))
   assert.ok(html.includes('<meta name="twitter:url" content="' + origin + '/">'))
@@ -68,6 +73,13 @@ test('static portfolio content, crawler files, and Person schema use the canonic
   assert.ok(output.get('llms.txt').includes(site.role))
   assert.ok(output.get('llms.txt').includes(origin + '/clipper/'))
   assert.ok(output.get('llms.txt').includes(greenTech.preview))
+})
+
+test('studio presets mask the fictional NIK and block the injection with shared PromptGate rules', () => {
+  assert.equal(scan(nikExample).blocked, false)
+  assert.equal(redact(nikExample), 'NIK: [PII_NIK_1]')
+  assert.equal(scan(injectionExample).blocked, true)
+  assert.deepEqual(scan(injectionExample).rules, ['ROLE_OVERRIDE', 'SYSTEM_PROMPT_DISCLOSURE'])
 })
 
 test('Clipper prerender includes its canonical URL, social metadata, and a portfolio link', () => {

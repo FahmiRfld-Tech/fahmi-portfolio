@@ -1,3 +1,8 @@
+import { setupStudio } from './portfolio/studio-controls.js'
+
+const studio = document.querySelector('[data-studio]')
+if (studio) setupStudio(studio)
+
 const button = document.querySelector('[data-copy-email]')
 const feedback = document.querySelector('.copy-feedback')
 
