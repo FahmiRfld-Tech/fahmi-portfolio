@@ -3,7 +3,12 @@ import { ArrowUpRight, Check, Copy, FileText, Mail } from 'lucide-react'
 import content from '../content.json'
 import { EMAIL, GITHUB, LINKEDIN, chapterTitles, resumeLabel } from './content'
 import SegmentTabs from './SegmentTabs'
-import { External } from './Shared'
+import { ChapterTitle, External } from './Shared'
+import PortfolioPhoto from './PortfolioPhoto'
+import { photoFor } from '../content/photos'
+
+const signatures = import.meta.glob('../assets/signature.svg', { eager: true, import: 'default', query: '?url' })
+const signature = signatures['../assets/signature.svg']
 
 const briefs = [
   {
@@ -63,10 +68,14 @@ export default function EditorialContact({ lang, copied, copyText, openResume })
   const emailCopied = copied?.kind === 'email'
   const EmailIcon = emailCopied ? Check : Copy
   return (
-    <section id="contact" tabIndex="-1" className="chapter epilog alabaster glass" aria-labelledby="contact-title">
-      <div className="epilog-pitch">
+    <section id="contact" tabIndex="-1" className="chapter epilog alabaster glass signature-stage"
+      data-portrait={photoFor('portraitCard') ? '' : undefined} aria-labelledby="contact-title">
+      <PortfolioPhoto name="portraitCard" {...{ lang }} className="epilog-portrait" sizes="(max-width: 767px) 88vw, 44vw" />
+      <div className="epilog-content">
+        <div className="epilog-pitch">
         <p className="eyebrow chapter-label">06 / {lang ? 'Epilogue' : 'Epilog'}</p>
-        <h2 id="contact-title">{chapterTitles.contact[lang]}</h2>
+        <ChapterTitle headingId="contact-title" chapter="contact" title={chapterTitles.contact[lang]} />
+        {signature && <img className="epilog-signature" src={signature} alt="" loading="lazy" decoding="async" />}
         <p className="eyebrow contact-status"><i className="live-dot" aria-hidden="true" /> {content.copy.availability[lang]}</p>
         <div className="actions contact-actions">
           <a className="key primary" data-magnetic="" href={mail}>
@@ -82,8 +91,9 @@ export default function EditorialContact({ lang, copied, copyText, openResume })
             <button className="key resume-action" type="button" onClick={openResume}><FileText size={16} aria-hidden="true" /> {resumeLabel[lang]}</button>
           </div>
         </div>
+        </div>
+        <QuickBrief {...{ lang, copied, copyText, selection, setSelection }} />
       </div>
-      <QuickBrief {...{ lang, copied, copyText, selection, setSelection }} />
     </section>
   )
 }

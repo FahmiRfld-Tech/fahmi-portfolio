@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Maximize2, Plus } from 'lucide-react'
 import Playground from '../Playground'
 import content from '../content.json'
@@ -6,9 +6,11 @@ import RowDeckIndex from './RowDeckIndex'
 import { chapterEyebrows, chapterTitles, formatDateRange } from './content'
 import BatamConversation from './BatamConversation'
 import { batamExamples } from './batam-examples'
-import { experienceFilters, experienceOrder, orderExperience } from './experience'
-import { useReducedMotionPreference } from './motion'
+import { experienceFilters, orderExperience } from './experience'
+import { enhancedMotionMedia, useReducedMotionPreference } from './motion'
 import { BrowserFrame, ChapterHeader, ProjectLink, Screenshot } from './Shared'
+import { FeaturedRoles } from './SignatureExperience'
+import BatamPipeline from './BatamPipeline'
 
 function ProjectSignals({ project, lang, open }) {
   const isBatam = project.id === 'batam'
@@ -44,13 +46,13 @@ export function HalloBatamStage({ project, lang, open }) {
     return () => window.removeEventListener('hashchange', sync)
   }, [])
   return (
-    <section id="hallo-batam" className="chapter" aria-labelledby="batam-title" tabIndex="-1">
+    <section id="hallo-batam" className="chapter alabaster signature-stage" aria-labelledby="batam-title" tabIndex="-1">
       <span className="anchor-alias" id="projects" tabIndex="-1" />
       <ChapterHeader chapter="hallo-batam" category={chapterEyebrows.batam[lang]} title={project.name[lang]} headingId="batam-title">
         <p className="narrative">{lang ? 'Explore Batam with an AI guide that shows its sources.' : 'Jelajahi Batam dengan pemandu AI yang menyertakan sumber.'}</p>
       </ChapterHeader>
       <ProjectSignals {...{ project, lang, open }} />
-      <BrowserFrame project={project} actions={<ProjectLink project={project} lang={lang} />}>
+      <BrowserFrame project={project} actions={<ProjectLink project={project} lang={lang}>{lang ? 'Open' : 'Buka'} <span aria-hidden="true">↗</span></ProjectLink>}>
         <div className="stage-choices" role="group" aria-label={lang ? 'Stage view' : 'Tampilan panggung'}>
           <button type="button" aria-pressed={!demo} onClick={() => setDemo(false)}>{ferryExample.short[lang]}</button>
           <button type="button" aria-pressed={demo} onClick={() => setDemo(true)}>{lang ? 'Interactive demo' : 'Demo interaktif'}</button>
@@ -67,6 +69,7 @@ export function HalloBatamStage({ project, lang, open }) {
           </div>
         </div>
       </BrowserFrame>
+      <BatamPipeline {...{ lang }} example={ferryExample} />
     </section>
   )
 }
@@ -78,7 +81,7 @@ export function CireundeuShowcase({ project, lang, open }) {
         <p className="narrative">{lang ? 'A visitor portal local businesses can update themselves.' : 'Portal wisata yang bisa dikelola sendiri oleh UMKM setempat.'}</p>
       </ChapterHeader>
       <ProjectSignals {...{ project, lang, open }} />
-      <BrowserFrame project={project} actions={<ProjectLink project={project} lang={lang} />}>
+      <BrowserFrame project={project} actions={<ProjectLink project={project} lang={lang}>{lang ? 'Open' : 'Buka'} <span aria-hidden="true">↗</span></ProjectLink>}>
         <Screenshot project={project} lang={lang} open={open} className="cireundeu-capture" />
       </BrowserFrame>
     </section>
@@ -86,13 +89,14 @@ export function CireundeuShowcase({ project, lang, open }) {
 }
 
 export function LeadershipTimeline({ lang, open }) {
-  const orderedRoles = orderExperience(content.roles)
+  const orderedRoles = useMemo(() => orderExperience(content.roles), [])
+  const featuredRoles = orderedRoles.filter(role => role.featured)
   const [filter, setFilter] = useState('all')
   const list = useRef(null)
   const positions = useRef(null)
   const reduce = useReducedMotionPreference()
-  const rows = orderedRoles.flatMap(({ role, org, date }, index) => {
-    const tags = experienceOrder[index][1]
+  const rows = orderedRoles.flatMap(({ role, org, date, featured, tags }, index) => {
+    if (featured) return []
     return filter === 'all' || tags.includes(filter) ? [{
       title: role, subtitle: org[lang], date: formatDateRange(date[lang]), index,
       tags: tags.map(tag => experienceFilters[tag][lang]),
@@ -101,7 +105,7 @@ export function LeadershipTimeline({ lang, open }) {
 
   function filterBy(next) {
     if (next === filter) return
-    positions.current = reduce ? null : new Map([...list.current.querySelectorAll('li[data-row-title]')]
+    positions.current = reduce || !enhancedMotionMedia().matches ? null : new Map([...list.current.querySelectorAll('li[data-row-title]')]
       .map(row => [row.dataset.rowTitle, row.getBoundingClientRect().top]))
     setFilter(next)
   }
@@ -125,6 +129,8 @@ export function LeadershipTimeline({ lang, open }) {
       <ChapterHeader chapter="experience" category="2024–2026" headingId="experience-title"
         title={chapterTitles.experience[lang]} />
       <span className="anchor-alias" id="stack" tabIndex="-1" />
+      <FeaturedRoles roles={featuredRoles} {...{ lang, open }} />
+      <h3 className="other-roles-title">{lang ? 'Other roles' : 'Peran lainnya'}</h3>
       <div className="experience-filters" role="group" aria-label={lang ? 'Filter experience' : 'Saring pengalaman'}>
         {Object.entries(experienceFilters).map(([key, label]) => <button key={key} type="button"
           className="key" aria-pressed={filter === key} onClick={() => filterBy(key)}>{label[lang]}</button>)}

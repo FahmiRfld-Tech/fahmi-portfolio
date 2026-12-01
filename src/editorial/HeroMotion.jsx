@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Pause, Play } from 'lucide-react'
 import { heroHeadline } from './content'
+import Dialog from '../Dialog'
 
 function EditorialAccent({ children }) {
   return <span className="headline-accent">
@@ -10,14 +10,6 @@ function EditorialAccent({ children }) {
     </svg>
   </span>
 }
-
-const domains = [
-  'Applied AI Systems',
-  'Multimedia Engineering',
-  'Verified RAG Architecture',
-  'Full-Stack Product',
-  'Human-Centered UX',
-]
 
 export function HeroHeadline({ lang }) {
   return <h1 id="thesis">{heroHeadline[lang].map((line, index) =>
@@ -55,35 +47,25 @@ export function useCountUp(delay = 0, duration = 680) {
 }
 
 export function HeroMetrics({ metrics, lang }) {
-  const progress = useCountUp(280, 780)
-  const format = new Intl.NumberFormat(lang ? 'en-US' : 'id-ID')
-  return <dl className="metrics" aria-label={lang ? 'Impact in numbers' : 'Dampak dalam angka'}>
-    {metrics.map(({ number, label }) => {
-      const final = number[lang]
-      const countable = /^\d[\d.,]*\+?$/.test(final)
-      const total = countable ? Number.parseInt(final.replace(/[.,]/g, ''), 10) : 0
-      const value = !countable || progress === 1 ? final : format.format(Math.floor(total * progress)) + (final.endsWith('+') ? '+' : '')
-      return <div key={number[0]} data-wide={final.length > 9 ? '' : undefined}><dt>{label[lang]}</dt><dd>
-        <span className="sr-only">{final}</span>
-        <span className="metric-value" aria-hidden="true">{value}</span>
-      </dd></div>
-    })}
-  </dl>
-}
-
-export function EditorialTicker({ lang }) {
-  const [paused, setPaused] = useState(false)
-  const Icon = paused ? Play : Pause
-  return <div className="editorial-ticker" data-paused={paused}>
-    <div className="ticker-window" tabIndex={0} role="region" aria-label={lang ? 'Areas of practice' : 'Bidang keahlian'}>
-      <div className="ticker-track">
-        <ul>{domains.map(domain => <li key={domain}>{domain}</li>)}</ul>
-        <ul aria-hidden="true">{domains.map(domain => <li key={domain}>{domain}</li>)}</ul>
-      </div>
-    </div>
-    <button className="ticker-toggle" type="button" onClick={() => setPaused(!paused)}
-      aria-pressed={paused} aria-label={lang ? 'Pause ticker' : 'Jeda ticker'}>
-      <Icon size={15} aria-hidden="true" />
-    </button>
-  </div>
+  const [active, setActive] = useState(null)
+  return <>
+    <dl className="metrics signature-ledger" aria-label={lang ? 'Impact in numbers' : 'Dampak dalam angka'}>
+      {metrics.map(({ number, label, proof }, index) => <div key={label[0]} data-wide={index === 1 ? '' : undefined}>
+        <dt>{label[lang]}</dt>
+        <dd><span className="metric-value">{number[lang]}</span>
+          {proof && <sup><button type="button" className="key proof-marker" aria-haspopup="dialog"
+            aria-label={(lang ? 'Evidence for ' : 'Bukti untuk ') + label[lang]} onClick={() => setActive(index)}>{index + 1}</button></sup>}
+        </dd>
+      </div>)}
+    </dl>
+    {active !== null && <Dialog close={() => setActive(null)} className="proof-dialog"
+      closeLabel={lang ? 'Close' : 'Tutup'} title={metrics[active].label[lang]}>
+      <dl className="proof-details">
+        <dt>{lang ? 'Method' : 'Metode'}</dt><dd>{metrics[active].proof.method[lang]}</dd>
+        <dt>{lang ? 'Sample' : 'Sampel'}</dt><dd>{metrics[active].proof.sample[lang]}</dd>
+        <dt>{lang ? 'Date' : 'Tanggal'}</dt><dd>{metrics[active].proof.date}</dd>
+      </dl>
+      {metrics[active].proof.sourceUrl && <a className="key" href={metrics[active].proof.sourceUrl}>{lang ? 'Open source' : 'Buka sumber'}</a>}
+    </Dialog>}
+  </>
 }

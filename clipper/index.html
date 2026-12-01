@@ -4,12 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#121110">
-  <meta name="description" content="Coba AI Video Clipper oleh M Fahmi Rifaldi. Temukan momen dari transkrip dan ekspor cuplikan vertikal langsung di browser.">
-  <title>AI Video Clipper — M Fahmi Rifaldi</title>
+  <meta name="description" content="%PORTFOLIO_CLIPPER_DESCRIPTION%">
+  <title>%PORTFOLIO_CLIPPER_TITLE%</title>
+  <link rel="canonical" href="%PORTFOLIO_CLIPPER_URL%">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="%PORTFOLIO_CLIPPER_TITLE%">
+  <meta property="og:description" content="%PORTFOLIO_CLIPPER_DESCRIPTION%">
+  <meta property="og:image" content="%PORTFOLIO_IMAGE%">
+  <meta property="og:image:alt" content="%PORTFOLIO_IMAGE_ALT%">
+  <meta property="og:url" content="%PORTFOLIO_CLIPPER_URL%">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="%PORTFOLIO_CLIPPER_TITLE%">
+  <meta name="twitter:description" content="%PORTFOLIO_CLIPPER_DESCRIPTION%">
+  <meta name="twitter:image" content="%PORTFOLIO_IMAGE%">
+  <meta name="twitter:image:alt" content="%PORTFOLIO_IMAGE_ALT%">
+  <script>document.documentElement.classList.add('portfolio-js')</script>
+  <style>.portfolio-js .clipper-fallback { display: none; } .clipper-fallback { padding: 1.5rem; }</style>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%231a1816'/%3E%3Cpath d='M15 12v16l13-8z' fill='%23f3f1ec'/%3E%3C/svg%3E">
 </head>
 <body>
-  <div id="clipper-root"></div>
+  <div id="clipper-root">%PORTFOLIO_CLIPPER_FALLBACK%</div>
   <script type="module" src="/src/clipper/main.jsx"></script>
 </body>
 </html>

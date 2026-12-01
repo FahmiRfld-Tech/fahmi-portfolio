@@ -1,0 +1,40 @@
+{
+  "portraitChip": [
+    {
+      "file": "portrait-chip-128",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "file": "portrait-chip-256",
+      "width": 256,
+      "height": 256
+    }
+  ],
+  "portraitCard": [
+    {
+      "file": "portrait-card-520",
+      "width": 520,
+      "height": 650
+    },
+    {
+      "file": "portrait-card-1036",
+      "width": 1036,
+      "height": 1295
+    }
+  ],
+  "speakerCard": [
+    {
+      "file": "speaker-card-682",
+      "width": 682,
+      "height": 852
+    }
+  ],
+  "lobbyBlur": [
+    {
+      "file": "lobby-blur-960",
+      "width": 960,
+      "height": 750
+    }
+  ]
+}

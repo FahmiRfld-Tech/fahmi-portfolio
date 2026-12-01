@@ -7,6 +7,7 @@ import ClipperInspector from './ClipperInspector'
 import PromptGateSandbox from './PromptGateSandbox'
 import { Tags } from './Shared'
 import { useCountUp } from './HeroMotion'
+import { ResidentGallery } from './SignatureExperience'
 import './clipper-inspector.css'
 
 const labEntries = {
@@ -92,7 +93,7 @@ export default function StudioDeck({ type, index, entries, lang, close, closeLab
   const title = isLab ? project.name[lang] : entry.role
   const organization = isLab ? labMeta[project.id][lang] : entry.org[lang]
   const period = isLab ? project.category[lang].split(' / ')[0] : formatDateRange(entry.date[lang])
-  const chapter = isLab ? (lang ? '05 / Lab' : '05 / Laboratorium') : (lang ? '04 / Leadership' : '04 / Kepemimpinan')
+  const chapter = isLab ? (lang ? '05 / Lab' : '05 / Laboratorium') : (lang ? '04 / Experience' : '04 / Pengalaman')
   const showNumber = number => String(number).padStart(2, '0')
 
   function advance(delta) {
@@ -126,6 +127,7 @@ export default function StudioDeck({ type, index, entries, lang, close, closeLab
     <div className="studio-dossier-body" key={index}>
       {project && <p className="dossier-summary">{project.summary[lang]}</p>}
       <ul className="studio-impact">{entry.impact.map(impact => <li key={impact[0]}>{impact[lang]}</li>)}</ul>
+      {!isLab && entry.shortTitle && <ResidentGallery {...{ lang }} />}
       {project && <><LabDeckBody {...{ project, lang, openPreview }} />
         <div className="actions studio-project-links"><ProjectDossierActions {...{ project, lang }} /></div></>}
     </div>

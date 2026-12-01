@@ -4,3 +4,5 @@ dist/
 .env*
 .openai/
 .audit/
+assets-source/
+.audit/

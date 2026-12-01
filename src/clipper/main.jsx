@@ -7,14 +7,15 @@ import {
 import { decodeSpeech, transcribeSpeech } from './audio'
 import { exportClip } from './export'
 import { clipSrt, clock, findClips, normalizeCues, parseSrt } from './selection'
+import { clipperPage } from '../config/site'
 import './style.css'
 
 const sample = { url: '/clipper/sample.mp4', name: 'Robot camera test.mp4', file: null }
 const maxDuration = 90
 const maxFileSize = 60 * 1024 * 1024
 const word = {
-  back: ['Portofolio', 'Portfolio'],
-  lead: ['Temukan momen dari transkrip dan ekspor cuplikan vertikal.', 'Find highlights in a transcript and export a vertical clip.'],
+  back: [clipperPage.back.id, clipperPage.back.en],
+  lead: [clipperPage.description.id, clipperPage.description.en],
   private: ['Video diproses di perangkat ini', 'Your video stays on this device'],
   media: ['Video sumber', 'Source video'],
   replace: ['Pilih video', 'Choose video'],
@@ -286,7 +287,7 @@ function App() {
   const hasSubtitles = selected && cues.some(cue => cue.start < selected.end && cue.end > selected.start)
   return <>
     <header className="top"><div className="workspace top-content">
-      <a href={lang ? "/?lang=en#projects" : "/#projects"}><ArrowLeft aria-hidden="true" size={17} /> {t('back')}</a>
+      <a href={lang ? '/?lang=en' : '/'}><ArrowLeft aria-hidden="true" size={17} /> {t('back')}</a>
       <div className="locale" aria-label={lang ? 'Language' : 'Bahasa'} role="group">
         <button type="button" aria-pressed={!lang} onClick={() => setLang(0)} aria-label="Bahasa Indonesia">ID</button>
         <button type="button" aria-pressed={!!lang} onClick={() => setLang(1)} aria-label="English">EN</button>

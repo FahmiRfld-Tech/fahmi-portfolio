@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { Printer } from 'lucide-react'
 import content from '../content.json'
 import { site } from '../config/site'
-import { EMAIL, GITHUB } from './content'
+import { EMAIL, GITHUB, formatDateRange } from './content'
+import { orderExperience } from './experience'
 
 const portfolio = new URL(document.querySelector('link[rel=canonical]').href)
 const projects = [
@@ -61,9 +62,9 @@ export default function Resume({ lang }) {
       </section>
       <section data-resume-part="work">
         <h3>{lang ? 'Experience & Leadership' : 'Pengalaman & Kepemimpinan'}</h3>
-        <ul>{content.roles.map(({ role, org, date }) => <li key={role}>
+        <ul>{orderExperience(content.roles).map(({ role, org, date }) => <li key={role}>
           <h4>{role}</h4>
-          <p>{org[lang]} · {date[lang]}</p>
+          <p>{org[lang]} · {formatDateRange(date[lang])}</p>
         </li>)}</ul>
       </section>
     </article>

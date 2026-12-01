@@ -22,11 +22,19 @@ export function Tags({ items }) {
   return <ul className="tags">{items.map(item => <li key={item}>{item}</li>)}</ul>
 }
 
+export function ChapterTitle({ chapter, title, headingId }) {
+  const [first, ...rest] = title.split(' ')
+  return <h2 id={headingId} className="signature-chapter-title">
+    <span className="chapter-outline" aria-hidden="true">{chapterNumber(chapter)}</span>
+    {rest.length ? <><em>{first}</em>{' ' + rest.join(' ')}</> : title}
+  </h2>
+}
+
 export function ChapterHeader({ chapter, category, title, children, headingId }) {
   return (
     <header className="chapter-header">
       <p className="eyebrow chapter-label"><span>{chapterNumber(chapter)}</span> / {category}</p>
-      <h2 id={headingId}>{title}</h2>
+      <ChapterTitle {...{ chapter, title, headingId }} />
       {children}
     </header>
   )
@@ -36,7 +44,6 @@ export function BrowserFrame({ project, children, actions }) {
   return (
     <div className={'browser-frame glass' + (project.id === 'batam' ? ' alabaster' : '')} data-project={project.id} data-spotlight="" data-tilt="">
       <div className="browser-bar">
-        <span className="window-dots" aria-hidden="true"><i /><i /><i /></span>
         <span className="browser-address">{project.preview.startsWith('/') ? project.preview : new URL(project.preview).hostname}</span>
         {actions}
       </div>

@@ -11,7 +11,6 @@ import { BATAM_UPGRADE, batamEvidence, chapters, chapterNumber, EMAIL, GITHUB, L
 import { projectUrl } from './editorial/Shared'
 import useSpotlights from './editorial/useSpotlights'
 import { enhancedMotionMedia } from './editorial/motion'
-import { EditorialTicker } from './editorial/HeroMotion'
 import CopyToast from './editorial/CopyToast'
 import { orderExperience } from './editorial/experience'
 import './editorial/recruiter.css'
@@ -166,7 +165,7 @@ export default function App() {
   const openIdentity = () => open('identity')
   const chapterNames = [
     ['Prolog', 'Prologue'], ['Hallo Batam AI', 'Hallo Batam AI'],
-    ['Komunitas Cireundeu', 'Cireundeu Community'], ['Kepemimpinan', 'Leadership'],
+    ['Komunitas Cireundeu', 'Cireundeu Community'], ['Pengalaman', 'Experience'],
     ['Laboratorium', 'Lab'], ['Epilog', 'Epilogue'],
   ]
   const chapterPreviews = [
@@ -260,7 +259,6 @@ export default function App() {
           <TopBar {...{ lang, setLang, openCommand, openIdentity }} />
           <main className="wrap" id="main" tabIndex="-1">
             <EditorialProlog {...{ lang, openResume }} project={flagship} evidence={batamEvidence} />
-            <EditorialTicker lang={lang} />
             <DeferredChapter id="hallo-batam" aliases={['projects', 'playground', 'batam-xray']}>
               <HalloBatamStage project={flagship} {...{ lang, open }} />
             </DeferredChapter>
@@ -292,7 +290,7 @@ export default function App() {
       </Dialog>}
       {overlay?.type === 'identity' && <Dialog key="identity" className="identity-dialog paper-dialog"
         title={lang ? '15s Vibe Pass' : 'Kenalan 15 Detik'} eyebrow="DIGITAL ID" {...{ closeLabel, close }}>
-        <DeferredPanel lang={lang}><IdentityPass lang={lang} copyEmail={() => copyText(EMAIL, 'identity')} /></DeferredPanel>
+        <DeferredPanel lang={lang}><IdentityPass {...{ lang, close }} copyEmail={() => copyText(EMAIL, 'identity')} /></DeferredPanel>
       </Dialog>}
       {(overlay?.type === 'leadership' || overlay?.type === 'lab') && <Suspense fallback={<Dialog title={loadingLabel[lang]} {...{ closeLabel, close }}><div className="deferred-panel" /></Dialog>}>
         <StudioDeck key={overlay.type}
