@@ -3,7 +3,10 @@ import { ArrowDown, FileText } from 'lucide-react'
 import { HeroHeadline, HeroMetrics } from './HeroMotion'
 import { identity } from '../config/site'
 import Workbench from './Workbench'
-import { chapterNumber, chapters, heroMetrics, heroSummary } from './content'
+import { chapterNumber, chapters, heroSummary } from './content'
+import { evidenceLedger } from '../content/proof'
+import { internship } from '../content/internship'
+import PortfolioPhoto from './PortfolioPhoto'
 
 export function FloatingChapterDock({ lang, scrollRoot }) {
   const [active, setActive] = useState('prolog')
@@ -99,9 +102,17 @@ export function EditorialProlog({ lang, openResume, project, evidence }) {
             <FileText size={16} aria-hidden="true" /> {lang ? 'Download CV (PDF)' : 'Unduh CV (PDF)'}
           </button>
         </div>
+        <a className="signature-identity" href="#experience" id="signature-identity">
+          <PortfolioPhoto name="portraitChip" {...{ lang }} className="identity-portrait" sizes="(max-width: 767px) 52px, 64px" eager />
+          <span>
+            <strong>{lang ? 'Web & Digital Systems Intern at CoE GreenTech' : 'Intern Web & Digital Systems di CoE GreenTech'}</strong>
+            {internship.current && <span className="signature-now">{lang ? 'Now' : 'Sekarang'}</span>}
+            <span className="signature-role">{lang ? 'Vice Chair, Senior Resident XIII' : 'Wakil Ketua Senior Resident XIII'}</span>
+          </span>
+        </a>
       </div>
       <Workbench {...{ lang, project, evidence }} />
-      <HeroMetrics metrics={heroMetrics} lang={lang} />
+      <HeroMetrics metrics={evidenceLedger} lang={lang} />
     </section>
   )
 }

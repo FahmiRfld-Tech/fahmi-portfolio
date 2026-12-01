@@ -5,6 +5,7 @@ import { resolveSiteUrl, siteMetadata } from '../site.config.js'
 import { identity, site } from '../src/config/site.js'
 import { chapterEyebrows, chapters, chapterTitles, formatDateRange, heroHeadline, heroMetrics, heroStageLabels, heroStageNotes, heroSummary, labMeta, labProof, loadingLabel } from '../src/editorial/content.js'
 import { experienceFilters, experienceOrder, orderExperience } from '../src/editorial/experience.js'
+import { evidenceLedger } from '../src/content/proof.ts'
 
 test('shared copy and site metadata have both Indonesian and English entries', () => {
   for (const copy of [identity, site.description]) {
@@ -13,7 +14,7 @@ test('shared copy and site metadata have both Indonesian and English entries', (
   }
   const editorialPairs = [
     ...chapters.map(chapter => chapter.label), ...Object.values(chapterEyebrows), ...Object.values(chapterTitles),
-    ...heroMetrics.flatMap(metric => [metric.number, metric.label]), ...heroStageLabels, ...heroStageNotes,
+    ...[...heroMetrics, ...evidenceLedger].flatMap(metric => [metric.number, metric.label]), ...heroStageLabels, ...heroStageNotes,
     ...Object.values(labMeta), ...Object.values(labProof), ...Object.values(experienceFilters),
   ]
   for (const pair of [heroHeadline, heroSummary, loadingLabel, ...editorialPairs]) {
@@ -38,6 +39,8 @@ test('static portfolio content, crawler files, and Person schema use the canonic
   assert.ok(html.includes('<meta property="og:url" content="' + origin + '/">'))
   assert.ok(html.includes('<meta name="twitter:url" content="' + origin + '/">'))
   assert.ok(html.includes(origin + site.image))
+  assert.equal((html.match(/class="fallback-experience">([\s\S]*?)<\/ol>/)[1].match(/<li>/g) ?? []).length, 7)
+  assert.match(html, /Web &amp; Digital Systems Intern.*2025 – Sekarang/)
   assert.doesNotMatch(html, /%PORTFOLIO_[A-Z_]+%/)
 
   const json = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)
@@ -46,6 +49,7 @@ test('static portfolio content, crawler files, and Person schema use the canonic
   assert.equal(person.name, site.name)
   assert.equal(person.jobTitle, site.role)
   assert.equal(person.url, origin + '/')
+  assert.equal(person.image, origin + site.portrait)
   assert.deepEqual(person.description.map(value => value['@language']).sort(), ['en', 'id'])
 
   const output = new Map()
@@ -57,13 +61,26 @@ test('static portfolio content, crawler files, and Person schema use the canonic
   assert.ok(output.get('llms.txt').includes(origin + '/clipper/'))
 })
 
+test('Clipper prerender includes its canonical URL, social metadata, and a portfolio link', () => {
+  const origin = 'https://portfolio.example'
+  const html = siteMetadata(origin).transformIndexHtml.handler(readFileSync(new URL('../clipper/index.html', import.meta.url), 'utf8'))
+  assert.ok(html.includes('<title>AI Video Clipper – M. Fahmi Rifaldi</title>'))
+  assert.ok(html.includes('<link rel="canonical" href="' + origin + '/clipper/">'))
+  assert.ok(html.includes('<meta property="og:url" content="' + origin + '/clipper/">'))
+  assert.match(html, /<a href="\/">← Kembali ke portofolio<\/a><h1>AI Video Clipper<\/h1>/)
+  assert.doesNotMatch(html, /%PORTFOLIO_[A-Z_]+%/)
+})
+
 
 test('experience sort keeps all existing roles and maps each to approved categories', () => {
   const { roles, projects } = JSON.parse(readFileSync(new URL('../src/content.json', import.meta.url), 'utf8'))
   const ordered = orderExperience(roles)
-  assert.equal(ordered[0].role, 'Project Manager & Full-Stack Lead')
+  assert.equal(ordered[0].role, 'Web & Digital Systems Intern')
+  assert.equal(ordered[1].shortTitle, 'Vice Chair Senior Resident XIII')
+  assert.equal(ordered.filter(role => role.featured).length, 2)
   assert.equal(ordered.length, roles.length)
-  assert.deepEqual(new Set(ordered), new Set(roles))
+  assert.deepEqual(new Set(ordered.map(role => role.role)), new Set(roles.map(role => role.role)))
+  assert.ok(projects.every(project => project.summary.every(summary => summary.endsWith('.'))))
   for (const [, tags] of experienceOrder) {
     assert.ok(tags.every(tag => tag !== 'all' && Object.hasOwn(experienceFilters, tag)))
   }

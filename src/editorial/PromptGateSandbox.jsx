@@ -1,3 +1,4 @@
+import { useId, useState } from 'react'
 import { Braces, Fingerprint, ShieldAlert } from 'lucide-react'
 import SegmentTabs from './SegmentTabs'
 import { redact, repairJSON, samples, scan } from './promptgate'
@@ -12,6 +13,20 @@ const repairsID = {
   'Stripped prefix': 'Awalan dihapus',
   'Removed trailing comma': 'Koma akhir dihapus',
   'Closed brace': 'Kurung kurawal ditutup',
+}
+
+const fictional = 'Halo, NIK saya 1234567890123456, HP 081234567890, email contoh@email.com.'
+
+export function PromptGateInline({ lang }) {
+  const [input, setInput] = useState(fictional)
+  const id = useId()
+  const output = redact(input).replace(/\[PII_(NIK|PHONE|EMAIL|CARD)_\d+\]/g, (_, kind) =>
+    '[' + (kind === 'PHONE' ? 'TELEPON' : kind) + ']')
+  return <div className="inline-guardrail">
+    <label htmlFor={id}>{lang ? 'Fictional sample data' : 'Data contoh fiktif'}</label>
+    <textarea id={id} rows={3} value={input} onChange={event => setInput(event.target.value)} />
+    <output htmlFor={id} aria-label={lang ? 'Redacted output' : 'Hasil penyamaran'}>{output}</output>
+  </div>
 }
 
 function PresetResult({ index, lang }) {

@@ -1,8 +1,9 @@
 import { readFileSync } from 'node:fs'
-import { chapterTitles, EMAIL, GITHUB, LINKEDIN, heroHeadline, heroSummary } from './src/editorial/content.js'
-import { site } from './src/config/site.js'
+import { chapterTitles, EMAIL, GITHUB, LINKEDIN, formatDateRange, heroHeadline, heroSummary } from './src/editorial/content.js'
+import { site, clipperPage } from './src/config/site.js'
+import { orderExperience } from './src/editorial/experience.js'
 
-const { projects } = JSON.parse(readFileSync(new URL('./src/content.json', import.meta.url), 'utf8'))
+const { projects, roles } = JSON.parse(readFileSync(new URL('./src/content.json', import.meta.url), 'utf8'))
 
 export const primarySiteUrl = site.url
 
@@ -14,13 +15,15 @@ function portfolioFallback() {
   const section = (id, title, markup = '') => `<section id="${id}"><h2>${escapeHtml(title)}</h2>${markup}</section>`
   const projectLink = project => `<a href="${escapeHtml(project.preview)}">${escapeHtml(project.name[0])}</a> — ${escapeHtml(project.summary[0].split('. ')[0])}`
   const [batam, clipper, community, ...other] = projects
+  const experiences = orderExperience(roles).map(({ role, org, date }) =>
+    '<li><strong>' + escapeHtml(role) + '</strong> · ' + escapeHtml(org[0]) + ' · ' + escapeHtml(formatDateRange(date[0])) + '</li>').join('')
   return `<div class="portfolio-fallback wrap">
     <header>${escapeHtml(site.name)}</header>
     <main id="main">
       <section id="prolog"><h1>${escapeHtml(heading)}</h1><p>${escapeHtml(heroSummary[0])}</p></section>
       ${section('hallo-batam', batam.name[0], `<p>${projectLink(batam)}</p>`)}
       ${section('cireundeu', community.name[0], `<p>${projectLink(community)}</p>`)}
-      ${section('experience', chapterTitles.experience[0])}
+      ${section('experience', chapterTitles.experience[0], '<ol class="fallback-experience">' + experiences + '</ol>')}
       ${section('lab', chapterTitles.lab[0], '<ul>' + [clipper, ...other].map(project => `<li>${projectLink(project)}</li>`).join('') + '</ul>')}
       ${section('contact', chapterTitles.contact[0], `<p><a href="${GITHUB}">GitHub</a> · <a href="mailto:${EMAIL}">${EMAIL}</a></p>`)}
     </main>
@@ -43,6 +46,10 @@ export function siteMetadata(origin) {
     ROLE: site.role,
     DESCRIPTION: site.description.id,
     IMAGE: origin + site.image,
+    IMAGE_ALT: site.imageAlt,
+    CLIPPER_URL: origin + clipperPage.path,
+    CLIPPER_TITLE: clipperPage.title + ' – ' + site.name,
+    CLIPPER_DESCRIPTION: clipperPage.description.id,
   }
   const person = {
     '@context': 'https://schema.org',
@@ -51,6 +58,7 @@ export function siteMetadata(origin) {
     name: site.name,
     url: origin + '/',
     jobTitle: site.role,
+    image: origin + site.portrait,
     description: Object.entries(site.description).map(([language, description]) => ({ '@value': description, '@language': language })),
     email: EMAIL,
     affiliation: { '@type': 'CollegeOrUniversity', name: 'Telkom University' },
@@ -69,10 +77,13 @@ export function siteMetadata(origin) {
     name: 'portfolio-site-metadata',
     transformIndexHtml: {
       order: 'pre',
-      handler: html => html.replace(/%PORTFOLIO_(SITE_URL|NAME|TITLE|ROLE|DESCRIPTION|IMAGE)%/g,
+      handler: html => html.replace(/%PORTFOLIO_(SITE_URL|NAME|TITLE|ROLE|DESCRIPTION|IMAGE|IMAGE_ALT|CLIPPER_URL|CLIPPER_TITLE|CLIPPER_DESCRIPTION)%/g,
         (_, key) => escapeHtml(values[key]))
         .replace('%PORTFOLIO_PERSON%', () => JSON.stringify(person).replaceAll('<', '\\u003c'))
-        .replace('%PORTFOLIO_FALLBACK%', () => portfolioFallback()),
+        .replace('%PORTFOLIO_FALLBACK%', () => portfolioFallback())
+        .replace('%PORTFOLIO_CLIPPER_FALLBACK%', () => '<main class="clipper-fallback"><a href="/">← ' +
+          escapeHtml(clipperPage.back.id) + '</a><h1>' + escapeHtml(clipperPage.title) + '</h1><p>' +
+          escapeHtml(clipperPage.description.id) + '</p><p>' + escapeHtml(site.name) + '</p></main>'),
     },
     generateBundle() {
       const llms = readFileSync(new URL('./public/llms.txt', import.meta.url), 'utf8')

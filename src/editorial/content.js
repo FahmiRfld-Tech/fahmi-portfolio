@@ -39,8 +39,8 @@ export const labProof = {
 }
 
 export const heroHeadline = [
-  [['Membangun sistem AI'], ['yang ', { accent: 'terverifikasi' }, ' dan'], ['teknologi yang'], [{ accent: 'membumi' }, ' bagi manusia.']],
-  [['Building ', { accent: 'verified' }, ' AI'], ['systems and ', { accent: 'grounded' }], ['technology for people.']],
+  [['AI yang bisa ', { accent: 'diperiksa' }, '.'], ['Teknologi yang ', { accent: 'membumi' }, '.']],
+  [['AI you can ', { accent: 'verify' }, '.'], ["Technology that's ", { accent: 'down to earth' }, '.']],
 ]
 
 export const heroStageLabels = [
@@ -66,7 +66,7 @@ export const heroSummary = [
 ]
 
 export function formatDateRange(period, compact = false) {
-  return period.replace(/\s*–\s*/g, compact ? '–' : ' – ')
+  return period.replace(/\s*[-–]\s*/g, compact ? '–' : ' – ')
 }
 
 export const chapterEyebrows = {
@@ -76,7 +76,7 @@ export const chapterEyebrows = {
 }
 
 export const chapterTitles = {
-  experience: ['Kepemimpinan & Pengalaman', 'Leadership & Experience'],
+  experience: ['Fokus Saat Ini', 'Current Focus'],
   lab: ['Laboratorium & Eksplorasi', 'Lab & explorations'],
   contact: ['Mari bangun sesuatu yang berguna.', 'Let’s build something useful.'],
 }
