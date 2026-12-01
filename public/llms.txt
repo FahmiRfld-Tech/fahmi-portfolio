@@ -5,15 +5,18 @@
 - ID: %PORTFOLIO_DESCRIPTION_ID%
 - EN: %PORTFOLIO_DESCRIPTION_EN%
 
-Fahmi is studying D4 Teknologi Rekayasa Multimedia at Telkom University. His portfolio is bilingual in Indonesian and English. Engineering notes distinguish production behavior from prototypes, examples, and performance targets.
+Fahmi is studying D4 Teknologi Rekayasa Multimedia at Telkom University. The portfolio homepage is in Indonesian. Engineering notes distinguish production behavior from prototypes, examples, and performance targets.
 
 ## Engineering projects
 
-- [Hallo Batam AI](https://batamtes.vercel.app/): A bilingual travel assistant that filters by area and category, ranks PostgreSQL text matches, reranks place names, and exposes verified excerpts and evidence gaps. Production uses lexical retrieval and exact-query caching. Model-matched pgvector RRF and semantic-cache logic are prepared in SQL. [Retrieval notes](https://github.com/FahmiRfld-Tech/wisatabatam/blob/main/docs/RAG_V2.md)
-- [ClipForge / AI Video Clipper](/clipper/): Local-first vertical video export. The [Multimodal Pipeline Inspector](/#lab-clipper) illustrates segment-ID validation, silence snapping, and EMA-based reframing with sample data.
+- [Hallo Batam AI](https://batamtes.vercel.app/): A bilingual travel assistant that filters by area and category, ranks PostgreSQL text matches, reranks place names, and exposes verified excerpts and evidence gaps. Production uses lexical retrieval and exact-query caching. Model-matched pgvector RRF and semantic-cache logic are prepared in SQL. [Retrieval notes](https://github.com/FahmiRfld-Tech/wisatabatam/blob/main/docs/RAG_V2.md?plain=1) · [Source grounding commit](https://github.com/FahmiRfld-Tech/wisatabatam/commit/02d2abb2cd4d4e766349f45b124d8cda0ff09ac5)
+- [ClipForge / AI Video Clipper](/clipper/): Local-first vertical video export.
 - [Digitalisasi Cireundeu](https://kampungcireundeu.kii.lat/): Full-stack tourism portal and self-service CMS for local businesses. Fahmi led a cross-functional team of 13.
 - [Batam RAG Backend](/#lab-rag): Separate Python/Django REST research prototype with FastEmbed and ChromaDB for embedding-based retrieval experiments.
-- [PromptGate](/#lab-promptgate): Dependency-free Python middleware for deterministic prompt-injection screening, request-local PII masking, and syntax-only JSON auto-repair. The TypeScript sandbox runs sample cases entirely in the browser. [Repository](https://github.com/FahmiRfld-Tech/promptgate)
+- [PromptGate](/#lab-promptgate): Dependency-free Python middleware for deterministic prompt-injection screening, request-local PII masking, and syntax-only JSON auto-repair. [Repository](https://github.com/FahmiRfld-Tech/promptgate)
+
+- [Website CoE GreenTech](%PORTFOLIO_GREENTECH_URL%): Fahmi built the bilingual institutional website for research, products, and collaboration at Telkom University.
+- [Sahabat Qur’an](https://sahabatquran-phi.vercel.app/): Thematic Qur’an learning web prototype.
 
 ## Technical stack
 
@@ -23,13 +26,10 @@ Fahmi is studying D4 Teknologi Rekayasa Multimedia at Telkom University. His por
 
 ## Experience & leadership
 
-- **Head of Boys' Dormitory & Vice Chair Senior Resident XIII** — Telkom University · 3.000+ Penghuni (Jun 2024 – Jul 2026).
-- **Technical Practicum Lab Coordinator** — Fakultas Ilmu Terapan, Telkom University · 300+ Mahasiswa (Sep 2024 – Jan 2026).
-- **Project Manager & Full-Stack Lead** — KKN Tematik Digitalisasi Cireundeu · 13 Anggota Tim (Feb – Jul 2026).
-- **Web & Digital Systems Intern** — Center of Excellence (CoE) GreenTech, Telkom University (2025 – 2026).
-- **Freelance Multimedia & Digital Strategist** — Kedai Akoh 99 (Sep 2025 – Sekarang).
-- **Head of Advocacy & Student Welfare Dept.** — Himpunan Mahasiswa Teknologi Rekayasa Multimedia (Jan – Nov 2025).
-- **Project Leader — Dorm Olympic 2025** — Telkom University (Feb – Mei 2025).
+- **Web & Digital Systems Intern** — Center of Excellence (CoE) GreenTech, Telkom University (2025 – Sekarang, active).
+- **Project Manager & Full-Stack Lead** — KKN Tematik Digitalisasi Cireundeu · 13 Anggota Tim (Feb – Jul 2026, completed).
+- **Head of Boys' Dormitory & Vice Chair Senior Resident XIII** — Telkom University · 3.000+ Penghuni (Jun 2024 – Jul 2026, completed).
+- **Technical Practicum Lab Coordinator** — Fakultas Ilmu Terapan, Telkom University · 300+ Mahasiswa (Sep 2024 – Jan 2026, completed).
 
 ## Contact
 
@@ -37,4 +37,3 @@ Fahmi is studying D4 Teknologi Rekayasa Multimedia at Telkom University. His por
 - [Email](mailto:fahmirifaldi253@gmail.com)
 - [GitHub](https://github.com/FahmiRfld-Tech)
 - [LinkedIn](https://www.linkedin.com/in/m-fahmi-rifaldi-ba0653245/)
-- [ID/EN print-ready CV](/#contact)

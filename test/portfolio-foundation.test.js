@@ -2,7 +2,8 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { resolveSiteUrl, siteMetadata } from '../site.config.js'
-import { identity, site } from '../src/config/site.js'
+import { greenTech, identity, site } from '../src/config/site.js'
+import { headline, introduction } from '../src/portfolio/home.js'
 import { chapterEyebrows, chapters, chapterTitles, formatDateRange, heroHeadline, heroMetrics, heroStageLabels, heroStageNotes, heroSummary, labMeta, labProof, loadingLabel } from '../src/editorial/content.js'
 import { experienceFilters, experienceOrder, orderExperience } from '../src/editorial/experience.js'
 import { evidenceLedger } from '../src/content/proof.ts'
@@ -30,17 +31,24 @@ test('static portfolio content, crawler files, and Person schema use the canonic
   const source = readFileSync(new URL('../index.html', import.meta.url), 'utf8')
   const html = plugin.transformIndexHtml.handler(source)
   assert.match(html, /<html lang="id">/)
-  assert.equal((html.match(/<h1>/g) ?? []).length, 1)
-  assert.ok(html.includes(heroSummary[0]))
+  assert.equal((html.match(/<h1\b[^>]*>/g) ?? []).length, 1)
+  assert.ok(html.includes(headline))
+  assert.ok(html.includes(introduction))
+  assert.match(html, /name="color-scheme" content="light"/)
+  assert.equal((html.match(/class="feature-card"/g) ?? []).length, 4)
+  assert.equal((html.match(/class="lab-card"/g) ?? []).length, 3)
+  assert.ok(html.includes('href="' + greenTech.preview + '"'))
+  assert.ok(html.includes('href="mailto:fahmirifaldi253@gmail.com"'))
+  assert.doesNotMatch(html, /href="https:\/\/github\.com\/FahmiRfld-Tech\/wisatabatam-backend"/)
   assert.match(html, /Hallo Batam AI/)
   assert.match(html, /Digitalisasi Cireundeu/)
-  assert.match(html, /<a href="\/clipper\/">AI Video Clipper<\/a>/)
+  assert.match(html, /href="\/clipper\/">\s*<h3>AI Video Clipper/)
   assert.ok(html.includes('<link rel="canonical" href="' + origin + '/">'))
   assert.ok(html.includes('<meta property="og:url" content="' + origin + '/">'))
   assert.ok(html.includes('<meta name="twitter:url" content="' + origin + '/">'))
   assert.ok(html.includes(origin + site.image))
-  assert.equal((html.match(/class="fallback-experience">([\s\S]*?)<\/ol>/)[1].match(/<li>/g) ?? []).length, 7)
-  assert.match(html, /Web &amp; Digital Systems Intern.*2025 – Sekarang/)
+  assert.equal((html.match(/class="experience-row"/g) ?? []).length, 4)
+  assert.match(html, /Web &amp; Digital Systems Intern[\s\S]*?Aktif[\s\S]*?2025 – Sekarang/)
   assert.doesNotMatch(html, /%PORTFOLIO_[A-Z_]+%/)
 
   const json = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)
@@ -59,6 +67,7 @@ test('static portfolio content, crawler files, and Person schema use the canonic
   assert.match(output.get('sitemap.xml'), /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/)
   assert.ok(output.get('llms.txt').includes(site.role))
   assert.ok(output.get('llms.txt').includes(origin + '/clipper/'))
+  assert.ok(output.get('llms.txt').includes(greenTech.preview))
 })
 
 test('Clipper prerender includes its canonical URL, social metadata, and a portfolio link', () => {

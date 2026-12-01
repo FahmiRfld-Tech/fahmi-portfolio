@@ -1,17 +1,17 @@
 import assert from 'node:assert/strict'
-import { readFile, readdir } from 'node:fs/promises'
+import { readFile } from 'node:fs/promises'
 import { setTimeout } from 'node:timers/promises'
-import { site, clipperPage } from '../src/config/site.js'
+import { site, clipperPage, greenTech } from '../src/config/site.js'
+import { headline } from '../src/portfolio/home.js'
 
-const [index, clipper, assets] = await Promise.all([
+const [index, clipper, preview] = await Promise.all([
   readFile('dist/index.html', 'utf8'),
   readFile('dist/clipper/index.html', 'utf8'),
-  readdir('dist/assets'),
+  readFile('dist' + greenTech.image),
 ])
 
 const entry = html => html.match(/<script type="module"[^>]* src="([^"]+)"/)?.[1]
-const photoPaths = assets.filter(name => /^(portrait-chip|portrait-card|speaker-card|lobby-blur)-.*\.(jpg|webp)$/.test(name))
-const expectedPhotos = await Promise.all(photoPaths.map(async name => [name, await readFile('dist/assets/' + name)]))
+const stylesheet = html => html.match(/<link rel="stylesheet"[^>]* href="([^"]+)"/)?.[1]
 const runId = process.env.GITHUB_RUN_ID ?? Date.now()
 
 async function get(path) {
@@ -32,16 +32,16 @@ for (let attempt = 0; attempt < 10; attempt += 1) {
     assert.equal(entry(liveIndex), entry(index), 'Production portfolio JavaScript entry differs')
     assert.ok(entry(clipper), 'Built Clipper JavaScript entry missing')
     assert.equal(entry(liveClipper), entry(clipper), 'Production Clipper JavaScript entry differs')
-    const roles = liveIndex.match(/class="fallback-experience">([\s\S]*?)<\/ol>/)?.[1] ?? ''
-    assert.equal((roles.match(/<li>/g) ?? []).length, 7)
-    assert.match(liveIndex, /AI yang bisa diperiksa\./)
+    assert.ok(stylesheet(index), 'Built portfolio stylesheet missing')
+    assert.equal(stylesheet(liveIndex), stylesheet(index), 'Production portfolio stylesheet differs')
+    assert.equal((liveIndex.match(/class="experience-row"/g) ?? []).length, 4)
+    assert.ok(liveIndex.includes(headline))
+    assert.ok(liveIndex.includes(greenTech.preview))
+    assert.match(liveIndex, /name="color-scheme" content="light"/)
     assert.match(liveClipper, /<h1>AI Video Clipper<\/h1>/)
-    await Promise.all(expectedPhotos.map(async ([name, bytes]) => {
-      const remote = Buffer.from(await (await get('/assets/' + name)).arrayBuffer())
-      assert.ok(remote.equals(bytes), name + ' differs from the validated build')
-    }))
-    console.log('Verified ' + site.url + ' and ' + clipperPage.path +
-      ', seven roles in the raw HTML, and ' + expectedPhotos.length + ' derived photo files.')
+    const livePreview = Buffer.from(await (await get(greenTech.image)).arrayBuffer())
+    assert.ok(livePreview.equals(preview), 'Published GreenTech preview differs from the build')
+    console.log('Verified the light homepage, four roles, GreenTech preview, and ' + clipperPage.path)
     break
   } catch (error) {
     if (attempt === 9) throw error
