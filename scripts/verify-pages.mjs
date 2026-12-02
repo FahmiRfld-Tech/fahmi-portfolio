@@ -9,7 +9,7 @@ const documents = [
   ['/about/', 'dist/about/index.html'],
   [clipperPage.path, 'dist/clipper/index.html'],
 ]
-const files = ['/images/fahmi-hero.avif', '/images/about-1.webp', '/projects/cireundeu.webp', greenTech.image]
+const files = ['/images/fahmi-hero-cutout.png', '/images/about-1.webp', '/projects/cireundeu.webp', greenTech.image]
 const built = await Promise.all(documents.map(([, local]) => readFile(local, 'utf8')))
 const expectedImages = await Promise.all(files.map(path => readFile('dist' + path)))
 const entry = html => html.match(/<script type="module"[^>]* src="([^"]+)"/)?.[1]

@@ -56,9 +56,7 @@ function renderHero() {
   return `<section class="hero" id="prolog" aria-labelledby="hero-title">
     <h1 id="hero-title" class="sr-only">${headline}</h1>
     <div class="site-shell hero-stage">
-      <div class="hero-photo">
-        <img src="/images/fahmi-hero.avif" alt="Potret M. Fahmi Rifaldi mengenakan blazer hitam" width="1080" height="1080" fetchpriority="high" decoding="async">
-      </div>
+      <img class="hero-photo" src="/images/fahmi-hero-cutout.png" alt="Potret M. Fahmi Rifaldi mengenakan blazer hitam" width="461" height="828" fetchpriority="high" decoding="async">
       <div class="hero-roles">
         ${arrowDown}
         <p>Applied AI Engineer<br>Full-Stack Developer</p>

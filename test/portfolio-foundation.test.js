@@ -40,7 +40,7 @@ test('static portfolio content, crawler files, and Person schema use the canonic
   assert.equal((html.match(/class="work-row"/g) ?? []).length, 4)
   const order = ['id="work-batam"', 'id="work-greentech"', 'id="work-clipper"', 'id="work-cireundeu"', 'id="workbench"']
   assert.deepEqual(order.map(id => html.indexOf(id)).sort((a, b) => a - b), order.map(id => html.indexOf(id)))
-  assert.match(html, /src="\/images\/fahmi-hero.avif"/)
+  assert.match(html, /src="\/images\/fahmi-hero-cutout.png"/)
   assert.ok(html.includes('href="' + greenTech.preview + '"'))
   assert.ok(html.includes('href="mailto:fahmirifaldi253@gmail.com"'))
   assert.doesNotMatch(html, /href="https:\/\/github\.com\/FahmiRfld-Tech\/wisatabatam-backend"/)
