@@ -33,7 +33,10 @@ export function setupHeroMarquee(rail, button) {
 
   button.addEventListener('click', () => {
     paused = !paused
-    button.textContent = paused ? 'Lanjutkan teks' : 'Jeda teks'
+    const label = paused ? 'Putar teks berjalan' : 'Jeda teks berjalan'
+    button.setAttribute('aria-pressed', String(paused))
+    button.setAttribute('aria-label', label)
+    button.title = label
     update()
   })
   reducedMotion.addEventListener('change', update)

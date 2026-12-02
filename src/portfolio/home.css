@@ -190,7 +190,7 @@ img { display: block; max-width: 100%; }
   padding: 16px 24px calc(var(--portrait-height) + 16px);
 }
 .hero-identity { min-width: 0; }
-.hero-kicker { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
+.hero-kicker { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
 .hero-eyebrow {
   color: rgb(20 21 23 / .90);
   font: 550 .6875rem/1.4 var(--font-mono);
@@ -198,17 +198,28 @@ img { display: block; max-width: 100%; }
   text-transform: uppercase;
 }
 .hero-motion {
-  min-height: 28px;
-  padding: 0 4px;
-  border: 0;
-  background: transparent;
+  display: inline-flex;
+  flex: 0 0 24px;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-block: 2px;
+  padding: 0;
+  border: 1px solid rgb(20 21 23 / .20);
+  border-radius: 50%;
+  background: rgb(255 255 255 / .30);
   color: var(--color-ink);
-  text-decoration: underline;
-  text-underline-offset: .22em;
-  font: 550 .6875rem/1.4 var(--font-mono);
+  backdrop-filter: blur(2px);
+  transition: background 160ms, border-color 160ms, scale 160ms;
   cursor: pointer;
 }
-.hero-motion:hover { color: var(--color-brand); }
+.hero-motion:hover { border-color: rgb(20 21 23 / .50); background: rgb(255 255 255 / .60); }
+.hero-motion:active { scale: .95; }
+.hero-motion:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+.hero-motion svg { width: 12px; height: 12px; }
+.hero-motion[aria-pressed="true"] .hero-motion-pause,
+.hero-motion[aria-pressed="false"] .hero-motion-play { display: none; }
 .hero-identity h1 {
   color: white;
   font-size: clamp(2.15rem, 10.2vw, 3rem);

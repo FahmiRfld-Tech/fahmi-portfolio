@@ -65,7 +65,10 @@ function renderHero() {
       <div class="hero-identity">
         <div class="hero-kicker">
           <p class="hero-eyebrow">00 // Portfolio</p>
-          <button class="hero-motion" type="button" data-hero-motion hidden>Jeda teks</button>
+          <button class="hero-motion" type="button" data-hero-motion aria-pressed="false" aria-label="Jeda teks berjalan" title="Jeda teks berjalan" hidden>
+            <svg class="hero-motion-pause" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M5 3.5v9m6-9v9"/></svg>
+            <svg class="hero-motion-play" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 3 7 5-7 5Z"/></svg>
+          </button>
         </div>
         <h1 id="hero-title">${headline}</h1>
         <p class="hero-subtitle">Merancang sistem AI terverifikasi &amp; produk web full-stack.</p>
