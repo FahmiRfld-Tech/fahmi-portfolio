@@ -21,66 +21,6 @@ export function setupMenu(header) {
   })
 }
 
-export function setupMarquee(rail) {
-  const button = rail.querySelector('[data-marquee-toggle]')
-  const track = rail.querySelector('.name-track')
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-  let userPaused = false
-  let visible = true
-  let lastY = scrollY
-  let rate = 1
-  let target = 1
-  let frame = 0
-  let reset
-
-  function setPaused() {
-    rail.toggleAttribute('data-paused', userPaused || !visible || reduced.matches)
-  }
-
-  button.addEventListener('click', () => {
-    userPaused = !userPaused
-    rail.toggleAttribute('data-user-paused', userPaused)
-    button.setAttribute('aria-label', userPaused ? 'Lanjutkan animasi nama' : 'Jeda animasi nama')
-    setPaused()
-  })
-
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting
-      setPaused()
-    }).observe(rail)
-  }
-
-  function adjust() {
-    rate += (target - rate) * .11
-    track.getAnimations()[0]?.updatePlaybackRate?.(rate)
-    frame = !rail.hasAttribute('data-paused') && Math.abs(target - rate) > .012
-      ? requestAnimationFrame(adjust) : 0
-  }
-
-  window.addEventListener('scroll', () => {
-    const movement = scrollY - lastY
-    lastY = scrollY
-    if (rail.hasAttribute('data-paused')) return
-
-    target = Math.max(.42, Math.min(1.9, 1 + movement * .022))
-    if (!frame) frame = requestAnimationFrame(adjust)
-    clearTimeout(reset)
-    reset = setTimeout(() => {
-      target = 1
-      if (!frame) frame = requestAnimationFrame(adjust)
-    }, 150)
-  }, { passive: true })
-
-  function updateMotion() {
-    rail.toggleAttribute('data-marquee-ready', !reduced.matches)
-    button.hidden = reduced.matches
-    setPaused()
-  }
-  reduced.addEventListener('change', updateMotion)
-  updateMotion()
-}
-
 export function setupProjectPreview(list, preview) {
   const image = preview.querySelector('img')
   let frame = 0

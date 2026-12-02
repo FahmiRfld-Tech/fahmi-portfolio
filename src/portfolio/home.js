@@ -3,7 +3,7 @@ import { BATAM_UPGRADE, GITHUB } from '../editorial/content.js'
 import { actionLink, anchorAlias, arrowDown, escapeHtml, renderContact, renderNav } from './layout.js'
 import { renderStudio } from './studio.js'
 
-export const headline = 'M FAHMI RIFALDI'
+export const headline = 'M. Fahmi Rifaldi'
 export const introduction = 'Merancang sistem AI terverifikasi anti-halusinasi dan produk web full-stack mandiri yang siap dipakai oleh bisnis maupun komunitas.'
 
 const selected = [
@@ -53,24 +53,25 @@ function renderProject(project, item, index) {
 }
 
 function renderHero() {
+  const wordmark = 'M FAHMI RIFALDI — APPLIED AI &amp; FULL-STACK —'
   return `<section class="hero" id="prolog" aria-labelledby="hero-title">
-    <h1 id="hero-title" class="sr-only">${headline}</h1>
+    <div class="name-rail" aria-hidden="true">
+      <div class="name-track"><span>${wordmark}</span><span>${wordmark}</span></div>
+    </div>
+    <div class="hero-portrait">
+      <img class="hero-photo" src="/images/fahmi-hero-cutout.png" alt="Potret M. Fahmi Rifaldi mengenakan blazer hitam" width="1536" height="2048" fetchpriority="high" decoding="async">
+    </div>
     <div class="site-shell hero-stage">
-      <img class="hero-photo" src="/images/fahmi-hero-cutout.png" alt="Potret M. Fahmi Rifaldi mengenakan blazer hitam" width="461" height="828" fetchpriority="high" decoding="async">
+      <div class="hero-identity">
+        <p class="hero-eyebrow">00 // Portfolio</p>
+        <h1 id="hero-title">${headline}</h1>
+        <p class="hero-subtitle">Merancang sistem AI terverifikasi &amp; produk web full-stack.</p>
+      </div>
       <div class="hero-roles">
         ${arrowDown}
         <p>Applied AI Engineer<br>Full-Stack Developer</p>
-        <span class="hero-availability"><i aria-hidden="true"></i>Available for Projects <span aria-hidden="true">·</span> Bandung, ID</span>
+        <span class="hero-availability"><i aria-hidden="true"></i>Available for Projects · Bandung, ID</span>
       </div>
-    </div>
-    <div class="name-rail" data-name-rail>
-      <div class="name-track" aria-hidden="true">
-        ${[0, 1].map(() => `<span>${headline}<b>—</b></span>`).join('')}
-      </div>
-      <button class="marquee-toggle" type="button" data-marquee-toggle aria-label="Jeda animasi nama" hidden>
-        <svg class="pause-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3h2.5v10H4.5zm4.5 0h2.5v10H9z"/></svg>
-        <svg class="play-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m5 3 8 5-8 5z"/></svg>
-      </button>
     </div>
   </section>`
 }
