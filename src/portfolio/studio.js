@@ -15,7 +15,7 @@ export function waveform() {
 }
 
 export function renderStudio() {
-  return `<aside id="workbench" class="studio" data-studio aria-labelledby="studio-title">
+  return `<aside class="studio" data-studio aria-labelledby="studio-title">
     <div class="studio-header">
       <h2 id="studio-title"><span class="studio-square" aria-hidden="true"></span>Studio Workbench</h2>
       <span class="studio-local">Demo lokal</span>

@@ -35,6 +35,7 @@ export const greenTech = {
   name: ['Website CoE GreenTech', 'GreenTech CoE Website'],
   preview: 'https://greentech.center.telkomuniversity.ac.id/',
   image: '/projects/greentech.webp',
+  alt: ['Halaman depan website CoE GreenTech Telkom University'],
   width: 832,
   height: 468,
 }
