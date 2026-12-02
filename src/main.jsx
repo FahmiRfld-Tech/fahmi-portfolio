@@ -1,11 +1,14 @@
 import { setupStudio } from './portfolio/studio-controls.js'
-import { setupMagnet, setupMenu, setupProjectPreview } from './portfolio/interactions.js'
+import { setupHeroMarquee, setupMagnet, setupMenu, setupProjectPreview } from './portfolio/interactions.js'
 
 const legacyAbout = ['#pengalaman', '#experience', '#stack', '#lab', '#lab-rag', '#lab-quran', '#lab-promptgate']
 if (location.pathname === '/' && legacyAbout.includes(location.hash)) location.replace('/about/' + location.hash)
 
 const header = document.querySelector('.site-header')
 if (header) setupMenu(header)
+const marquee = document.querySelector('[data-hero-marquee]')
+const motion = document.querySelector('[data-hero-motion]')
+if (marquee && motion) setupHeroMarquee(marquee, motion)
 const projects = document.querySelector('[data-work-list]')
 if (projects) setupProjectPreview(projects, document.querySelector('[data-work-preview]'))
 for (const link of document.querySelectorAll('.round-link, .contact-pill')) setupMagnet(link)

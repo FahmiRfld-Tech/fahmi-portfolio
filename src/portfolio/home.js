@@ -55,7 +55,7 @@ function renderProject(project, item, index) {
 function renderHero() {
   const wordmark = 'M FAHMI RIFALDI — APPLIED AI &amp; FULL-STACK —'
   return `<section class="hero" id="prolog" aria-labelledby="hero-title">
-    <div class="name-rail" aria-hidden="true">
+    <div class="name-rail" data-hero-marquee aria-hidden="true">
       <div class="name-track"><span>${wordmark}</span><span>${wordmark}</span></div>
     </div>
     <div class="hero-portrait">
@@ -63,7 +63,10 @@ function renderHero() {
     </div>
     <div class="site-shell hero-stage">
       <div class="hero-identity">
-        <p class="hero-eyebrow">00 // Portfolio</p>
+        <div class="hero-kicker">
+          <p class="hero-eyebrow">00 // Portfolio</p>
+          <button class="hero-motion" type="button" data-hero-motion hidden>Jeda teks</button>
+        </div>
         <h1 id="hero-title">${headline}</h1>
         <p class="hero-subtitle">Merancang sistem AI terverifikasi &amp; produk web full-stack.</p>
       </div>

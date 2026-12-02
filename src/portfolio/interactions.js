@@ -21,6 +21,31 @@ export function setupMenu(header) {
   })
 }
 
+export function setupHeroMarquee(rail, button) {
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
+  let paused = false
+  let visible = true
+
+  function update() {
+    rail.toggleAttribute('data-playing', visible && !paused && !reducedMotion.matches)
+    button.hidden = reducedMotion.matches
+  }
+
+  button.addEventListener('click', () => {
+    paused = !paused
+    button.textContent = paused ? 'Lanjutkan teks' : 'Jeda teks'
+    update()
+  })
+  reducedMotion.addEventListener('change', update)
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting
+      update()
+    }).observe(rail)
+  }
+  update()
+}
+
 export function setupProjectPreview(list, preview) {
   const image = preview.querySelector('img')
   let frame = 0

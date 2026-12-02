@@ -108,7 +108,9 @@ img { display: block; max-width: 100%; }
 .drawer-inner nav a { border-bottom: 1px solid #4B4B52; padding: 12px 0; font-size: clamp(1.55rem, 7vw, 2.35rem); line-height: 1.1; letter-spacing: -.03em; }
 
 .hero {
-  --portrait-height: clamp(265px, min(66svh, calc(92svh - 312px)), 630px);
+  --portrait-height: clamp(265px, min(66svh, calc(92svh - 285px)), 630px);
+  --portrait-offset: 0px;
+  --portrait-frame-height: 1117;
   --hero-identity-light: 9% 9%;
   position: relative;
   isolation: isolate;
@@ -132,7 +134,7 @@ img { display: block; max-width: 100%; }
 .name-rail {
   position: absolute;
   z-index: 10;
-  inset: 42% 0 auto;
+  inset: 53% 0 auto;
   transform: translateY(-50%);
   overflow: hidden;
   color: rgb(255 255 255 / .20);
@@ -141,33 +143,34 @@ img { display: block; max-width: 100%; }
 }
 .name-track {
   display: flex;
-  gap: .4em;
   width: max-content;
   font-size: clamp(1.6rem, 6.5vw, 7rem);
   font-weight: 650;
   line-height: 1.1;
   letter-spacing: -.035em;
   white-space: nowrap;
-  animation: name-pass 4.8s ease-out both;
+  animation: name-pass 22s linear infinite paused;
 }
-@keyframes name-pass { from { transform: translateX(-2%); } to { transform: translateX(0); } }
+.name-track > span { flex: none; min-width: 100vw; padding-inline-end: .55em; }
+.name-rail[data-playing] .name-track { animation-play-state: running; }
+@keyframes name-pass { to { transform: translateX(-50%); } }
 
-/* The supplied PNG has wide transparent margins. Scale to its visible alpha
-   bounds (x: 479–1046, y: 755–2048) while preserving the original file. */
+/* Frame the supplied PNG by its alpha bounds and crop at y: 1872 in CSS.
+   The 176px below the frame is clipped by the Hero. */
 .hero-portrait {
   position: absolute;
   z-index: 20;
   bottom: 0;
-  left: 50%;
+  left: calc(50% + var(--portrait-offset));
   height: var(--portrait-height);
-  aspect-ratio: 567 / 1293;
+  aspect-ratio: 567 / var(--portrait-frame-height);
   transform: translateX(-50%);
   pointer-events: none;
   user-select: none;
 }
 .hero-photo {
   position: absolute;
-  bottom: 0;
+  bottom: calc(-100% * 176 / var(--portrait-frame-height));
   left: calc(-100% * 479 / 567);
   width: calc(100% * 1536 / 567);
   height: auto;
@@ -181,19 +184,31 @@ img { display: block; max-width: 100%; }
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 1.1rem;
+  gap: 12px;
   max-width: 1280px;
   margin-top: auto;
-  padding: 22px 24px calc(var(--portrait-height) + 13px);
+  padding: 16px 24px calc(var(--portrait-height) + 16px);
 }
 .hero-identity { min-width: 0; }
+.hero-kicker { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
 .hero-eyebrow {
-  margin-bottom: 8px;
   color: rgb(20 21 23 / .90);
   font: 550 .6875rem/1.4 var(--font-mono);
   letter-spacing: .14em;
   text-transform: uppercase;
 }
+.hero-motion {
+  min-height: 28px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: .22em;
+  font: 550 .6875rem/1.4 var(--font-mono);
+  cursor: pointer;
+}
+.hero-motion:hover { color: var(--color-brand); }
 .hero-identity h1 {
   color: white;
   font-size: clamp(2.15rem, 10.2vw, 3rem);
@@ -209,8 +224,16 @@ img { display: block; max-width: 100%; }
   font-size: .875rem;
   font-weight: 550;
 }
-.hero-roles { align-self: flex-end; color: var(--color-ink); }
-.hero-roles > .out-arrow { display: block; width: 19px; height: 19px; margin-bottom: 7px; }
+.hero-roles {
+  display: grid;
+  grid-template-columns: 19px minmax(0, 1fr);
+  align-self: flex-end;
+  align-items: start;
+  gap: 0 8px;
+  color: var(--color-ink);
+}
+.hero-roles > .out-arrow { display: block; width: 19px; height: 19px; margin-top: 4px; }
+.hero-availability { grid-column: 2; }
 .hero-roles p { font-size: 1.25rem; font-weight: 650; line-height: 1.25; letter-spacing: -.03em; }
 .hero-availability {
   display: inline-flex;
@@ -428,16 +451,23 @@ img { display: block; max-width: 100%; }
 @media (min-width: 1024px) {
   .site-header-hero .nav-inner { padding-inline: 40px; }
   .hero {
-    --portrait-side-room: min(46vw, calc(640px - 4vw));
-    --portrait-height: min(85svh, calc(100svh - 88px), calc((var(--portrait-side-room) - 340px) * 2 * 1293 / 567));
+    --portrait-offset: 4vw;
+    --portrait-side-room: calc(min(50vw, 640px) - var(--portrait-offset) - 340px);
+    --portrait-height: min(86svh, calc(100svh - 88px), calc(var(--portrait-side-room) * 2 * var(--portrait-frame-height) / 567));
     --hero-identity-light: 7% 90%;
     min-height: calc(100svh - 72px);
   }
-  .hero-portrait { left: 54%; }
+  .name-rail { top: 45%; }
+  .name-track { animation-duration: 36s; }
+  .hero-roles { display: block; align-self: auto; }
+  .hero-roles > .out-arrow { margin: 0 0 7px; }
   .hero-stage { flex-direction: row; align-items: end; padding: 16px 40px 48px; }
   .hero-identity { max-width: 39%; }
   .hero-identity h1 { font-size: clamp(2.8rem, 4.2vw, 3.75rem); }
   .work-row { padding-block: 30px; }
+}
+@media (min-width: 1280px) {
+  .hero { --portrait-offset: 5vw; }
 }
 @media (max-width: 767px) {
   .nav-inner { min-height: 60px; flex-wrap: wrap; gap: 2px 10px; padding-block: 3px; }
