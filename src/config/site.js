@@ -9,7 +9,7 @@ export const site = {
   },
   image: '/social/portfolio-cover-v2.png',
   imageAlt: 'M. Fahmi Rifaldi, Applied AI & Full-Stack Engineer',
-  portrait: '/social/fahmi-portrait.jpg',
+  portrait: '/images/fahmi-hero-cutout.png',
 }
 
 export const identity = {

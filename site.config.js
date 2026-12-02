@@ -18,47 +18,80 @@ export function resolveSiteUrl(value = primarySiteUrl) {
 }
 
 export function siteMetadata(origin) {
+  const homeUrl = origin + '/'
+  const personId = homeUrl + '#person'
+  const websiteId = homeUrl + '#website'
+  const portrait = origin + site.portrait
+  const alternateNames = ['Fahmi Rifaldi', 'Muhamad Fahmi Rifaldi']
+  const siteName = 'Fahmi Rifaldi — Portfolio'
   const values = {
     SITE_URL: origin,
     NAME: site.name,
-    TITLE: site.name + ' — ' + site.role,
-    ROLE: site.role,
-    DESCRIPTION: site.description.id,
+    SITE_NAME: siteName,
+    TITLE: 'Fahmi Rifaldi (M. Fahmi Rifaldi) — Applied AI & Full-Stack Engineer',
+    DESCRIPTION: 'Portofolio resmi Fahmi Rifaldi (M. Fahmi Rifaldi), Applied AI Engineer dan Full-Stack Developer asal Bandung. Spesialis arsitektur RAG, LLM Guardrails, dan produk web mandiri.',
+    SOCIAL_DESCRIPTION: 'Portofolio resmi Fahmi Rifaldi. Merancang sistem AI terverifikasi anti-halusinasi dan produk web full-stack mandiri.',
+    KEYWORDS: 'Fahmi Rifaldi, M. Fahmi Rifaldi, Muhamad Fahmi Rifaldi, Applied AI Engineer, Full-Stack Developer, Portofolio Fahmi Rifaldi, AI Engineer Indonesia',
     IMAGE: origin + site.image,
     IMAGE_ALT: site.imageAlt,
+    PORTRAIT: portrait,
     CLIPPER_URL: origin + clipperPage.path,
     CLIPPER_TITLE: clipperPage.title + ' – ' + site.name,
     CLIPPER_DESCRIPTION: clipperPage.description.id,
   }
-  const person = {
+  const schema = {
     '@context': 'https://schema.org',
-    '@type': 'Person',
-    '@id': origin + '/#person',
-    name: site.name,
-    url: origin + '/',
-    jobTitle: site.role,
-    image: origin + site.portrait,
-    description: Object.entries(site.description).map(([language, description]) => ({ '@value': description, '@language': language })),
-    email: EMAIL,
-    affiliation: { '@type': 'CollegeOrUniversity', name: 'Telkom University' },
-    address: { '@type': 'PostalAddress', addressLocality: 'Bandung', addressRegion: 'Jawa Barat', addressCountry: 'ID' },
-    sameAs: [GITHUB, LINKEDIN],
-    knowsAbout: [
-      'Applied AI', 'Retrieval-augmented generation (RAG)', 'Full-stack engineering', site.discipline,
-      ...[...projects.slice(0, 3), greenTech].map(project => ({
-        '@type': 'CreativeWork',
-        name: project.name[0],
-        url: new URL(project.preview, origin).href,
-      })),
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        '@id': websiteId,
+        url: homeUrl,
+        name: 'Fahmi Rifaldi — Applied AI & Full-Stack Engineer',
+        alternateName: [site.name, alternateNames[1]],
+        inLanguage: 'id-ID',
+      },
+      {
+        '@type': 'ProfilePage',
+        '@id': homeUrl + '#profilepage',
+        url: homeUrl,
+        name: 'Portofolio Resmi Fahmi Rifaldi',
+        inLanguage: 'id-ID',
+        isPartOf: { '@id': websiteId },
+        mainEntity: { '@id': personId },
+      },
+      {
+        '@type': 'Person',
+        '@id': personId,
+        name: site.name,
+        alternateName: alternateNames,
+        url: homeUrl,
+        image: portrait,
+        jobTitle: 'Applied AI Engineer & Full-Stack Developer',
+        description: 'Applied AI Engineer dan Full-Stack Developer yang merancang sistem AI terverifikasi (Hybrid RAG, LLM Guardrails) dan produk web mandiri.',
+        email: EMAIL,
+        worksFor: {
+          '@type': 'Organization',
+          name: 'Center of Excellence (CoE) GreenTech, Telkom University',
+          url: greenTech.preview,
+        },
+        affiliation: { '@type': 'CollegeOrUniversity', name: 'Telkom University' },
+        address: { '@type': 'PostalAddress', addressLocality: 'Bandung', addressRegion: 'Jawa Barat', addressCountry: 'ID' },
+        knowsAbout: [
+          'Applied Artificial Intelligence', 'Retrieval-Augmented Generation (RAG)',
+          'LLM Security & Guardrails', 'Full-Stack Web Development', 'PostgreSQL',
+          'pgvector', 'Python', 'React', 'TypeScript',
+        ],
+        sameAs: [GITHUB, LINKEDIN],
+      },
     ],
   }
   return {
     name: 'portfolio-site-metadata',
     transformIndexHtml: {
       order: 'pre',
-      handler: html => html.replace(/%PORTFOLIO_(SITE_URL|NAME|TITLE|ROLE|DESCRIPTION|IMAGE|IMAGE_ALT|CLIPPER_URL|CLIPPER_TITLE|CLIPPER_DESCRIPTION)%/g,
+      handler: html => html.replace(/%PORTFOLIO_(SITE_URL|NAME|SITE_NAME|TITLE|DESCRIPTION|SOCIAL_DESCRIPTION|KEYWORDS|IMAGE|IMAGE_ALT|PORTRAIT|CLIPPER_URL|CLIPPER_TITLE|CLIPPER_DESCRIPTION)%/g,
         (_, key) => escapeHtml(values[key]))
-        .replace('%PORTFOLIO_PERSON%', () => JSON.stringify(person).replaceAll('<', '\\u003c'))
+        .replace('%PORTFOLIO_SCHEMA%', () => JSON.stringify(schema).replaceAll('<', '\\u003c'))
         .replace('%PORTFOLIO_HOME%', () => renderHome(projects))
         .replace('%PORTFOLIO_ABOUT%', () => renderAbout(roles, projects))
         .replace('%PORTFOLIO_CLIPPER_FALLBACK%', () => '<main class="clipper-fallback"><a href="/">← ' +
@@ -75,10 +108,9 @@ export function siteMetadata(origin) {
         .replaceAll('%PORTFOLIO_GREENTECH_URL%', greenTech.preview)
         .replace(/\]\(\/(?!\/)/g, '](' + origin + '/')
       this.emitFile({ type: 'asset', fileName: 'llms.txt', source: llms })
-      const lastmod = new Date().toISOString().slice(0, 10)
       const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n' +
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-        ['/', '/about/'].map(path => '  <url><loc>' + origin + path + '</loc><lastmod>' + lastmod + '</lastmod></url>\n').join('') +
+        ['/', '/about', clipperPage.path].map(path => '  <url><loc>' + origin + path + '</loc></url>\n').join('') +
         '</urlset>\n'
       this.emitFile({ type: 'asset', fileName: 'robots.txt', source: 'User-agent: *\nAllow: /\nSitemap: ' + origin + '/sitemap.xml\n' })
       this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemap })

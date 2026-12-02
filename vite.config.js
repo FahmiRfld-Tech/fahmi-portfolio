@@ -10,7 +10,7 @@ export default defineConfig({
   plugins: [react(), tailwindcss(), siteMetadata(origin)],
   build: { rollupOptions: { input: {
     portfolio: resolve(import.meta.dirname, 'index.html'),
-    about: resolve(import.meta.dirname, 'about/index.html'),
+    about: resolve(import.meta.dirname, 'about.html'),
     clipper: resolve(import.meta.dirname, 'clipper/index.html'),
   } } },
   worker: { format: 'es' },

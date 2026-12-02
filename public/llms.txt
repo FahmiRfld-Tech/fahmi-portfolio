@@ -12,8 +12,8 @@ Fahmi is studying D4 Teknologi Rekayasa Multimedia at Telkom University. The por
 - [Hallo Batam AI](https://batamtes.vercel.app/): A bilingual travel assistant that filters by area and category, ranks PostgreSQL text matches, reranks place names, and exposes verified excerpts and evidence gaps. Production uses lexical retrieval and exact-query caching. Model-matched pgvector RRF and semantic-cache logic are prepared in SQL. [Retrieval notes](https://github.com/FahmiRfld-Tech/wisatabatam/blob/main/docs/RAG_V2.md?plain=1) · [Source grounding commit](https://github.com/FahmiRfld-Tech/wisatabatam/commit/02d2abb2cd4d4e766349f45b124d8cda0ff09ac5)
 - [ClipForge / AI Video Clipper](/clipper/): Local-first vertical video export.
 - [Digitalisasi Cireundeu](https://kampungcireundeu.kii.lat/): Full-stack tourism portal and self-service CMS for local businesses. Fahmi led a cross-functional team of 13.
-- [Batam RAG Backend](/about/#lab-rag): Separate Python/Django REST research prototype with FastEmbed and ChromaDB for embedding-based retrieval experiments.
-- [PromptGate](/about/#lab-promptgate): Dependency-free Python middleware for deterministic prompt-injection screening, request-local PII masking, and syntax-only JSON auto-repair. [Repository](https://github.com/FahmiRfld-Tech/promptgate)
+- [Batam RAG Backend](/about#lab-rag): Separate Python/Django REST research prototype with FastEmbed and ChromaDB for embedding-based retrieval experiments.
+- [PromptGate](/about#lab-promptgate): Dependency-free Python middleware for deterministic prompt-injection screening, request-local PII masking, and syntax-only JSON auto-repair. [Repository](https://github.com/FahmiRfld-Tech/promptgate)
 
 - [Website CoE GreenTech](%PORTFOLIO_GREENTECH_URL%): Fahmi built the bilingual institutional website for research, products, and collaboration at Telkom University.
 - [Sahabat Qur’an](https://sahabatquran-phi.vercel.app/): Thematic Qur’an learning web prototype.
@@ -26,7 +26,7 @@ Fahmi is studying D4 Teknologi Rekayasa Multimedia at Telkom University. The por
 
 ## Experience & leadership
 
-[Full experience and capabilities](/about/).
+[Full experience and capabilities](/about).
 
 - **Web & Digital Systems Intern** — Center of Excellence (CoE) GreenTech, Telkom University (2025 – Sekarang, active).
 - **Project Manager & Full-Stack Lead** — KKN Tematik Digitalisasi Cireundeu · 13 Anggota Tim (Feb – Jul 2026, completed).
